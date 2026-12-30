@@ -1283,6 +1283,10 @@ dialog::backdrop {
   font-family: var(--font-mono);
 }
 
+.nav-badge[hidden] {
+  display: none;
+}
+
 .main-tab.active .nav-badge {
   background: rgba(255, 255, 255, 0.24);
   color: #ffffff;
@@ -1476,6 +1480,25 @@ dialog::backdrop {
 /* Counter Calculator */
 .calc-card {
   max-width: 560px;
+}
+
+.calc-card input,
+#credit-form input,
+#credit-form select {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  font-size: 0.92rem;
+}
+
+.calc-card input:focus,
+#credit-form input:focus,
+#credit-form select:focus {
+  outline: 2px solid color-mix(in srgb, var(--op-color) 35%, transparent);
+  border-color: var(--op-color);
 }
 
 .calc-result-box {
