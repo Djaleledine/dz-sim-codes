@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'tabac-dz-shell-v8';
-const DATA_CACHE = 'tabac-dz-data-v8';
+const SHELL_CACHE = 'tabac-dz-shell-v9';
+const DATA_CACHE = 'tabac-dz-data-v9';
 
 const SHELL_ASSETS = [
   './',

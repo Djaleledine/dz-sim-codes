@@ -377,6 +377,10 @@ textarea {
   gap: 6px;
 }
 
+.pill-group[hidden] {
+  display: none;
+}
+
 .pill {
   border: 1px solid var(--border);
   background: var(--bg-surface);
