@@ -84,3 +84,12 @@ test('I7, I12, I13: feed-url input allows relative path, ARIA roles complete, an
   );
 });
 
+test('install button and native install dialog are present in index.html and wired in app.js', () => {
+  const html = readFileSync(resolve(ROOT, 'index.html'), 'utf8');
+  const appSrc = readFileSync(resolve(ROOT, 'js', 'app.js'), 'utf8');
+  assert.ok(html.includes('id="install-app-btn"'), 'index.html must include #install-app-btn');
+  assert.ok(html.includes('<dialog id="install-dialog"'), 'index.html must include native #install-dialog');
+  assert.ok(appSrc.includes('beforeinstallprompt'), 'app.js must handle beforeinstallprompt');
+  assert.ok(appSrc.includes('appinstalled'), 'app.js must handle appinstalled');
+  assert.ok(html.includes('id="search-other-ops-btn"'), 'index.html must include #search-other-ops-btn');
+});

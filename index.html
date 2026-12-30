@@ -35,6 +35,14 @@
       </div>
 
       <div class="header-actions">
+        <button type="button" id="install-app-btn" class="install-btn" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span id="install-app-label">Install</span>
+        </button>
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-btn" data-lang="ar" lang="ar">عربي</button>
           <button type="button" class="lang-btn" data-lang="fr" lang="fr">FR</button>
@@ -118,9 +126,32 @@
     <section id="empty-state" class="empty-state" hidden>
       <h2 id="empty-title"></h2>
       <p id="empty-hint"></p>
-      <button type="button" id="reset-filters-btn" class="secondary-btn empty-reset-btn"></button>
+      <div class="empty-actions">
+        <button type="button" id="search-other-ops-btn" class="primary-btn" hidden></button>
+        <button type="button" id="reset-filters-btn" class="secondary-btn"></button>
+      </div>
     </section>
   </main>
+
+  <dialog id="install-dialog" class="modal-dialog" closedby="any" aria-labelledby="install-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <h2 id="install-dialog-title" class="dialog-title"></h2>
+        <form method="dialog">
+          <button type="submit" class="close-btn" id="install-dialog-close" aria-label="Close">×</button>
+        </form>
+      </div>
+      <div class="dialog-body">
+        <p id="install-ready-text" class="muted-text"></p>
+        <div class="settings-card">
+          <p id="install-steps-text" class="install-steps"></p>
+        </div>
+        <form method="dialog" class="action-row">
+          <button type="submit" class="primary-btn" id="install-got-it-btn"></button>
+        </form>
+      </div>
+    </div>
+  </dialog>
 
   <dialog id="offer-dialog" class="modal-dialog" closedby="any" aria-labelledby="offer-dialog-title">
     <div class="dialog-shell">

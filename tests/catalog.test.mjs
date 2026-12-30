@@ -115,4 +115,6 @@ test('all offers have unique IDs, complete details, and trilingual copy', () => 
     const opOffers = catalog.offers.filter((o) => o.operatorId === opId);
     assert.ok(opOffers.length >= 4, `Expected at least 4 offers for ${opId}, got ${opOffers.length}`);
   }
+
+  assert.ok(catalog.offers.length >= 90, `Expected at least 90 offers in expanded catalog, got ${catalog.offers.length}`);
 });

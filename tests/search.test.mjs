@@ -61,3 +61,12 @@ test('filterCatalog filters by codeCategory and section cleanly', () => {
   assert.equal(offersOnly.codes.length, 0);
   assert.ok(offersOnly.offers.length > 0);
 });
+
+test('filterCatalog matches operator names combined with offer names or prices', () => {
+  const scholar = filterCatalog(CATALOG, { operatorId: 'all', query: 'ooredoo scholar' });
+  assert.ok(scholar.offers.length >= 1, 'Expected Ooredoo Scholar matches');
+  assert.equal(scholar.offers.every((o) => o.operatorId === 'ooredoo'), true);
+
+  const at3500 = filterCatalog(CATALOG, { operatorId: 'all', query: 'algerie telecom 3500' });
+  assert.ok(at3500.offers.some((o) => o.operatorId === 'idoom4g' && o.priceDa === 3500));
+});

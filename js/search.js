@@ -24,8 +24,16 @@ function localizedValues(obj) {
   return [obj.ar, obj.fr, obj.en].filter((v) => typeof v === 'string' && v.trim());
 }
 
-function buildCodeHaystack(entry) {
+function operatorTerms(operatorMap, operatorId) {
+  const op = operatorMap?.get(operatorId);
+  if (!op) return [operatorId || ''];
+  const extra = operatorId === 'idoom4g' ? ['algerie telecom', 'at', 'idoom'] : [];
+  return [op.id, op.prefix, ...localizedValues(op.name), ...extra];
+}
+
+function buildCodeHaystack(entry, operatorMap) {
   const parts = [
+    ...operatorTerms(operatorMap, entry.operatorId),
     entry.code,
     stripUssdSymbols(entry.code || ''),
     entry.category,
@@ -37,9 +45,10 @@ function buildCodeHaystack(entry) {
   return normalizeQuery(parts.join(' '));
 }
 
-function buildOfferHaystack(offer) {
+function buildOfferHaystack(offer, operatorMap) {
   const priceStr = offer.priceDa != null ? `${offer.priceDa} ${offer.priceDa}da ${offer.priceDa} da` : '';
   const parts = [
+    ...operatorTerms(operatorMap, offer.operatorId),
     offer.family,
     priceStr,
     offer.activationCode,
@@ -71,6 +80,7 @@ export function filterCatalog(
   const normalizedQuery = normalizeQuery(query);
   const tokens = normalizedQuery ? normalizedQuery.split(' ').filter(Boolean) : [];
   const searchAllOperators = operatorId === 'all';
+  const operatorMap = new Map((catalog.operators || []).map((op) => [op.id, op]));
 
   let codes = [];
   if (section === 'all' || section === 'codes') {
@@ -78,7 +88,7 @@ export function filterCatalog(
       if (!searchAllOperators && entry.operatorId !== operatorId) return false;
       if (codeCategory !== 'all' && entry.category !== codeCategory) return false;
       if (tokens.length === 0) return true;
-      return matchesTokens(buildCodeHaystack(entry), tokens);
+      return matchesTokens(buildCodeHaystack(entry, operatorMap), tokens);
     });
   }
 
@@ -88,7 +98,7 @@ export function filterCatalog(
       if (offer.status === 'archived') return false;
       if (!searchAllOperators && offer.operatorId !== operatorId) return false;
       if (tokens.length === 0) return true;
-      return matchesTokens(buildOfferHaystack(offer), tokens);
+      return matchesTokens(buildOfferHaystack(offer, operatorMap), tokens);
     });
   }
 

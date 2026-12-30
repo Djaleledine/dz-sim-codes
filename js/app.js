@@ -29,17 +29,22 @@ const state = {
 const store = createCatalogStore({ defaultFeedUrl: DEFAULT_FEED_URL });
 const els = {};
 let bannerHideTimer = null;
+let deferredInstallPrompt = null;
 
 function cacheElements() {
   const ids = [
-    'app-title', 'app-subtitle', 'open-manage-btn', 'operator-tabs',
+    'app-title', 'app-subtitle', 'install-app-btn', 'install-app-label',
+    'open-manage-btn', 'operator-tabs',
     'offline-banner', 'update-banner', 'search-input', 'search-all-toggle',
     'search-all-label', 'section-pills', 'sec-all-btn', 'sec-codes-btn',
     'sec-offers-btn', 'results-count', 'catalog-freshness', 'quick-sync-btn',
     'operator-summary', 'codes-section', 'codes-heading', 'category-pills',
     'cat-all-btn', 'cat-essentials-btn', 'cat-services-btn', 'cat-support-btn',
     'cat-technical-btn', 'codes-container', 'offers-section', 'offers-heading',
-    'offers-container', 'empty-state', 'empty-title', 'empty-hint', 'reset-filters-btn',
+    'offers-container', 'empty-state', 'empty-title', 'empty-hint',
+    'search-other-ops-btn', 'reset-filters-btn',
+    'install-dialog', 'install-dialog-title', 'install-dialog-close',
+    'install-ready-text', 'install-steps-text', 'install-got-it-btn',
     'offer-dialog', 'offer-dialog-operator', 'offer-dialog-title',
     'offer-dialog-close', 'offer-dialog-body',
     'manage-dialog', 'manage-dialog-title', 'manage-dialog-close',
@@ -91,6 +96,14 @@ function applyLanguage(lang) {
   document.title = `${t(lang, 'appTitle')} — ${t(lang, 'appSubtitle')}`;
   els['app-title'].textContent = t(lang, 'appTitle');
   els['app-subtitle'].textContent = t(lang, 'appSubtitle');
+  els['install-app-label'].textContent = t(lang, 'installApp');
+  els['install-app-btn'].setAttribute('aria-label', t(lang, 'installDialogTitle'));
+  els['install-app-btn'].setAttribute('title', t(lang, 'installDialogTitle'));
+  els['install-dialog-title'].textContent = t(lang, 'installDialogTitle');
+  els['install-dialog-close'].setAttribute('aria-label', t(lang, 'close'));
+  els['install-ready-text'].textContent = t(lang, 'installReadyText');
+  els['install-steps-text'].textContent = t(lang, isIos() ? 'installIosSteps' : 'installGenericSteps');
+  els['install-got-it-btn'].textContent = t(lang, 'installGotIt');
   els['open-manage-btn'].setAttribute('aria-label', t(lang, 'manageCatalog'));
   els['open-manage-btn'].setAttribute('title', t(lang, 'manageCatalog'));
   els['search-input'].placeholder = t(lang, 'searchPlaceholder');
@@ -230,6 +243,25 @@ function renderAll() {
   els['offers-section'].hidden = !showOffers;
   els['empty-state'].hidden = totalCount > 0;
   els['reset-filters-btn'].hidden = totalCount > 0;
+
+  const searchOtherBtn = els['search-other-ops-btn'];
+  if (totalCount === 0 && state.query.trim() && !showOperatorBadge) {
+    const cross = filterCatalog(mergedCatalog, {
+      operatorId: 'all',
+      query: state.query,
+      section: state.section,
+      codeCategory: state.codeCategory,
+    });
+    const otherTotal = cross.codes.length + cross.offers.length;
+    if (otherTotal > 0) {
+      searchOtherBtn.textContent = t(state.lang, 'searchOtherNetworks', { count: otherTotal });
+      searchOtherBtn.hidden = false;
+    } else {
+      searchOtherBtn.hidden = true;
+    }
+  } else {
+    searchOtherBtn.hidden = true;
+  }
 
   renderCodeGroups(els['codes-container'], filtered.codes, operatorMap, state.lang, showOperatorBadge);
   renderOfferList(
@@ -595,6 +627,12 @@ function wireEvents() {
     renderAll();
   });
 
+  els['search-other-ops-btn'].addEventListener('click', () => {
+    state.searchAll = true;
+    els['search-all-toggle'].checked = true;
+    renderAll();
+  });
+
   els['reset-filters-btn'].addEventListener('click', () => {
     state.query = '';
     state.searchAll = false;
@@ -721,6 +759,62 @@ function wireEvents() {
   window.addEventListener('offline', updateOfflineUI);
 }
 
+function isStandalone() {
+  return (
+    window.matchMedia?.('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true
+  );
+}
+
+function isIos() {
+  const ua = window.navigator.userAgent || '';
+  return (
+    /iphone|ipad|ipod/i.test(ua) ||
+    (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1)
+  );
+}
+
+function setupInstallPrompt() {
+  const btn = els['install-app-btn'];
+  if (!btn) return;
+
+  btn.hidden = isStandalone();
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (!isStandalone()) {
+      btn.hidden = false;
+    }
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    btn.hidden = true;
+  });
+
+  btn.addEventListener('click', async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      try {
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice?.outcome === 'accepted') {
+          btn.hidden = true;
+        }
+      } catch {
+        // Ignore dismissed prompt errors
+      }
+      deferredInstallPrompt = null;
+      return;
+    }
+    els['install-steps-text'].textContent = t(
+      state.lang,
+      isIos() ? 'installIosSteps' : 'installGenericSteps'
+    );
+    els['install-dialog'].showModal();
+  });
+}
+
 function registerServiceWorker() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -735,6 +829,7 @@ async function init() {
   cacheElements();
   setupDialogLightDismissFallback();
   wireEvents();
+  setupInstallPrompt();
   registerServiceWorker();
 
   const initialLang = detectInitialLang(safeStorageGet(STORAGE_KEYS.lang), navigator.language);
@@ -758,6 +853,7 @@ async function init() {
       els['codes-section'].hidden = true;
       els['offers-section'].hidden = true;
       els['empty-state'].hidden = false;
+      els['search-other-ops-btn'].hidden = true;
       els['reset-filters-btn'].hidden = true;
       els['empty-title'].textContent = t(state.lang, 'loadErrorTitle');
       els['empty-hint'].textContent = t(state.lang, 'loadErrorHint');
