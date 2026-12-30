@@ -9,7 +9,7 @@ Offline-first, trilingual (**Arabic / French / English**) Progressive Web App se
 
 ## Install as a PWA
 
-1. Open the hosted HTTPS link on your phone: **https://djaleledine.github.io/dz-sim-codes/**
+1. Open the hosted HTTPS link on your phone: **https://dz-sim-codes.vercel.app/**
 2. **Android (Chrome):** Tap the menu (`⋮`) → **Add to Home screen** / **Install app**.
 3. **iPhone (Safari):** Tap **Share** → **Add to Home Screen**.
 
@@ -25,7 +25,7 @@ You have two ways to update offers at any time:
    - Local changes stay safely layered on top of remote updates.
 2. **Publish to the live feed (syncs to any device):**
    - Export `catalog.json` from **Manage → Updates & Settings → Export catalog.json** (or edit [`data/catalog.json`](./data/catalog.json) directly on GitHub), bump `version` and `updatedAt`, and commit to `main`.
-   - Opening the PWA while online (or tapping **Check for updates**) automatically pulls the updated catalog.
+   - Then redeploy the Vercel project (or connect the GitHub repo in **Vercel → Settings → Git** for automatic deploys on every push) — or point the app's **Remote `catalog.json` URL** setting to `https://raw.githubusercontent.com/Djaleledine/dz-sim-codes/main/data/catalog.json` so changes sync immediately without even redeploying!
 
 ## Local Tests
 
