@@ -116,5 +116,9 @@ test('all offers have unique IDs, complete details, and trilingual copy', () => 
     assert.ok(opOffers.length >= 4, `Expected at least 4 offers for ${opId}, got ${opOffers.length}`);
   }
 
-  assert.ok(catalog.offers.length >= 90, `Expected at least 90 offers in expanded catalog, got ${catalog.offers.length}`);
+  assert.ok(catalog.offers.length >= 125, `Expected at least 125 offers in expanded catalog, got ${catalog.offers.length}`);
+  assert.ok(catalog.offers.some((o) => o.operatorId === 'mobilis' && o.family === 'Révolution'), 'Mobilis must include Révolution offers');
+  assert.ok(catalog.offers.some((o) => o.operatorId === 'djezzy' && o.family === 'DjezzyNet'), 'Djezzy must include DjezzyNet offers');
+  assert.ok(catalog.offers.some((o) => o.operatorId === 'djezzy' && o.family === 'Hayla Bezzef'), 'Djezzy must include Hayla Bezzef offers');
+  assert.ok(catalog.offers.some((o) => o.operatorId === 'ooredoo' && o.family === 'Roaming Europe'), 'Ooredoo must include Roaming Europe offers');
 });

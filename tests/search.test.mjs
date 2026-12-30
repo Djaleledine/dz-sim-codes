@@ -69,4 +69,11 @@ test('filterCatalog matches operator names combined with offer names or prices',
 
   const at3500 = filterCatalog(CATALOG, { operatorId: 'all', query: 'algerie telecom 3500' });
   assert.ok(at3500.offers.some((o) => o.operatorId === 'idoom4g' && o.priceDa === 3500));
+
+  const mobRev = filterCatalog(CATALOG, { operatorId: 'all', query: 'mobilis revolution' });
+  assert.ok(mobRev.offers.length >= 8, `Expected Mobilis Révolution offers, got ${mobRev.offers.length}`);
+  assert.equal(mobRev.offers.every((o) => o.operatorId === 'mobilis'), true);
+
+  const dzNet = filterCatalog(CATALOG, { operatorId: 'djezzy', query: 'djezzynet' });
+  assert.ok(dzNet.offers.length >= 8, `Expected DjezzyNet offers, got ${dzNet.offers.length}`);
 });

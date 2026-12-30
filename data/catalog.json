@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.30.2",
+  "version": "2026.12.30.3",
   "updatedAt": "2026-12-30",
   "operators": [
     {
@@ -1390,6 +1390,63 @@
         "4glte",
         "مودم",
         "ويفي"
+      ]
+    },
+    {
+      "id": "dz-roaming-ussd",
+      "operatorId": "djezzy",
+      "category": "services",
+      "code": "*720*11#",
+      "title": {
+        "ar": "باقات التجوال في فرنسا",
+        "fr": "Forfaits Roaming France",
+        "en": "France Roaming bundles"
+      },
+      "description": {
+        "ar": "قائمة تفعيل باقات الإنترنت والمكالمات الخاصة بفرنسا قبل السفر.",
+        "fr": "Menu d’activation des forfaits Roaming France (appels & data).",
+        "en": "Activation menu for France roaming data and call packs."
+      },
+      "fee": {
+        "ar": "مجاني",
+        "fr": "Gratuit",
+        "en": "Free"
+      },
+      "tags": [
+        "roaming",
+        "france",
+        "voyage",
+        "تجوال",
+        "*720*11#"
+      ]
+    },
+    {
+      "id": "oor-roaming-ussd",
+      "operatorId": "ooredoo",
+      "category": "services",
+      "code": "*160#",
+      "title": {
+        "ar": "قائمة التجوال الدولي (Roaming)",
+        "fr": "Menu Roaming International",
+        "en": "International Roaming menu"
+      },
+      "description": {
+        "ar": "تفعيل باقات التجوال لفرنسا وأوروبا (22 دولة).",
+        "fr": "Activation des forfaits Roaming France et Europe (22 pays).",
+        "en": "Activate France and Europe (22 countries) roaming packs."
+      },
+      "fee": {
+        "ar": "مجاني",
+        "fr": "Gratuit",
+        "en": "Free"
+      },
+      "tags": [
+        "roaming",
+        "france",
+        "europe",
+        "voyage",
+        "تجوال",
+        "*160#"
       ]
     }
   ],
@@ -5900,6 +5957,1917 @@
         "en": "New Idoom 4G LTE subscribers"
       },
       "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "mob-revolution-100",
+      "operatorId": "mobilis",
+      "family": "Révolution",
+      "name": {
+        "ar": "موبيليس Révolution 100 (24h)",
+        "fr": "Révolution 100 (24h)",
+        "en": "Révolution 100 (24h)"
+      },
+      "priceDa": 100,
+      "validity": {
+        "ar": "24 ساعة",
+        "fr": "24 heures",
+        "en": "24 hours"
+      },
+      "data": {
+        "ar": "1 جيغا (أو 100 MU تعادل 2 جيغا)",
+        "fr": "1 Go Internet (ou 100 MU = 2 Go)",
+        "en": "1 GB Internet (or 100 MU = 2 GB)"
+      },
+      "calls": {
+        "ar": "غير محدودة نحو موبيليس + 200 دج رصيد",
+        "fr": "Illimités vers Mobilis + 200 DA crédit",
+        "en": "Unlimited Mobilis + 200 DA credit"
+      },
+      "sms": {
+        "ar": "غير محدودة نحو موبيليس",
+        "fr": "Illimités vers Mobilis",
+        "en": "Unlimited to Mobilis"
+      },
+      "bonuses": {
+        "ar": "نظام الوحدات الموحد Mobilis Units (MU)",
+        "fr": "Système flexible Mobilis Units (MU)",
+        "en": "Unified Mobilis Units (MU) balance"
+      },
+      "activationCode": "*600#",
+      "activationSteps": {
+        "ar": "اطلب *600# واختر باقة Révolution، أو فعّل عبر تطبيق MobilisCare للاستفادة من مكافأة الوحدات وترحيل الرصيد (KeepOn / Restore).",
+        "fr": "Composez *600# pour choisir Révolution, ou activez via l’appli MobilisCare pour profiter des bonus Units et des services KeepOn / Restore.",
+        "en": "Dial *600# to pick a Révolution plan, or activate via MobilisCare app to get Units bonuses plus KeepOn / Restore features."
+      },
+      "eligibility": {
+        "ar": "شرائح موبيليس Révolution (الدفع المسبق، Contrôle، والدفع البعدي). سعر الوحدة: 5 MU للدقيقة، 10 MU للرسالة، 50 MU للـ 1 جيغا.",
+        "fr": "Puces Mobilis Révolution (Prépayé, Contrôle et Postpayé). Barème MU : 5 MU/min, 10 MU/SMS, 50 MU/Go.",
+        "en": "Mobilis Révolution SIMs (Prepaid, Control, Postpaid). MU rate: 5 MU/min, 10 MU/SMS, 50 MU/GB."
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "mob-revolution-300",
+      "operatorId": "mobilis",
+      "family": "Révolution",
+      "name": {
+        "ar": "موبيليس Révolution 300 (SIM + Bonus)",
+        "fr": "Révolution 300 (SIM + Bonus)",
+        "en": "Révolution 300 (SIM + Bonus)"
+      },
+      "priceDa": 300,
+      "validity": {
+        "ar": "15 يوماً",
+        "fr": "15 jours",
+        "en": "15 days"
+      },
+      "data": {
+        "ar": "5 جيغا ترحيبية (250 MU) + 120 جيغا هدية عبر MobilisCare (6000 MU)",
+        "fr": "5 Go bienvenue (250 MU) + 120 Go bonus via MobilisCare (6000 MU)",
+        "en": "5 GB welcome (250 MU) + 120 GB MobilisCare gift (6000 MU)"
+      },
+      "calls": {
+        "ar": "غير محدودة نحو موبيليس",
+        "fr": "Illimités vers Mobilis",
+        "en": "Unlimited to Mobilis"
+      },
+      "sms": {
+        "ar": "غير محدودة نحو موبيليس",
+        "fr": "Illimités vers Mobilis",
+        "en": "Unlimited to Mobilis"
+      },
+      "bonuses": {
+        "ar": "مكافأة أول تسجيل دخول في MobilisCare (حتى 125 جيغا إجمالاً)",
+        "fr": "Bonus 1ère connexion MobilisCare (jusqu’à 125 Go au total)",
+        "en": "First-login MobilisCare bonus (up to 125 GB total)"
+      },
+      "activationCode": "*600#",
+      "activationSteps": {
+        "ar": "متاح عند شراء شريحة Révolution 300 جديدة ثم الدخول لتطبيق MobilisCare والضغط على أيقونة الهدية للحصول على 6000 MU.",
+        "fr": "Disponible à l’achat d’une nouvelle SIM Révolution 300 puis connexion à MobilisCare (icône cadeau) pour 6000 MU.",
+        "en": "Available on a new Révolution 300 SIM; log in to MobilisCare app and tap the gift icon to claim 6000 MU."
+      },
+      "eligibility": {
+        "ar": "للمشتركين الجدد فقط (شريحة جديدة في نقاط البيع المعتمدة).",
+        "fr": "Nouveaux abonnés uniquement (nouvelle SIM en point de vente agréé).",
+        "en": "New subscribers only (new SIM at authorized retail points)."
+      },
+      "status": "promo",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "mob-revolution-500",
+      "operatorId": "mobilis",
+      "family": "Révolution",
+      "name": {
+        "ar": "موبيليس Révolution 500",
+        "fr": "Révolution 500",
+        "en": "Révolution 500"
+      },
+      "priceDa": 500,
+      "validity": {
+        "ar": "15 يوماً",
+        "fr": "15 jours",
+        "en": "15 days"
+      },
+      "data": {
+        "ar": "5 جيغا (أو 600 MU تعادل حتى 12 جيغا)",
+        "fr": "5 Go (ou 600 MU = jusqu’à 12 Go)",
+        "en": "5 GB (or 600 MU = up to 12 GB)"
+      },
+      "calls": {
+        "ar": "غير محدودة نحو موبيليس + 1000 دج رصيد (أو 120 د لكل الشبكات)",
+        "fr": "Illimités vers Mobilis + 1000 DA crédit (ou 120 min tous réseaux)",
+        "en": "Unlimited Mobilis + 1000 DA credit (or 120 min all networks)"
+      },
+      "sms": {
+        "ar": "غير محدودة نحو موبيليس",
+        "fr": "Illimités vers Mobilis",
+        "en": "Unlimited to Mobilis"
+      },
+      "bonuses": {
+        "ar": "تحويل حر بين الإنترنت والمكالمات عبر Mobilis Units",
+        "fr": "Conversion libre data/appels via Mobilis Units",
+        "en": "Flexible conversion between data & calls via MU"
+      },
+      "activationCode": "*600#",
+      "activationSteps": {
+        "ar": "اطلب *600# واختر باقة Révolution، أو فعّل عبر تطبيق MobilisCare للاستفادة من مكافأة الوحدات وترحيل الرصيد (KeepOn / Restore).",
+        "fr": "Composez *600# pour choisir Révolution, ou activez via l’appli MobilisCare pour profiter des bonus Units et des services KeepOn / Restore.",
+        "en": "Dial *600# to pick a Révolution plan, or activate via MobilisCare app to get Units bonuses plus KeepOn / Restore features."
+      },
+      "eligibility": {
+        "ar": "شرائح موبيليس Révolution (الدفع المسبق، Contrôle، والدفع البعدي). سعر الوحدة: 5 MU للدقيقة، 10 MU للرسالة، 50 MU للـ 1 جيغا.",
+        "fr": "Puces Mobilis Révolution (Prépayé, Contrôle et Postpayé). Barème MU : 5 MU/min, 10 MU/SMS, 50 MU/Go.",
+        "en": "Mobilis Révolution SIMs (Prepaid, Control, Postpaid). MU rate: 5 MU/min, 10 MU/SMS, 50 MU/GB."
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "mob-revolution-1000",
+      "operatorId": "mobilis",
+      "family": "Révolution",
+      "name": {
+        "ar": "موبيليس Révolution 1000",
+        "fr": "Révolution 1000",
+        "en": "Révolution 1000"
+      },
+      "priceDa": 1000,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "15 جيغا (أو 1250 MU تعادل حتى 25 جيغا)",
+        "fr": "15 Go (ou 1250 MU = jusqu’à 25 Go)",
+        "en": "15 GB (or 1250 MU = up to 25 GB)"
+      },
+      "calls": {
+        "ar": "غير محدودة نحو موبيليس + 2000 دج رصيد (أو 250 د لكل الشبكات)",
+        "fr": "Illimités vers Mobilis + 2000 DA crédit (ou 250 min tous réseaux)",
+        "en": "Unlimited Mobilis + 2000 DA credit (or 250 min all networks)"
+      },
+      "sms": {
+        "ar": "غير محدودة نحو موبيليس",
+        "fr": "Illimités vers Mobilis",
+        "en": "Unlimited to Mobilis"
+      },
+      "bonuses": {
+        "ar": "رصيد موحد مرن + مكافأة تجديد 250 MU",
+        "fr": "Crédit unifié MU + bonus renouvellement 250 MU",
+        "en": "Unified MU balance + 250 MU early-renewal bonus"
+      },
+      "activationCode": "*600#",
+      "activationSteps": {
+        "ar": "اطلب *600# واختر باقة Révolution، أو فعّل عبر تطبيق MobilisCare للاستفادة من مكافأة الوحدات وترحيل الرصيد (KeepOn / Restore).",
+        "fr": "Composez *600# pour choisir Révolution, ou activez via l’appli MobilisCare pour profiter des bonus Units et des services KeepOn / Restore.",
+        "en": "Dial *600# to pick a Révolution plan, or activate via MobilisCare app to get Units bonuses plus KeepOn / Restore features."
+      },
+      "eligibility": {
+        "ar": "شرائح موبيليس Révolution (الدفع المسبق، Contrôle، والدفع البعدي). سعر الوحدة: 5 MU للدقيقة، 10 MU للرسالة، 50 MU للـ 1 جيغا.",
+        "fr": "Puces Mobilis Révolution (Prépayé, Contrôle et Postpayé). Barème MU : 5 MU/min, 10 MU/SMS, 50 MU/Go.",
+        "en": "Mobilis Révolution SIMs (Prepaid, Control, Postpaid). MU rate: 5 MU/min, 10 MU/SMS, 50 MU/GB."
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "mob-revolution-1200",
+      "operatorId": "mobilis",
+      "family": "Révolution",
+      "name": {
+        "ar": "موبيليس Révolution 1200",
+        "fr": "Révolution 1200",
+        "en": "Révolution 1200"
+      },
+      "priceDa": 1200,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "25 جيغا (أو 1750 MU تعادل حتى 35 جيغا)",
+        "fr": "25 Go (ou 1750 MU = jusqu’à 35 Go)",
+        "en": "25 GB (or 1750 MU = up to 35 GB)"
+      },
+      "calls": {
+        "ar": "غير محدودة نحو موبيليس + 2500 دج رصيد (أو 350 د لكل الشبكات)",
+        "fr": "Illimités vers Mobilis + 2500 DA crédit (ou 350 min tous réseaux)",
+        "en": "Unlimited Mobilis + 2500 DA credit (or 350 min all networks)"
+      },
+      "sms": {
+        "ar": "غير محدودة نحو موبيليس",
+        "fr": "Illimités vers Mobilis",
+        "en": "Unlimited to Mobilis"
+      },
+      "bonuses": {
+        "ar": "فيسبوك مجاني + إمكانية ترحيل الوحدات عند التجديد المبكر",
+        "fr": "Facebook gratuit + report des unités au renouvellement",
+        "en": "Free Facebook + unit rollover on timely renewal"
+      },
+      "activationCode": "*600#",
+      "activationSteps": {
+        "ar": "اطلب *600# واختر باقة Révolution، أو فعّل عبر تطبيق MobilisCare للاستفادة من مكافأة الوحدات وترحيل الرصيد (KeepOn / Restore).",
+        "fr": "Composez *600# pour choisir Révolution, ou activez via l’appli MobilisCare pour profiter des bonus Units et des services KeepOn / Restore.",
+        "en": "Dial *600# to pick a Révolution plan, or activate via MobilisCare app to get Units bonuses plus KeepOn / Restore features."
+      },
+      "eligibility": {
+        "ar": "شرائح موبيليس Révolution (الدفع المسبق، Contrôle، والدفع البعدي). سعر الوحدة: 5 MU للدقيقة، 10 MU للرسالة، 50 MU للـ 1 جيغا.",
+        "fr": "Puces Mobilis Révolution (Prépayé, Contrôle et Postpayé). Barème MU : 5 MU/min, 10 MU/SMS, 50 MU/Go.",
+        "en": "Mobilis Révolution SIMs (Prepaid, Control, Postpaid). MU rate: 5 MU/min, 10 MU/SMS, 50 MU/GB."
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "mob-revolution-1500",
+      "operatorId": "mobilis",
+      "family": "Révolution",
+      "name": {
+        "ar": "موبيليس Révolution 1500",
+        "fr": "Révolution 1500",
+        "en": "Révolution 1500"
+      },
+      "priceDa": 1500,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "45 جيغا (أو 2750 MU تعادل حتى 55 جيغا)",
+        "fr": "45 Go (ou 2750 MU = jusqu’à 55 Go)",
+        "en": "45 GB (or 2750 MU = up to 55 GB)"
+      },
+      "calls": {
+        "ar": "غير محدودة نحو موبيليس + 3500 دج رصيد (أو 550 د لكل الشبكات)",
+        "fr": "Illimités vers Mobilis + 3500 DA crédit (ou 550 min tous réseaux)",
+        "en": "Unlimited Mobilis + 3500 DA credit (or 550 min all networks)"
+      },
+      "sms": {
+        "ar": "غير محدودة نحو موبيليس",
+        "fr": "Illimités vers Mobilis",
+        "en": "Unlimited to Mobilis"
+      },
+      "bonuses": {
+        "ar": "فيسبوك مجاني + ترحيل الوحدات + خدمات KeepOn و Restore (15 يوماً)",
+        "fr": "Facebook gratuit + report MU + KeepOn & Restore (15j)",
+        "en": "Free Facebook + MU rollover + KeepOn & Restore (15d)"
+      },
+      "activationCode": "*600#",
+      "activationSteps": {
+        "ar": "اطلب *600# واختر باقة Révolution، أو فعّل عبر تطبيق MobilisCare للاستفادة من مكافأة الوحدات وترحيل الرصيد (KeepOn / Restore).",
+        "fr": "Composez *600# pour choisir Révolution, ou activez via l’appli MobilisCare pour profiter des bonus Units et des services KeepOn / Restore.",
+        "en": "Dial *600# to pick a Révolution plan, or activate via MobilisCare app to get Units bonuses plus KeepOn / Restore features."
+      },
+      "eligibility": {
+        "ar": "شرائح موبيليس Révolution (الدفع المسبق، Contrôle، والدفع البعدي). سعر الوحدة: 5 MU للدقيقة، 10 MU للرسالة، 50 MU للـ 1 جيغا.",
+        "fr": "Puces Mobilis Révolution (Prépayé, Contrôle et Postpayé). Barème MU : 5 MU/min, 10 MU/SMS, 50 MU/Go.",
+        "en": "Mobilis Révolution SIMs (Prepaid, Control, Postpaid). MU rate: 5 MU/min, 10 MU/SMS, 50 MU/GB."
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "mob-revolution-1800",
+      "operatorId": "mobilis",
+      "family": "Révolution",
+      "name": {
+        "ar": "موبيليس Révolution 1800",
+        "fr": "Révolution 1800",
+        "en": "Révolution 1800"
+      },
+      "priceDa": 1800,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "70 جيغا (أو 4000 MU تعادل حتى 80 جيغا)",
+        "fr": "70 Go (ou 4000 MU = jusqu’à 80 Go)",
+        "en": "70 GB (or 4000 MU = up to 80 GB)"
+      },
+      "calls": {
+        "ar": "غير محدودة نحو موبيليس + 4500 دج رصيد (أو 800 د لكل الشبكات)",
+        "fr": "Illimités vers Mobilis + 4500 DA crédit (ou 800 min tous réseaux)",
+        "en": "Unlimited Mobilis + 4500 DA credit (or 800 min all networks)"
+      },
+      "sms": {
+        "ar": "غير محدودة نحو موبيليس",
+        "fr": "Illimités vers Mobilis",
+        "en": "Unlimited to Mobilis"
+      },
+      "bonuses": {
+        "ar": "فيسبوك مجاني + ترحيل الوحدات غير المستهلكة للشهر القادم",
+        "fr": "Facebook gratuit + report des unités restantes",
+        "en": "Free Facebook + unused units roll over next month"
+      },
+      "activationCode": "*600#",
+      "activationSteps": {
+        "ar": "اطلب *600# واختر باقة Révolution، أو فعّل عبر تطبيق MobilisCare للاستفادة من مكافأة الوحدات وترحيل الرصيد (KeepOn / Restore).",
+        "fr": "Composez *600# pour choisir Révolution, ou activez via l’appli MobilisCare pour profiter des bonus Units et des services KeepOn / Restore.",
+        "en": "Dial *600# to pick a Révolution plan, or activate via MobilisCare app to get Units bonuses plus KeepOn / Restore features."
+      },
+      "eligibility": {
+        "ar": "شرائح موبيليس Révolution (الدفع المسبق، Contrôle، والدفع البعدي). سعر الوحدة: 5 MU للدقيقة، 10 MU للرسالة، 50 MU للـ 1 جيغا.",
+        "fr": "Puces Mobilis Révolution (Prépayé, Contrôle et Postpayé). Barème MU : 5 MU/min, 10 MU/SMS, 50 MU/Go.",
+        "en": "Mobilis Révolution SIMs (Prepaid, Control, Postpaid). MU rate: 5 MU/min, 10 MU/SMS, 50 MU/GB."
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "mob-revolution-2000",
+      "operatorId": "mobilis",
+      "family": "Révolution",
+      "name": {
+        "ar": "موبيليس Révolution 2000",
+        "fr": "Révolution 2000",
+        "en": "Révolution 2000"
+      },
+      "priceDa": 2000,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "90 جيغا (أو 5000 MU تعادل حتى 100 جيغا)",
+        "fr": "90 Go (ou 5000 MU = jusqu’à 100 Go)",
+        "en": "90 GB (or 5000 MU = up to 100 GB)"
+      },
+      "calls": {
+        "ar": "مكالمات غير محدودة لكل الشبكات الوطنية",
+        "fr": "Appels illimités vers tous les réseaux",
+        "en": "Unlimited calls to all national networks"
+      },
+      "sms": {
+        "ar": "غير محدودة موبيليس + 35 SMS للشبكات الأخرى",
+        "fr": "Illimités Mobilis + 35 SMS autres réseaux",
+        "en": "Unlimited Mobilis + 35 SMS other networks"
+      },
+      "bonuses": {
+        "ar": "فيسبوك مجاني + ترحيل الوحدات + KeepOn و Restore",
+        "fr": "Facebook gratuit + report MU + KeepOn & Restore",
+        "en": "Free Facebook + MU rollover + KeepOn & Restore"
+      },
+      "activationCode": "*600#",
+      "activationSteps": {
+        "ar": "اطلب *600# واختر باقة Révolution، أو فعّل عبر تطبيق MobilisCare للاستفادة من مكافأة الوحدات وترحيل الرصيد (KeepOn / Restore).",
+        "fr": "Composez *600# pour choisir Révolution, ou activez via l’appli MobilisCare pour profiter des bonus Units et des services KeepOn / Restore.",
+        "en": "Dial *600# to pick a Révolution plan, or activate via MobilisCare app to get Units bonuses plus KeepOn / Restore features."
+      },
+      "eligibility": {
+        "ar": "شرائح موبيليس Révolution (الدفع المسبق، Contrôle، والدفع البعدي). سعر الوحدة: 5 MU للدقيقة، 10 MU للرسالة، 50 MU للـ 1 جيغا.",
+        "fr": "Puces Mobilis Révolution (Prépayé, Contrôle et Postpayé). Barème MU : 5 MU/min, 10 MU/SMS, 50 MU/Go.",
+        "en": "Mobilis Révolution SIMs (Prepaid, Control, Postpaid). MU rate: 5 MU/min, 10 MU/SMS, 50 MU/GB."
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "mob-revolution-2500",
+      "operatorId": "mobilis",
+      "family": "Révolution",
+      "name": {
+        "ar": "موبيليس Révolution 2500",
+        "fr": "Révolution 2500",
+        "en": "Révolution 2500"
+      },
+      "priceDa": 2500,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "120 جيغا (أو 6500 MU تعادل حتى 130 جيغا)",
+        "fr": "120 Go (ou 6500 MU = jusqu’à 130 Go)",
+        "en": "120 GB (or 6500 MU = up to 130 GB)"
+      },
+      "calls": {
+        "ar": "مكالمات غير محدودة لكل الشبكات الوطنية",
+        "fr": "Appels illimités vers tous les réseaux",
+        "en": "Unlimited calls to all national networks"
+      },
+      "sms": {
+        "ar": "غير محدودة موبيليس + 50 SMS للشبكات الأخرى",
+        "fr": "Illimités Mobilis + 50 SMS autres réseaux",
+        "en": "Unlimited Mobilis + 50 SMS other networks"
+      },
+      "bonuses": {
+        "ar": "فيسبوك مجاني + ترحيل الوحدات + مكافأة التجديد المبكر 250 MU",
+        "fr": "Facebook gratuit + report MU + bonus renouvellement 250 MU",
+        "en": "Free Facebook + MU rollover + 250 MU renewal bonus"
+      },
+      "activationCode": "*600#",
+      "activationSteps": {
+        "ar": "اطلب *600# واختر باقة Révolution، أو فعّل عبر تطبيق MobilisCare للاستفادة من مكافأة الوحدات وترحيل الرصيد (KeepOn / Restore).",
+        "fr": "Composez *600# pour choisir Révolution, ou activez via l’appli MobilisCare pour profiter des bonus Units et des services KeepOn / Restore.",
+        "en": "Dial *600# to pick a Révolution plan, or activate via MobilisCare app to get Units bonuses plus KeepOn / Restore features."
+      },
+      "eligibility": {
+        "ar": "شرائح موبيليس Révolution (الدفع المسبق، Contrôle، والدفع البعدي). سعر الوحدة: 5 MU للدقيقة، 10 MU للرسالة، 50 MU للـ 1 جيغا.",
+        "fr": "Puces Mobilis Révolution (Prépayé, Contrôle et Postpayé). Barème MU : 5 MU/min, 10 MU/SMS, 50 MU/Go.",
+        "en": "Mobilis Révolution SIMs (Prepaid, Control, Postpaid). MU rate: 5 MU/min, 10 MU/SMS, 50 MU/GB."
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "mob-roam-fr-1000",
+      "operatorId": "mobilis",
+      "family": "Roaming France",
+      "name": {
+        "ar": "تجوال فرنسا 1000 دج",
+        "fr": "Roaming France 1000",
+        "en": "France Roaming 1000"
+      },
+      "priceDa": 1000,
+      "validity": {
+        "ar": "5 أيام",
+        "fr": "5 jours",
+        "en": "5 days"
+      },
+      "data": {
+        "ar": "2 جيغا (تجوال فرنسا)",
+        "fr": "2 Go (Roaming France)",
+        "en": "2 GB (France Roaming)"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "يعمل على شبكات Orange و SFR و Free و Bouygues",
+        "fr": "Compatible Orange, SFR, Free et Bouygues",
+        "en": "Works on Orange, SFR, Free & Bouygues"
+      },
+      "activationCode": "*600#",
+      "activationSteps": {
+        "ar": "اطلب *600# أو فعّل عبر تطبيق MobiSpace أو MeetMob قبل السفر.",
+        "fr": "Composez *600#, appli MobiSpace ou MeetMob avant le départ.",
+        "en": "Dial *600#, MobiSpace app, or MeetMob before travel."
+      },
+      "eligibility": {
+        "ar": "مسبق الدفع و Contrôle 3G/4G",
+        "fr": "Prépayé & Contrôle 3G/4G",
+        "en": "Prepaid & Control 3G/4G"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "mob-roam-fr-2000",
+      "operatorId": "mobilis",
+      "family": "Roaming France",
+      "name": {
+        "ar": "تجوال فرنسا 2000 دج",
+        "fr": "Roaming France 2000",
+        "en": "France Roaming 2000"
+      },
+      "priceDa": 2000,
+      "validity": {
+        "ar": "10 أيام",
+        "fr": "10 jours",
+        "en": "10 days"
+      },
+      "data": {
+        "ar": "6 جيغا (تجوال فرنسا)",
+        "fr": "6 Go (Roaming France)",
+        "en": "6 GB (France Roaming)"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "يعمل على شبكات Orange و SFR و Free و Bouygues",
+        "fr": "Compatible Orange, SFR, Free et Bouygues",
+        "en": "Works on Orange, SFR, Free & Bouygues"
+      },
+      "activationCode": "*600#",
+      "activationSteps": {
+        "ar": "اطلب *600# أو فعّل عبر تطبيق MobiSpace أو MeetMob قبل السفر.",
+        "fr": "Composez *600#, appli MobiSpace ou MeetMob avant le départ.",
+        "en": "Dial *600#, MobiSpace app, or MeetMob before travel."
+      },
+      "eligibility": {
+        "ar": "مسبق الدفع و Contrôle 3G/4G",
+        "fr": "Prépayé & Contrôle 3G/4G",
+        "en": "Prepaid & Control 3G/4G"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "mob-roam-fr-4000",
+      "operatorId": "mobilis",
+      "family": "Roaming France",
+      "name": {
+        "ar": "تجوال فرنسا 4000 دج",
+        "fr": "Roaming France 4000",
+        "en": "France Roaming 4000"
+      },
+      "priceDa": 4000,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "15 جيغا (تجوال فرنسا)",
+        "fr": "15 Go (Roaming France)",
+        "en": "15 GB (France Roaming)"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "يعمل على شبكات Orange و SFR و Free و Bouygues",
+        "fr": "Compatible Orange, SFR, Free et Bouygues",
+        "en": "Works on Orange, SFR, Free & Bouygues"
+      },
+      "activationCode": "*600#",
+      "activationSteps": {
+        "ar": "اطلب *600# أو فعّل عبر تطبيق MobiSpace أو MeetMob قبل السفر.",
+        "fr": "Composez *600#, appli MobiSpace ou MeetMob avant le départ.",
+        "en": "Dial *600#, MobiSpace app, or MeetMob before travel."
+      },
+      "eligibility": {
+        "ar": "مسبق الدفع و Contrôle 3G/4G",
+        "fr": "Prépayé & Contrôle 3G/4G",
+        "en": "Prepaid & Control 3G/4G"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-djezzynet-30",
+      "operatorId": "djezzy",
+      "family": "DjezzyNet",
+      "name": {
+        "ar": "DjezzyNet 30 دج",
+        "fr": "DjezzyNet 30",
+        "en": "DjezzyNet 30"
+      },
+      "priceDa": 30,
+      "validity": {
+        "ar": "24 ساعة",
+        "fr": "24 heures",
+        "en": "24 hours"
+      },
+      "data": {
+        "ar": "300 ميغا (+ 100 ميغا عبر التطبيق)",
+        "fr": "300 Mo (+ 100 Mo via Djezzy App)",
+        "en": "300 MB (+ 100 MB on Djezzy App)"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "الاشتراك الثاني بنصف السعر + مكافأة إضافية عبر تطبيق Djezzy",
+        "fr": "2ème souscription à moitié prix + bonus via Djezzy App",
+        "en": "2nd subscription half price + bonus via Djezzy App"
+      },
+      "activationCode": "*707#",
+      "activationSteps": {
+        "ar": "اطلب *707# واختر DjezzyNet أو فعّل من تطبيق Djezzy للحصول على البونيس.",
+        "fr": "Composez *707# puis DjezzyNet ou passez par Djezzy App pour le bonus.",
+        "en": "Dial *707# for DjezzyNet or use Djezzy App for the extra data bonus."
+      },
+      "eligibility": {
+        "ar": "جميع زبائن جيزي (الأفراد والمؤسسات)",
+        "fr": "Tous clients Djezzy (particuliers et entreprises)",
+        "en": "All Djezzy customers (personal & business)"
+      },
+      "status": "promo",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-djezzynet-50",
+      "operatorId": "djezzy",
+      "family": "DjezzyNet",
+      "name": {
+        "ar": "DjezzyNet 50 دج",
+        "fr": "DjezzyNet 50",
+        "en": "DjezzyNet 50"
+      },
+      "priceDa": 50,
+      "validity": {
+        "ar": "24 ساعة",
+        "fr": "24 heures",
+        "en": "24 hours"
+      },
+      "data": {
+        "ar": "600 ميغا (+ 100 ميغا عبر التطبيق)",
+        "fr": "600 Mo (+ 100 Mo via Djezzy App)",
+        "en": "600 MB (+ 100 MB on Djezzy App)"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "الاشتراك الثاني بنصف السعر + مكافأة إضافية عبر تطبيق Djezzy",
+        "fr": "2ème souscription à moitié prix + bonus via Djezzy App",
+        "en": "2nd subscription half price + bonus via Djezzy App"
+      },
+      "activationCode": "*707#",
+      "activationSteps": {
+        "ar": "اطلب *707# واختر DjezzyNet أو فعّل من تطبيق Djezzy للحصول على البونيس.",
+        "fr": "Composez *707# puis DjezzyNet ou passez par Djezzy App pour le bonus.",
+        "en": "Dial *707# for DjezzyNet or use Djezzy App for the extra data bonus."
+      },
+      "eligibility": {
+        "ar": "جميع زبائن جيزي (الأفراد والمؤسسات)",
+        "fr": "Tous clients Djezzy (particuliers et entreprises)",
+        "en": "All Djezzy customers (personal & business)"
+      },
+      "status": "promo",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-djezzynet-100",
+      "operatorId": "djezzy",
+      "family": "DjezzyNet",
+      "name": {
+        "ar": "DjezzyNet 100 دج",
+        "fr": "DjezzyNet 100",
+        "en": "DjezzyNet 100"
+      },
+      "priceDa": 100,
+      "validity": {
+        "ar": "24 ساعة",
+        "fr": "24 heures",
+        "en": "24 hours"
+      },
+      "data": {
+        "ar": "2 جيغا (+ 100 ميغا عبر التطبيق)",
+        "fr": "2 Go (+ 100 Mo via Djezzy App)",
+        "en": "2 GB (+ 100 MB on Djezzy App)"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "الاشتراك الثاني بنصف السعر + مكافأة إضافية عبر تطبيق Djezzy",
+        "fr": "2ème souscription à moitié prix + bonus via Djezzy App",
+        "en": "2nd subscription half price + bonus via Djezzy App"
+      },
+      "activationCode": "*707#",
+      "activationSteps": {
+        "ar": "اطلب *707# واختر DjezzyNet أو فعّل من تطبيق Djezzy للحصول على البونيس.",
+        "fr": "Composez *707# puis DjezzyNet ou passez par Djezzy App pour le bonus.",
+        "en": "Dial *707# for DjezzyNet or use Djezzy App for the extra data bonus."
+      },
+      "eligibility": {
+        "ar": "جميع زبائن جيزي (الأفراد والمؤسسات)",
+        "fr": "Tous clients Djezzy (particuliers et entreprises)",
+        "en": "All Djezzy customers (personal & business)"
+      },
+      "status": "promo",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-djezzynet-150",
+      "operatorId": "djezzy",
+      "family": "DjezzyNet",
+      "name": {
+        "ar": "DjezzyNet 150 دج",
+        "fr": "DjezzyNet 150",
+        "en": "DjezzyNet 150"
+      },
+      "priceDa": 150,
+      "validity": {
+        "ar": "7 أيام",
+        "fr": "7 jours",
+        "en": "7 days"
+      },
+      "data": {
+        "ar": "4 جيغا (+ 500 ميغا عبر التطبيق)",
+        "fr": "4 Go (+ 500 Mo via Djezzy App)",
+        "en": "4 GB (+ 500 MB on Djezzy App)"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "الاشتراك الثاني بنصف السعر + مكافأة إضافية عبر تطبيق Djezzy",
+        "fr": "2ème souscription à moitié prix + bonus via Djezzy App",
+        "en": "2nd subscription half price + bonus via Djezzy App"
+      },
+      "activationCode": "*707#",
+      "activationSteps": {
+        "ar": "اطلب *707# واختر DjezzyNet أو فعّل من تطبيق Djezzy للحصول على البونيس.",
+        "fr": "Composez *707# puis DjezzyNet ou passez par Djezzy App pour le bonus.",
+        "en": "Dial *707# for DjezzyNet or use Djezzy App for the extra data bonus."
+      },
+      "eligibility": {
+        "ar": "جميع زبائن جيزي (الأفراد والمؤسسات)",
+        "fr": "Tous clients Djezzy (particuliers et entreprises)",
+        "en": "All Djezzy customers (personal & business)"
+      },
+      "status": "promo",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-djezzynet-300",
+      "operatorId": "djezzy",
+      "family": "DjezzyNet",
+      "name": {
+        "ar": "DjezzyNet 300 دج",
+        "fr": "DjezzyNet 300",
+        "en": "DjezzyNet 300"
+      },
+      "priceDa": 300,
+      "validity": {
+        "ar": "7 أيام",
+        "fr": "7 jours",
+        "en": "7 days"
+      },
+      "data": {
+        "ar": "10 جيغا (+ 500 ميغا عبر التطبيق)",
+        "fr": "10 Go (+ 500 Mo via Djezzy App)",
+        "en": "10 GB (+ 500 MB on Djezzy App)"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "الاشتراك الثاني بنصف السعر + مكافأة إضافية عبر تطبيق Djezzy",
+        "fr": "2ème souscription à moitié prix + bonus via Djezzy App",
+        "en": "2nd subscription half price + bonus via Djezzy App"
+      },
+      "activationCode": "*707#",
+      "activationSteps": {
+        "ar": "اطلب *707# واختر DjezzyNet أو فعّل من تطبيق Djezzy للحصول على البونيس.",
+        "fr": "Composez *707# puis DjezzyNet ou passez par Djezzy App pour le bonus.",
+        "en": "Dial *707# for DjezzyNet or use Djezzy App for the extra data bonus."
+      },
+      "eligibility": {
+        "ar": "جميع زبائن جيزي (الأفراد والمؤسسات)",
+        "fr": "Tous clients Djezzy (particuliers et entreprises)",
+        "en": "All Djezzy customers (personal & business)"
+      },
+      "status": "promo",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-djezzynet-500",
+      "operatorId": "djezzy",
+      "family": "DjezzyNet",
+      "name": {
+        "ar": "DjezzyNet 500 دج",
+        "fr": "DjezzyNet 500",
+        "en": "DjezzyNet 500"
+      },
+      "priceDa": 500,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "12 جيغا (+ 2 جيغا عبر التطبيق)",
+        "fr": "12 Go (+ 2 Go via Djezzy App)",
+        "en": "12 GB (+ 2 GB on Djezzy App)"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "الاشتراك الثاني بنصف السعر + مكافأة إضافية عبر تطبيق Djezzy",
+        "fr": "2ème souscription à moitié prix + bonus via Djezzy App",
+        "en": "2nd subscription half price + bonus via Djezzy App"
+      },
+      "activationCode": "*707#",
+      "activationSteps": {
+        "ar": "اطلب *707# واختر DjezzyNet أو فعّل من تطبيق Djezzy للحصول على البونيس.",
+        "fr": "Composez *707# puis DjezzyNet ou passez par Djezzy App pour le bonus.",
+        "en": "Dial *707# for DjezzyNet or use Djezzy App for the extra data bonus."
+      },
+      "eligibility": {
+        "ar": "جميع زبائن جيزي (الأفراد والمؤسسات)",
+        "fr": "Tous clients Djezzy (particuliers et entreprises)",
+        "en": "All Djezzy customers (personal & business)"
+      },
+      "status": "promo",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-djezzynet-1000",
+      "operatorId": "djezzy",
+      "family": "DjezzyNet",
+      "name": {
+        "ar": "DjezzyNet 1000 دج",
+        "fr": "DjezzyNet 1000",
+        "en": "DjezzyNet 1000"
+      },
+      "priceDa": 1000,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "30 جيغا (+ 2 جيغا عبر التطبيق)",
+        "fr": "30 Go (+ 2 Go via Djezzy App)",
+        "en": "30 GB (+ 2 GB on Djezzy App)"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "الاشتراك الثاني بنصف السعر + مكافأة إضافية عبر تطبيق Djezzy",
+        "fr": "2ème souscription à moitié prix + bonus via Djezzy App",
+        "en": "2nd subscription half price + bonus via Djezzy App"
+      },
+      "activationCode": "*707#",
+      "activationSteps": {
+        "ar": "اطلب *707# واختر DjezzyNet أو فعّل من تطبيق Djezzy للحصول على البونيس.",
+        "fr": "Composez *707# puis DjezzyNet ou passez par Djezzy App pour le bonus.",
+        "en": "Dial *707# for DjezzyNet or use Djezzy App for the extra data bonus."
+      },
+      "eligibility": {
+        "ar": "جميع زبائن جيزي (الأفراد والمؤسسات)",
+        "fr": "Tous clients Djezzy (particuliers et entreprises)",
+        "en": "All Djezzy customers (personal & business)"
+      },
+      "status": "promo",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-djezzynet-1500",
+      "operatorId": "djezzy",
+      "family": "DjezzyNet",
+      "name": {
+        "ar": "DjezzyNet 1500 دج",
+        "fr": "DjezzyNet 1500",
+        "en": "DjezzyNet 1500"
+      },
+      "priceDa": 1500,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "60 جيغا (+ 2 جيغا عبر التطبيق)",
+        "fr": "60 Go (+ 2 Go via Djezzy App)",
+        "en": "60 GB (+ 2 GB on Djezzy App)"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "الاشتراك الثاني بنصف السعر + مكافأة إضافية عبر تطبيق Djezzy",
+        "fr": "2ème souscription à moitié prix + bonus via Djezzy App",
+        "en": "2nd subscription half price + bonus via Djezzy App"
+      },
+      "activationCode": "*707#",
+      "activationSteps": {
+        "ar": "اطلب *707# واختر DjezzyNet أو فعّل من تطبيق Djezzy للحصول على البونيس.",
+        "fr": "Composez *707# puis DjezzyNet ou passez par Djezzy App pour le bonus.",
+        "en": "Dial *707# for DjezzyNet or use Djezzy App for the extra data bonus."
+      },
+      "eligibility": {
+        "ar": "جميع زبائن جيزي (الأفراد والمؤسسات)",
+        "fr": "Tous clients Djezzy (particuliers et entreprises)",
+        "en": "All Djezzy customers (personal & business)"
+      },
+      "status": "promo",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-special-1500",
+      "operatorId": "djezzy",
+      "family": "Hayla / Spécial",
+      "name": {
+        "ar": "جيزي سبيسيال 1500",
+        "fr": "Djezzy Spécial 1500",
+        "en": "Djezzy Special 1500"
+      },
+      "priceDa": 1500,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "45 جيغا إنترنت 4G",
+        "fr": "45 Go Internet 4G",
+        "en": "45 GB 4G Internet"
+      },
+      "calls": {
+        "ar": "غير محدودة نحو جيزي + 1500 دج لكل الشبكات",
+        "fr": "Illimités Djezzy + 1500 DA crédit tous réseaux",
+        "en": "Unlimited Djezzy + 1500 DA all-network credit"
+      },
+      "sms": {
+        "ar": "غير محدودة نحو جيزي",
+        "fr": "Illimités vers Djezzy",
+        "en": "Unlimited to Djezzy"
+      },
+      "bonuses": {
+        "ar": "فيسبوك ويوتيوب (حصة مخصصة مجانية)",
+        "fr": "Facebook & YouTube (quota dédié)",
+        "en": "Facebook & YouTube (dedicated quota)"
+      },
+      "activationCode": "*720#",
+      "activationSteps": {
+        "ar": "اطلب *720# أو عبر تطبيق Djezzy.",
+        "fr": "Composez *720# ou via Djezzy App.",
+        "en": "Dial *720# or via Djezzy App."
+      },
+      "eligibility": {
+        "ar": "شرائح جيزي سبيسيال وهايلة",
+        "fr": "Puces Djezzy Spécial / Hayla",
+        "en": "Djezzy Special / Hayla SIMs"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-hayla-bezzef-1200",
+      "operatorId": "djezzy",
+      "family": "Hayla Bezzef",
+      "name": {
+        "ar": "هايلة بزاف 1200",
+        "fr": "Hayla Bezzef 1200",
+        "en": "Hayla Bezzef 1200"
+      },
+      "priceDa": 1200,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "12 جيغا إنترنت 4G",
+        "fr": "12 Go Internet 4G",
+        "en": "12 GB 4G Internet"
+      },
+      "calls": {
+        "ar": "غير محدودة نحو جيزي + 1500 دج لكل الشبكات",
+        "fr": "Illimités Djezzy + 1500 DA crédit tous réseaux",
+        "en": "Unlimited Djezzy + 1500 DA all-network credit"
+      },
+      "sms": {
+        "ar": "غير محدودة نحو جيزي",
+        "fr": "SMS gratuits vers Djezzy",
+        "en": "Free SMS to Djezzy"
+      },
+      "bonuses": {
+        "ar": "متوفرة لزبائن هايلة بزاف القدامى والجدد",
+        "fr": "Offre classique Hayla Bezzef",
+        "en": "Classic Hayla Bezzef tier"
+      },
+      "activationCode": "*720#",
+      "activationSteps": {
+        "ar": "اطلب *720# واختر هايلة بزاف 1200.",
+        "fr": "Composez *720# et choisissez Hayla Bezzef 1200.",
+        "en": "Dial *720# and select Hayla Bezzef 1200."
+      },
+      "eligibility": {
+        "ar": "شرائح Hayla Bezzef",
+        "fr": "Puces Hayla Bezzef",
+        "en": "Hayla Bezzef SIMs"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-hayla-bezzef-1500",
+      "operatorId": "djezzy",
+      "family": "Hayla Bezzef",
+      "name": {
+        "ar": "هايلة بزاف 1500",
+        "fr": "Hayla Bezzef 1500",
+        "en": "Hayla Bezzef 1500"
+      },
+      "priceDa": 1500,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "40 جيغا إنترنت 4G",
+        "fr": "40 Go Internet 4G",
+        "en": "40 GB 4G Internet"
+      },
+      "calls": {
+        "ar": "غير محدودة نحو جيزي + 3000 دج لكل الشبكات",
+        "fr": "Illimités Djezzy + 3000 DA crédit tous réseaux",
+        "en": "Unlimited Djezzy + 3000 DA all-network credit"
+      },
+      "sms": {
+        "ar": "غير محدودة نحو جيزي",
+        "fr": "SMS illimités vers Djezzy",
+        "en": "Unlimited SMS to Djezzy"
+      },
+      "bonuses": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "activationCode": "*720#",
+      "activationSteps": {
+        "ar": "اطلب *720# واختر هايلة بزاف 1500.",
+        "fr": "Composez *720# et choisissez Hayla Bezzef 1500.",
+        "en": "Dial *720# and select Hayla Bezzef 1500."
+      },
+      "eligibility": {
+        "ar": "شرائح Hayla Bezzef",
+        "fr": "Puces Hayla Bezzef",
+        "en": "Hayla Bezzef SIMs"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-roam-fr-1000-mix",
+      "operatorId": "djezzy",
+      "family": "Roaming France",
+      "name": {
+        "ar": "Roaming France Mix 1000",
+        "fr": "Roaming France Mix 1000",
+        "en": "Roaming France Mix 1000"
+      },
+      "priceDa": 1000,
+      "validity": {
+        "ar": "7 أيام",
+        "fr": "7 jours",
+        "en": "7 days"
+      },
+      "data": {
+        "ar": "1 جيغا (فرنسا)",
+        "fr": "1 Go (France)",
+        "en": "1 GB (France)"
+      },
+      "calls": {
+        "ar": "10 د نحو جيزي + 10 د استقبال",
+        "fr": "10 min vers Djezzy + 10 min reçues",
+        "en": "10 min Djezzy + 10 min received"
+      },
+      "sms": {
+        "ar": "20 SMS",
+        "fr": "20 SMS",
+        "en": "20 SMS"
+      },
+      "bonuses": {
+        "ar": "صالح في فرنسا فقط (تنبيه: خارج الباقة 100 دج/ميغا للبوست باي)",
+        "fr": "Valable en France uniquement (hors forfait postpayé : 100 DA/Mo)",
+        "en": "France only (warning: postpaid out-of-bundle is 100 DA/MB)"
+      },
+      "activationCode": "*720*11#",
+      "activationSteps": {
+        "ar": "اطلب *720*11# أو تطبيق Djezzy أو الرقم 777.",
+        "fr": "Composez *720*11#, Djezzy App ou appelez le 777.",
+        "en": "Dial *720*11#, use Djezzy App, or call 777."
+      },
+      "eligibility": {
+        "ar": "يجب إجراء أول مكالمة في الجزائر للشريحة الجديدة.",
+        "fr": "Une nouvelle puce doit passer son 1er appel en Algérie.",
+        "en": "New SIM must make its first call in Algeria."
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-roam-fr-2000-mix",
+      "operatorId": "djezzy",
+      "family": "Roaming France",
+      "name": {
+        "ar": "Roaming France Mix 2000",
+        "fr": "Roaming France Mix 2000",
+        "en": "Roaming France Mix 2000"
+      },
+      "priceDa": 2000,
+      "validity": {
+        "ar": "15 يوماً",
+        "fr": "15 jours",
+        "en": "15 days"
+      },
+      "data": {
+        "ar": "2 جيغا (فرنسا)",
+        "fr": "2 Go (France)",
+        "en": "2 GB (France)"
+      },
+      "calls": {
+        "ar": "50 د نحو جيزي",
+        "fr": "50 min vers Djezzy",
+        "en": "50 min to Djezzy"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "صالح في فرنسا فقط (تنبيه: خارج الباقة 100 دج/ميغا للبوست باي)",
+        "fr": "Valable en France uniquement (hors forfait postpayé : 100 DA/Mo)",
+        "en": "France only (warning: postpaid out-of-bundle is 100 DA/MB)"
+      },
+      "activationCode": "*720*11#",
+      "activationSteps": {
+        "ar": "اطلب *720*11# أو تطبيق Djezzy أو الرقم 777.",
+        "fr": "Composez *720*11#, Djezzy App ou appelez le 777.",
+        "en": "Dial *720*11#, use Djezzy App, or call 777."
+      },
+      "eligibility": {
+        "ar": "يجب إجراء أول مكالمة في الجزائر للشريحة الجديدة.",
+        "fr": "Une nouvelle puce doit passer son 1er appel en Algérie.",
+        "en": "New SIM must make its first call in Algeria."
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-roam-fr-5000-mix",
+      "operatorId": "djezzy",
+      "family": "Roaming France",
+      "name": {
+        "ar": "Roaming France Mix 5000",
+        "fr": "Roaming France Mix 5000",
+        "en": "Roaming France Mix 5000"
+      },
+      "priceDa": 5000,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "8 جيغا (فرنسا)",
+        "fr": "8 Go (France)",
+        "en": "8 GB (France)"
+      },
+      "calls": {
+        "ar": "30 د نحو جيزي + 40 د استقبال",
+        "fr": "30 min vers Djezzy + 40 min reçues",
+        "en": "30 min Djezzy + 40 min received"
+      },
+      "sms": {
+        "ar": "40 SMS",
+        "fr": "40 SMS",
+        "en": "40 SMS"
+      },
+      "bonuses": {
+        "ar": "صالح في فرنسا فقط (تنبيه: خارج الباقة 100 دج/ميغا للبوست باي)",
+        "fr": "Valable en France uniquement (hors forfait postpayé : 100 DA/Mo)",
+        "en": "France only (warning: postpaid out-of-bundle is 100 DA/MB)"
+      },
+      "activationCode": "*720*11#",
+      "activationSteps": {
+        "ar": "اطلب *720*11# أو تطبيق Djezzy أو الرقم 777.",
+        "fr": "Composez *720*11#, Djezzy App ou appelez le 777.",
+        "en": "Dial *720*11#, use Djezzy App, or call 777."
+      },
+      "eligibility": {
+        "ar": "يجب إجراء أول مكالمة في الجزائر للشريحة الجديدة.",
+        "fr": "Une nouvelle puce doit passer son 1er appel en Algérie.",
+        "en": "New SIM must make its first call in Algeria."
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-roam-fr-1000-net",
+      "operatorId": "djezzy",
+      "family": "Roaming France",
+      "name": {
+        "ar": "Roaming France Data 1000",
+        "fr": "Roaming France Data 1000",
+        "en": "Roaming France Data 1000"
+      },
+      "priceDa": 1000,
+      "validity": {
+        "ar": "7 أيام",
+        "fr": "7 jours",
+        "en": "7 days"
+      },
+      "data": {
+        "ar": "2 جيغا (فرنسا)",
+        "fr": "2 Go (France)",
+        "en": "2 GB (France)"
+      },
+      "calls": {
+        "ar": "غير مشمولة",
+        "fr": "Non inclus",
+        "en": "Not included"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "صالح في فرنسا فقط (تنبيه: خارج الباقة 100 دج/ميغا للبوست باي)",
+        "fr": "Valable en France uniquement (hors forfait postpayé : 100 DA/Mo)",
+        "en": "France only (warning: postpaid out-of-bundle is 100 DA/MB)"
+      },
+      "activationCode": "*720*11#",
+      "activationSteps": {
+        "ar": "اطلب *720*11# أو تطبيق Djezzy أو الرقم 777.",
+        "fr": "Composez *720*11#, Djezzy App ou appelez le 777.",
+        "en": "Dial *720*11#, use Djezzy App, or call 777."
+      },
+      "eligibility": {
+        "ar": "يجب إجراء أول مكالمة في الجزائر للشريحة الجديدة.",
+        "fr": "Une nouvelle puce doit passer son 1er appel en Algérie.",
+        "en": "New SIM must make its first call in Algeria."
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-roam-fr-2000-net",
+      "operatorId": "djezzy",
+      "family": "Roaming France",
+      "name": {
+        "ar": "Roaming France Data 2000",
+        "fr": "Roaming France Data 2000",
+        "en": "Roaming France Data 2000"
+      },
+      "priceDa": 2000,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "5 جيغا (فرنسا)",
+        "fr": "5 Go (France)",
+        "en": "5 GB (France)"
+      },
+      "calls": {
+        "ar": "غير مشمولة",
+        "fr": "Non inclus",
+        "en": "Not included"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "صالح في فرنسا فقط (تنبيه: خارج الباقة 100 دج/ميغا للبوست باي)",
+        "fr": "Valable en France uniquement (hors forfait postpayé : 100 DA/Mo)",
+        "en": "France only (warning: postpaid out-of-bundle is 100 DA/MB)"
+      },
+      "activationCode": "*720*11#",
+      "activationSteps": {
+        "ar": "اطلب *720*11# أو تطبيق Djezzy أو الرقم 777.",
+        "fr": "Composez *720*11#, Djezzy App ou appelez le 777.",
+        "en": "Dial *720*11#, use Djezzy App, or call 777."
+      },
+      "eligibility": {
+        "ar": "يجب إجراء أول مكالمة في الجزائر للشريحة الجديدة.",
+        "fr": "Une nouvelle puce doit passer son 1er appel en Algérie.",
+        "en": "New SIM must make its first call in Algeria."
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-roam-fr-500-net",
+      "operatorId": "ooredoo",
+      "family": "Roaming France",
+      "name": {
+        "ar": "Roaming France Data 500",
+        "fr": "Roaming France Data 500",
+        "en": "Roaming France Data 500"
+      },
+      "priceDa": 500,
+      "validity": {
+        "ar": "24 ساعة",
+        "fr": "1 jour",
+        "en": "1 day"
+      },
+      "data": {
+        "ar": "300 ميغا (فرنسا)",
+        "fr": "300 Mo (France)",
+        "en": "300 MB (France)"
+      },
+      "calls": {
+        "ar": "غير مشمولة",
+        "fr": "Non inclus",
+        "en": "Not included"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "شبكات SFR و Bouygues و Orange و Free (إنترنت فقط مع Free). خارج الباقة: 5 دج/ميغا",
+        "fr": "Réseaux SFR, Bouygues, Orange, Free (data seule sur Free). Hors forfait : 5 DA/Mo",
+        "en": "SFR, Bouygues, Orange & Free (data only on Free). Out-of-bundle: 5 DA/MB"
+      },
+      "activationCode": "*160#",
+      "activationSteps": {
+        "ar": "اطلب *160# أو *151# للتفعيل. فحص الرصيد في الخارج: *200#.",
+        "fr": "Composez *160# ou *151#. Solde à l’étranger : *200#.",
+        "en": "Dial *160# or *151# to activate. Balance abroad: *200#."
+      },
+      "eligibility": {
+        "ar": "مسبق الدفع (التجوال مفعّل تلقائياً ومجاناً)",
+        "fr": "Prépayé (roaming activé par défaut gratuitement)",
+        "en": "Prepaid (roaming enabled by default for free)"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-roam-fr-1000-net",
+      "operatorId": "ooredoo",
+      "family": "Roaming France",
+      "name": {
+        "ar": "Roaming France Data 1000",
+        "fr": "Roaming France Data 1000",
+        "en": "Roaming France Data 1000"
+      },
+      "priceDa": 1000,
+      "validity": {
+        "ar": "5 أيام",
+        "fr": "5 jours",
+        "en": "5 days"
+      },
+      "data": {
+        "ar": "2 جيغا (فرنسا)",
+        "fr": "2 Go (France)",
+        "en": "2 GB (France)"
+      },
+      "calls": {
+        "ar": "غير مشمولة",
+        "fr": "Non inclus",
+        "en": "Not included"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "شبكات SFR و Bouygues و Orange و Free (إنترنت فقط مع Free). خارج الباقة: 5 دج/ميغا",
+        "fr": "Réseaux SFR, Bouygues, Orange, Free (data seule sur Free). Hors forfait : 5 DA/Mo",
+        "en": "SFR, Bouygues, Orange & Free (data only on Free). Out-of-bundle: 5 DA/MB"
+      },
+      "activationCode": "*160#",
+      "activationSteps": {
+        "ar": "اطلب *160# أو *151# للتفعيل. فحص الرصيد في الخارج: *200#.",
+        "fr": "Composez *160# ou *151#. Solde à l’étranger : *200#.",
+        "en": "Dial *160# or *151# to activate. Balance abroad: *200#."
+      },
+      "eligibility": {
+        "ar": "مسبق الدفع (التجوال مفعّل تلقائياً ومجاناً)",
+        "fr": "Prépayé (roaming activé par défaut gratuitement)",
+        "en": "Prepaid (roaming enabled by default for free)"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-roam-fr-2000-net",
+      "operatorId": "ooredoo",
+      "family": "Roaming France",
+      "name": {
+        "ar": "Roaming France Data 2000",
+        "fr": "Roaming France Data 2000",
+        "en": "Roaming France Data 2000"
+      },
+      "priceDa": 2000,
+      "validity": {
+        "ar": "10 أيام",
+        "fr": "10 jours",
+        "en": "10 days"
+      },
+      "data": {
+        "ar": "10 جيغا (فرنسا)",
+        "fr": "10 Go (France)",
+        "en": "10 GB (France)"
+      },
+      "calls": {
+        "ar": "غير مشمولة",
+        "fr": "Non inclus",
+        "en": "Not included"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "شبكات SFR و Bouygues و Orange و Free (إنترنت فقط مع Free). خارج الباقة: 5 دج/ميغا",
+        "fr": "Réseaux SFR, Bouygues, Orange, Free (data seule sur Free). Hors forfait : 5 DA/Mo",
+        "en": "SFR, Bouygues, Orange & Free (data only on Free). Out-of-bundle: 5 DA/MB"
+      },
+      "activationCode": "*160#",
+      "activationSteps": {
+        "ar": "اطلب *160# أو *151# للتفعيل. فحص الرصيد في الخارج: *200#.",
+        "fr": "Composez *160# ou *151#. Solde à l’étranger : *200#.",
+        "en": "Dial *160# or *151# to activate. Balance abroad: *200#."
+      },
+      "eligibility": {
+        "ar": "مسبق الدفع (التجوال مفعّل تلقائياً ومجاناً)",
+        "fr": "Prépayé (roaming activé par défaut gratuitement)",
+        "en": "Prepaid (roaming enabled by default for free)"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-roam-fr-5000-net",
+      "operatorId": "ooredoo",
+      "family": "Roaming France",
+      "name": {
+        "ar": "Roaming France Data 5000",
+        "fr": "Roaming France Data 5000",
+        "en": "Roaming France Data 5000"
+      },
+      "priceDa": 5000,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "25 جيغا (فرنسا)",
+        "fr": "25 Go (France)",
+        "en": "25 GB (France)"
+      },
+      "calls": {
+        "ar": "غير مشمولة",
+        "fr": "Non inclus",
+        "en": "Not included"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "شبكات SFR و Bouygues و Orange و Free (إنترنت فقط مع Free). خارج الباقة: 5 دج/ميغا",
+        "fr": "Réseaux SFR, Bouygues, Orange, Free (data seule sur Free). Hors forfait : 5 DA/Mo",
+        "en": "SFR, Bouygues, Orange & Free (data only on Free). Out-of-bundle: 5 DA/MB"
+      },
+      "activationCode": "*160#",
+      "activationSteps": {
+        "ar": "اطلب *160# أو *151# للتفعيل. فحص الرصيد في الخارج: *200#.",
+        "fr": "Composez *160# ou *151#. Solde à l’étranger : *200#.",
+        "en": "Dial *160# or *151# to activate. Balance abroad: *200#."
+      },
+      "eligibility": {
+        "ar": "مسبق الدفع (التجوال مفعّل تلقائياً ومجاناً)",
+        "fr": "Prépayé (roaming activé par défaut gratuitement)",
+        "en": "Prepaid (roaming enabled by default for free)"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-roam-fr-1000-mix",
+      "operatorId": "ooredoo",
+      "family": "Roaming France",
+      "name": {
+        "ar": "Roaming France Mix 1000",
+        "fr": "Roaming France Mix 1000",
+        "en": "Roaming France Mix 1000"
+      },
+      "priceDa": 1000,
+      "validity": {
+        "ar": "3 أيام",
+        "fr": "3 jours",
+        "en": "3 days"
+      },
+      "data": {
+        "ar": "400 ميغا (فرنسا)",
+        "fr": "400 Mo (France)",
+        "en": "400 MB (France)"
+      },
+      "calls": {
+        "ar": "20 د استقبال",
+        "fr": "20 min reçues",
+        "en": "20 min received"
+      },
+      "sms": {
+        "ar": "20 SMS",
+        "fr": "20 SMS",
+        "en": "20 SMS"
+      },
+      "bonuses": {
+        "ar": "شبكات SFR و Bouygues و Orange و Free (إنترنت فقط مع Free). خارج الباقة: 5 دج/ميغا",
+        "fr": "Réseaux SFR, Bouygues, Orange, Free (data seule sur Free). Hors forfait : 5 DA/Mo",
+        "en": "SFR, Bouygues, Orange & Free (data only on Free). Out-of-bundle: 5 DA/MB"
+      },
+      "activationCode": "*160#",
+      "activationSteps": {
+        "ar": "اطلب *160# أو *151# للتفعيل. فحص الرصيد في الخارج: *200#.",
+        "fr": "Composez *160# ou *151#. Solde à l’étranger : *200#.",
+        "en": "Dial *160# or *151# to activate. Balance abroad: *200#."
+      },
+      "eligibility": {
+        "ar": "مسبق الدفع (التجوال مفعّل تلقائياً ومجاناً)",
+        "fr": "Prépayé (roaming activé par défaut gratuitement)",
+        "en": "Prepaid (roaming enabled by default for free)"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-roam-fr-2000-mix",
+      "operatorId": "ooredoo",
+      "family": "Roaming France",
+      "name": {
+        "ar": "Roaming France Mix 2000",
+        "fr": "Roaming France Mix 2000",
+        "en": "Roaming France Mix 2000"
+      },
+      "priceDa": 2000,
+      "validity": {
+        "ar": "7 أيام",
+        "fr": "7 jours",
+        "en": "7 days"
+      },
+      "data": {
+        "ar": "1 جيغا (فرنسا)",
+        "fr": "1 Go (France)",
+        "en": "1 GB (France)"
+      },
+      "calls": {
+        "ar": "60 د أوريدو + 2 د محلية + 20 د استقبال",
+        "fr": "60 min Ooredoo + 2 min local + 20 min reçues",
+        "en": "60m Ooredoo + 2m local + 20m received"
+      },
+      "sms": {
+        "ar": "20 SMS",
+        "fr": "20 SMS",
+        "en": "20 SMS"
+      },
+      "bonuses": {
+        "ar": "شبكات SFR و Bouygues و Orange و Free (إنترنت فقط مع Free). خارج الباقة: 5 دج/ميغا",
+        "fr": "Réseaux SFR, Bouygues, Orange, Free (data seule sur Free). Hors forfait : 5 DA/Mo",
+        "en": "SFR, Bouygues, Orange & Free (data only on Free). Out-of-bundle: 5 DA/MB"
+      },
+      "activationCode": "*160#",
+      "activationSteps": {
+        "ar": "اطلب *160# أو *151# للتفعيل. فحص الرصيد في الخارج: *200#.",
+        "fr": "Composez *160# ou *151#. Solde à l’étranger : *200#.",
+        "en": "Dial *160# or *151# to activate. Balance abroad: *200#."
+      },
+      "eligibility": {
+        "ar": "مسبق الدفع (التجوال مفعّل تلقائياً ومجاناً)",
+        "fr": "Prépayé (roaming activé par défaut gratuitement)",
+        "en": "Prepaid (roaming enabled by default for free)"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-roam-fr-5000-mix",
+      "operatorId": "ooredoo",
+      "family": "Roaming France",
+      "name": {
+        "ar": "Roaming France Mix 5000",
+        "fr": "Roaming France Mix 5000",
+        "en": "Roaming France Mix 5000"
+      },
+      "priceDa": 5000,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "5 جيغا (فرنسا)",
+        "fr": "5 Go (France)",
+        "en": "5 GB (France)"
+      },
+      "calls": {
+        "ar": "20 د أوريدو + 40 د استقبال",
+        "fr": "20 min Ooredoo + 40 min reçues",
+        "en": "20m Ooredoo + 40m received"
+      },
+      "sms": {
+        "ar": "40 SMS",
+        "fr": "40 SMS",
+        "en": "40 SMS"
+      },
+      "bonuses": {
+        "ar": "شبكات SFR و Bouygues و Orange و Free (إنترنت فقط مع Free). خارج الباقة: 5 دج/ميغا",
+        "fr": "Réseaux SFR, Bouygues, Orange, Free (data seule sur Free). Hors forfait : 5 DA/Mo",
+        "en": "SFR, Bouygues, Orange & Free (data only on Free). Out-of-bundle: 5 DA/MB"
+      },
+      "activationCode": "*160#",
+      "activationSteps": {
+        "ar": "اطلب *160# أو *151# للتفعيل. فحص الرصيد في الخارج: *200#.",
+        "fr": "Composez *160# ou *151#. Solde à l’étranger : *200#.",
+        "en": "Dial *160# or *151# to activate. Balance abroad: *200#."
+      },
+      "eligibility": {
+        "ar": "مسبق الدفع (التجوال مفعّل تلقائياً ومجاناً)",
+        "fr": "Prépayé (roaming activé par défaut gratuitement)",
+        "en": "Prepaid (roaming enabled by default for free)"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-roam-eu-2000",
+      "operatorId": "ooredoo",
+      "family": "Roaming Europe",
+      "name": {
+        "ar": "Roaming Europe 2000",
+        "fr": "Roaming Europe 2000",
+        "en": "Roaming Europe 2000"
+      },
+      "priceDa": 2000,
+      "validity": {
+        "ar": "10 أيام",
+        "fr": "10 jours",
+        "en": "10 days"
+      },
+      "data": {
+        "ar": "3 جيغا (22 دولة أوروبية)",
+        "fr": "3 Go (22 pays européens)",
+        "en": "3 GB (22 European countries)"
+      },
+      "calls": {
+        "ar": "غير مشمولة",
+        "fr": "Non inclus",
+        "en": "Not included"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "شبكات SFR و Bouygues و Orange و Free (إنترنت فقط مع Free). خارج الباقة: 5 دج/ميغا",
+        "fr": "Réseaux SFR, Bouygues, Orange, Free (data seule sur Free). Hors forfait : 5 DA/Mo",
+        "en": "SFR, Bouygues, Orange & Free (data only on Free). Out-of-bundle: 5 DA/MB"
+      },
+      "activationCode": "*160#",
+      "activationSteps": {
+        "ar": "اطلب *160# أو *151# للتفعيل. فحص الرصيد في الخارج: *200#.",
+        "fr": "Composez *160# ou *151#. Solde à l’étranger : *200#.",
+        "en": "Dial *160# or *151# to activate. Balance abroad: *200#."
+      },
+      "eligibility": {
+        "ar": "مسبق الدفع (التجوال مفعّل تلقائياً ومجاناً)",
+        "fr": "Prépayé (roaming activé par défaut gratuitement)",
+        "en": "Prepaid (roaming enabled by default for free)"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-roam-eu-5000",
+      "operatorId": "ooredoo",
+      "family": "Roaming Europe",
+      "name": {
+        "ar": "Roaming Europe 5000",
+        "fr": "Roaming Europe 5000",
+        "en": "Roaming Europe 5000"
+      },
+      "priceDa": 5000,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "10 جيغا (22 دولة أوروبية)",
+        "fr": "10 Go (22 pays européens)",
+        "en": "10 GB (22 European countries)"
+      },
+      "calls": {
+        "ar": "غير مشمولة",
+        "fr": "Non inclus",
+        "en": "Not included"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "شبكات SFR و Bouygues و Orange و Free (إنترنت فقط مع Free). خارج الباقة: 5 دج/ميغا",
+        "fr": "Réseaux SFR, Bouygues, Orange, Free (data seule sur Free). Hors forfait : 5 DA/Mo",
+        "en": "SFR, Bouygues, Orange & Free (data only on Free). Out-of-bundle: 5 DA/MB"
+      },
+      "activationCode": "*160#",
+      "activationSteps": {
+        "ar": "اطلب *160# أو *151# للتفعيل. فحص الرصيد في الخارج: *200#.",
+        "fr": "Composez *160# ou *151#. Solde à l’étranger : *200#.",
+        "en": "Dial *160# or *151# to activate. Balance abroad: *200#."
+      },
+      "eligibility": {
+        "ar": "مسبق الدفع (التجوال مفعّل تلقائياً ومجاناً)",
+        "fr": "Prépayé (roaming activé par défaut gratuitement)",
+        "en": "Prepaid (roaming enabled by default for free)"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "at-idoom-100",
+      "operatorId": "idoom4g",
+      "family": "Idoom 4G LTE",
+      "name": {
+        "ar": "تعبئة إيدوم 4G — 100 دج",
+        "fr": "Recharge Idoom 4G — 100 DA",
+        "en": "Idoom 4G Top-up — 100 DA"
+      },
+      "priceDa": 100,
+      "validity": {
+        "ar": "24 ساعة",
+        "fr": "24 heures",
+        "en": "24 hours"
+      },
+      "data": {
+        "ar": "2 جيغا إنترنت 4G",
+        "fr": "2 Go Internet 4G",
+        "en": "2 GB 4G Internet"
+      },
+      "calls": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "تعبئة سريعة ليوم واحد",
+        "fr": "Recharge dépannage 1 jour",
+        "en": "Quick 1-day top-up"
+      },
+      "activationCode": "1500",
+      "activationSteps": {
+        "ar": "عبر بطاقة التعبئة أو الفضاء الإلكتروني على algerietelecom.dz أو تطبيق My Idoom.",
+        "fr": "Par ticket, espace client algerietelecom.dz ou appli My Idoom.",
+        "en": "Via voucher, algerietelecom.dz portal, or My Idoom app."
+      },
+      "eligibility": {
+        "ar": "مشتركي Idoom 4G LTE",
+        "fr": "Abonnés Idoom 4G LTE",
+        "en": "Idoom 4G LTE subscribers"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "at-idoom-1999-pack",
+      "operatorId": "idoom4g",
+      "family": "Idoom 4G Packs",
+      "name": {
+        "ar": "عرض مودم مسترجع + 150 جيغا (1999 دج)",
+        "fr": "Pack Idoom 4G (Modem récup. + 150 Go)",
+        "en": "Idoom 4G Refurbished Modem + 150 GB"
+      },
+      "priceDa": 1999,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "150 جيغا إنترنت 4G LTE",
+        "fr": "150 Go Internet 4G LTE",
+        "en": "150 GB 4G LTE Internet"
+      },
+      "calls": {
+        "ar": "مكالمات غير محدودة نحو الثابت وشبكة VoLTE",
+        "fr": "Appels illimités fixe national et Idoom 4G VoLTE",
+        "en": "Unlimited national landline & Idoom VoLTE calls"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "مودم 4G مسترجع (حسب توفر المخزون)",
+        "fr": "Modem 4G de récupération (selon stock disponible)",
+        "en": "Refurbished 4G modem (subject to stock)"
+      },
+      "activationCode": "1500",
+      "activationSteps": {
+        "ar": "متاح في الوكالات التجارية لاتصالات الجزائر (Actel).",
+        "fr": "Disponible dans les agences commerciales Algérie Télécom (Actel).",
+        "en": "Available at Algérie Télécom (Actel) agencies."
+      },
+      "eligibility": {
+        "ar": "مشتركين جدد حسب توفر المخزون",
+        "fr": "Nouveaux abonnés selon stock",
+        "en": "New subscribers subject to stock"
+      },
+      "status": "promo",
       "lastVerified": "2026-12-30"
     }
   ]

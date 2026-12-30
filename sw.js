@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'dz-sim-shell-v3';
-const DATA_CACHE = 'dz-sim-data-v3';
+const SHELL_CACHE = 'dz-sim-shell-v4';
+const DATA_CACHE = 'dz-sim-data-v4';
 
 const SHELL_ASSETS = [
   './',
