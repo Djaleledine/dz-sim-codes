@@ -2,6 +2,15 @@ import { createCatalogStore, isValidFeedUrl, STORAGE_KEYS } from './store.js';
 import { filterCatalog } from './search.js';
 import { detectInitialLang, getDirection, pickLocalized, t } from './i18n.js';
 import {
+  CREDITS_STORAGE_KEY,
+  NOTES_STORAGE_KEY,
+  filterCredits,
+  loadCredits,
+  summarizeCredits,
+  toggleCreditPaid,
+  validateCreditEntry,
+} from './credits.js';
+import {
   renderCodeGroups,
   renderManagerList,
   renderOfferDetail,
@@ -14,6 +23,7 @@ const DEFAULT_FEED_URL = './data/catalog.json';
 
 const state = {
   lang: 'fr',
+  activeView: 'sim',
   activeOperatorId: 'mobilis',
   query: '',
   searchAll: false,
@@ -23,6 +33,11 @@ const state = {
   manageOperatorId: 'mobilis',
   editingOfferId: null,
   editingCodeId: null,
+  credits: [],
+  creditFilter: 'all',
+  creditQuery: '',
+  editingCreditId: null,
+  notes: [],
   loaded: false,
 };
 
@@ -34,7 +49,10 @@ let deferredInstallPrompt = null;
 function cacheElements() {
   const ids = [
     'app-title', 'app-subtitle', 'install-app-btn', 'install-app-label',
-    'open-manage-btn', 'operator-tabs',
+    'open-manage-btn', 'main-tabs', 'nav-sim-label', 'nav-credits-label',
+    'nav-credits-badge', 'nav-notes-label', 'nav-calc-label',
+    'operator-tabs-wrap', 'operator-tabs',
+    'view-sim', 'view-credits', 'view-notes', 'view-calc',
     'offline-banner', 'update-banner', 'search-input', 'search-all-toggle',
     'search-all-label', 'section-pills', 'sec-all-btn', 'sec-codes-btn',
     'sec-offers-btn', 'results-count', 'catalog-freshness', 'quick-sync-btn',
@@ -43,6 +61,26 @@ function cacheElements() {
     'cat-technical-btn', 'codes-container', 'offers-section', 'offers-heading',
     'offers-container', 'empty-state', 'empty-title', 'empty-hint',
     'search-other-ops-btn', 'reset-filters-btn',
+    'credits-heading', 'credits-subtitle', 'add-credit-btn',
+    'credits-unpaid-label', 'credits-unpaid-total', 'credits-paid-label',
+    'credits-paid-total', 'credits-open-label', 'credits-open-count',
+    'credits-search-input', 'credits-filter-pills',
+    'cr-filter-all', 'cr-filter-unpaid', 'cr-filter-paid',
+    'credits-list', 'credits-export-btn', 'credits-import-label',
+    'credits-import-input', 'credits-feedback',
+    'credit-dialog', 'credit-dialog-title', 'credit-dialog-close',
+    'credit-form', 'credit-customer-label', 'credit-customer-input',
+    'credit-phone-label', 'credit-phone-input', 'credit-amount-label',
+    'credit-amount-input', 'credit-date-label', 'credit-date-input',
+    'credit-note-label', 'credit-note-input', 'credit-status-label',
+    'credit-status-select', 'credit-opt-unpaid', 'credit-opt-paid',
+    'credit-form-error', 'credit-save-btn', 'credit-cancel-btn',
+    'notes-heading', 'notes-subtitle', 'notes-clear-done-btn',
+    'notes-form', 'notes-input', 'notes-add-btn', 'notes-list',
+    'calc-heading', 'calc-subtitle', 'calc-reset-btn',
+    'calc-total-label', 'calc-total-input', 'calc-paid-label',
+    'calc-paid-input', 'calc-result-box', 'calc-result-label',
+    'calc-result-value', 'calc-quick-label', 'calc-tally-grid',
     'install-dialog', 'install-dialog-title', 'install-dialog-close',
     'install-ready-text', 'install-steps-text', 'install-got-it-btn',
     'offer-dialog', 'offer-dialog-operator', 'offer-dialog-title',
@@ -96,6 +134,10 @@ function applyLanguage(lang) {
   document.title = `${t(lang, 'appTitle')} — ${t(lang, 'appSubtitle')}`;
   els['app-title'].textContent = t(lang, 'appTitle');
   els['app-subtitle'].textContent = t(lang, 'appSubtitle');
+  els['nav-sim-label'].textContent = t(lang, 'navSim');
+  els['nav-credits-label'].textContent = t(lang, 'navCredits');
+  els['nav-notes-label'].textContent = t(lang, 'navNotes');
+  els['nav-calc-label'].textContent = t(lang, 'navCalc');
   els['install-app-label'].textContent = t(lang, 'installApp');
   els['install-app-btn'].setAttribute('aria-label', t(lang, 'installDialogTitle'));
   els['install-app-btn'].setAttribute('title', t(lang, 'installDialogTitle'));
@@ -104,6 +146,41 @@ function applyLanguage(lang) {
   els['install-ready-text'].textContent = t(lang, 'installReadyText');
   els['install-steps-text'].textContent = t(lang, isIos() ? 'installIosSteps' : 'installGenericSteps');
   els['install-got-it-btn'].textContent = t(lang, 'installGotIt');
+  els['credits-heading'].textContent = t(lang, 'creditsHeading');
+  els['credits-subtitle'].textContent = t(lang, 'creditsSubtitle');
+  els['add-credit-btn'].textContent = t(lang, 'creditsAddBtn');
+  els['credits-unpaid-label'].textContent = t(lang, 'creditsUnpaidTotal');
+  els['credits-paid-label'].textContent = t(lang, 'creditsPaidTotal');
+  els['credits-open-label'].textContent = t(lang, 'creditsOpenClients');
+  els['credits-search-input'].placeholder = t(lang, 'creditsSearchPlaceholder');
+  els['cr-filter-all'].textContent = t(lang, 'creditsFilterAll');
+  els['cr-filter-unpaid'].textContent = t(lang, 'creditsFilterUnpaid');
+  els['cr-filter-paid'].textContent = t(lang, 'creditsFilterPaid');
+  els['credits-export-btn'].textContent = t(lang, 'creditsExportBtn');
+  els['credits-import-label'].textContent = t(lang, 'creditsImportBtn');
+  els['credit-dialog-title'].textContent = t(lang, 'creditsAddBtn').replace(/^\+\s*/, '');
+  els['credit-dialog-close'].setAttribute('aria-label', t(lang, 'close'));
+  els['credit-customer-label'].textContent = t(lang, 'creditsCustomerLabel');
+  els['credit-phone-label'].textContent = t(lang, 'creditsPhoneLabel');
+  els['credit-amount-label'].textContent = t(lang, 'creditsAmountLabel');
+  els['credit-date-label'].textContent = t(lang, 'creditsDateLabel');
+  els['credit-note-label'].textContent = t(lang, 'creditsNoteLabel');
+  els['credit-status-label'].textContent = t(lang, 'creditsStatusLabel');
+  els['credit-opt-unpaid'].textContent = t(lang, 'creditsStatusUnpaid');
+  els['credit-opt-paid'].textContent = t(lang, 'creditsStatusPaid');
+  els['credit-save-btn'].textContent = t(lang, 'saveBtn');
+  els['credit-cancel-btn'].textContent = t(lang, 'cancelBtn');
+  els['notes-heading'].textContent = t(lang, 'notesHeading');
+  els['notes-subtitle'].textContent = t(lang, 'notesSubtitle');
+  els['notes-input'].placeholder = t(lang, 'notesPlaceholder');
+  els['notes-add-btn'].textContent = t(lang, 'notesAddBtn');
+  els['notes-clear-done-btn'].textContent = t(lang, 'notesClearDone');
+  els['calc-heading'].textContent = t(lang, 'calcHeading');
+  els['calc-subtitle'].textContent = t(lang, 'calcSubtitle');
+  els['calc-reset-btn'].textContent = t(lang, 'calcResetBtn');
+  els['calc-total-label'].textContent = t(lang, 'calcTotalLabel');
+  els['calc-paid-label'].textContent = t(lang, 'calcPaidLabel');
+  els['calc-quick-label'].textContent = t(lang, 'calcQuickTallyLabel');
   els['open-manage-btn'].setAttribute('aria-label', t(lang, 'manageCatalog'));
   els['open-manage-btn'].setAttribute('title', t(lang, 'manageCatalog'));
   els['search-input'].placeholder = t(lang, 'searchPlaceholder');
@@ -600,6 +677,9 @@ function wireEvents() {
     btn.addEventListener('click', () => {
       applyLanguage(btn.dataset.lang);
       renderAll();
+      renderCredits();
+      renderNotes();
+      updateCalcDisplay();
     });
   }
 
@@ -759,6 +839,363 @@ function wireEvents() {
   window.addEventListener('offline', updateOfflineUI);
 }
 
+function setActiveView(view) {
+  state.activeView = view;
+  for (const btn of els['main-tabs'].querySelectorAll('.main-tab')) {
+    const active = btn.dataset.view === view;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  }
+  els['operator-tabs-wrap'].hidden = view !== 'sim';
+  els['view-sim'].hidden = view !== 'sim';
+  els['view-credits'].hidden = view !== 'credits';
+  els['view-notes'].hidden = view !== 'notes';
+  els['view-calc'].hidden = view !== 'calc';
+
+  if (view === 'credits') renderCredits();
+  if (view === 'notes') renderNotes();
+  if (view === 'calc') updateCalcDisplay();
+}
+
+function loadShopData() {
+  state.credits = loadCredits(safeStorageGet(CREDITS_STORAGE_KEY));
+  try {
+    const rawNotes = safeStorageGet(NOTES_STORAGE_KEY);
+    const parsed = rawNotes ? JSON.parse(rawNotes) : [];
+    state.notes = Array.isArray(parsed)
+      ? parsed.filter((n) => n && typeof n.id === 'string' && typeof n.text === 'string')
+      : [];
+  } catch {
+    state.notes = [];
+  }
+}
+
+function saveCredits() {
+  safeStorageSet(CREDITS_STORAGE_KEY, JSON.stringify(state.credits));
+}
+
+function saveNotes() {
+  safeStorageSet(NOTES_STORAGE_KEY, JSON.stringify(state.notes));
+}
+
+function formatDa(amount) {
+  return `${Math.round(Number(amount) || 0)} ${t(state.lang, 'currencyDa')}`;
+}
+
+function renderCredits() {
+  const stats = summarizeCredits(state.credits);
+  els['credits-unpaid-total'].textContent = formatDa(stats.unpaidTotal);
+  els['credits-paid-total'].textContent = formatDa(stats.paidTotal);
+  els['credits-open-count'].textContent = String(stats.unpaidCount);
+
+  const badge = els['nav-credits-badge'];
+  if (stats.unpaidCount > 0) {
+    badge.textContent = String(stats.unpaidCount);
+    badge.hidden = false;
+  } else {
+    badge.hidden = true;
+  }
+
+  for (const pill of els['credits-filter-pills'].querySelectorAll('.pill')) {
+    const active = pill.dataset.creditFilter === state.creditFilter;
+    pill.classList.toggle('active', active);
+    pill.setAttribute('aria-pressed', String(active));
+  }
+
+  const visible = filterCredits(state.credits, {
+    status: state.creditFilter,
+    query: state.creditQuery,
+  });
+
+  if (!visible.length) {
+    const box = document.createElement('div');
+    box.className = 'empty-state';
+    const h = document.createElement('h3');
+    h.textContent = t(state.lang, 'creditsEmptyTitle');
+    const p = document.createElement('p');
+    p.textContent = t(state.lang, 'creditsEmptyHint');
+    box.append(h, p);
+    els['credits-list'].replaceChildren(box);
+    return;
+  }
+
+  const rows = visible.map((item) => {
+    const row = document.createElement('div');
+    row.className = item.paid ? 'credit-row is-paid' : 'credit-row';
+
+    const main = document.createElement('div');
+    main.className = 'credit-main';
+
+    const titleLine = document.createElement('div');
+    titleLine.className = 'credit-title-line';
+    const nameEl = document.createElement('span');
+    nameEl.className = 'credit-customer';
+    nameEl.dir = 'auto';
+    nameEl.textContent = item.customer;
+
+    const statusBadge = document.createElement('span');
+    statusBadge.className = item.paid ? 'tag-badge tag-badge-local' : 'tag-badge tag-badge-promo';
+    statusBadge.textContent = t(state.lang, item.paid ? 'creditsStatusPaid' : 'creditsStatusUnpaid');
+    titleLine.append(nameEl, statusBadge);
+    main.append(titleLine);
+
+    if (item.note) {
+      const noteEl = document.createElement('p');
+      noteEl.className = 'credit-note';
+      noteEl.dir = 'auto';
+      noteEl.textContent = item.note;
+      main.append(noteEl);
+    }
+
+    const meta = document.createElement('div');
+    meta.className = 'credit-meta';
+    const dateSpan = document.createElement('span');
+    dateSpan.textContent = item.date;
+    meta.append(dateSpan);
+    if (item.phone) {
+      const phoneSpan = document.createElement('span');
+      phoneSpan.dir = 'ltr';
+      phoneSpan.textContent = item.phone;
+      meta.append(phoneSpan);
+    }
+    if (item.paid && item.paidAt) {
+      const paidSpan = document.createElement('span');
+      paidSpan.textContent = t(state.lang, 'creditsPaidOn', { date: item.paidAt });
+      meta.append(paidSpan);
+    }
+    main.append(meta);
+
+    const aside = document.createElement('div');
+    aside.className = 'credit-aside';
+
+    const amountEl = document.createElement('strong');
+    amountEl.className = 'credit-amount';
+    amountEl.textContent = formatDa(item.amountDa);
+
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.className = item.paid ? 'mini-btn' : 'primary-btn';
+    toggleBtn.textContent = t(state.lang, item.paid ? 'creditsMarkUnpaid' : 'creditsMarkPaid');
+    toggleBtn.addEventListener('click', () => {
+      state.credits = toggleCreditPaid(state.credits, item.id);
+      saveCredits();
+      renderCredits();
+    });
+
+    const editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.className = 'mini-btn';
+    editBtn.textContent = t(state.lang, 'editBtn');
+    editBtn.addEventListener('click', () => openCreditModal(item));
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'mini-btn mini-btn-danger';
+    delBtn.textContent = t(state.lang, 'creditsDeleteBtn');
+    delBtn.addEventListener('click', () => {
+      if (!window.confirm(t(state.lang, 'creditsDeleteConfirm', { customer: item.customer }))) return;
+      state.credits = state.credits.filter((c) => c.id !== item.id);
+      saveCredits();
+      renderCredits();
+    });
+
+    aside.append(amountEl, toggleBtn, editBtn, delBtn);
+    row.append(main, aside);
+    return row;
+  });
+
+  els['credits-list'].replaceChildren(...rows);
+}
+
+function openCreditModal(existing = null) {
+  state.editingCreditId = existing ? existing.id : null;
+  els['credit-form-error'].textContent = '';
+  const today = new Date().toISOString().slice(0, 10);
+  els['credit-customer-input'].value = existing ? existing.customer : '';
+  els['credit-phone-input'].value = existing ? existing.phone : '';
+  els['credit-amount-input'].value = existing ? String(existing.amountDa) : '';
+  els['credit-date-input'].value = existing ? existing.date : today;
+  els['credit-note-input'].value = existing ? existing.note : '';
+  els['credit-status-select'].value = existing?.paid ? 'paid' : 'unpaid';
+  els['credit-dialog'].showModal();
+  els['credit-customer-input'].focus();
+}
+
+function renderNotes() {
+  if (!state.notes.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    const p = document.createElement('p');
+    p.textContent = t(state.lang, 'notesEmpty');
+    empty.append(p);
+    els['notes-list'].replaceChildren(empty);
+    return;
+  }
+
+  const rows = state.notes.map((note) => {
+    const row = document.createElement('div');
+    row.className = note.done ? 'note-row is-done' : 'note-row';
+
+    const label = document.createElement('label');
+    label.className = 'note-check-label';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = Boolean(note.done);
+    cb.addEventListener('change', () => {
+      note.done = cb.checked;
+      saveNotes();
+      renderNotes();
+    });
+    const textSpan = document.createElement('span');
+    textSpan.className = 'note-text';
+    textSpan.dir = 'auto';
+    textSpan.textContent = note.text;
+    label.append(cb, textSpan);
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'mini-btn mini-btn-danger';
+    delBtn.textContent = t(state.lang, 'creditsDeleteBtn');
+    delBtn.addEventListener('click', () => {
+      state.notes = state.notes.filter((n) => n.id !== note.id);
+      saveNotes();
+      renderNotes();
+    });
+
+    row.append(label, delBtn);
+    return row;
+  });
+
+  els['notes-list'].replaceChildren(...rows);
+}
+
+function updateCalcDisplay() {
+  const total = Number(els['calc-total-input'].value) || 0;
+  const paid = Number(els['calc-paid-input'].value) || 0;
+  const diff = paid - total;
+  if (diff < 0) {
+    els['calc-result-box'].classList.add('is-short');
+    els['calc-result-label'].textContent = t(state.lang, 'calcShortLabel');
+    els['calc-result-value'].textContent = formatDa(Math.abs(diff));
+  } else {
+    els['calc-result-box'].classList.remove('is-short');
+    els['calc-result-label'].textContent = t(state.lang, 'calcChangeLabel');
+    els['calc-result-value'].textContent = formatDa(diff);
+  }
+}
+
+function wireTabacTools() {
+  els['main-tabs'].addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-view]');
+    if (!btn) return;
+    setActiveView(btn.dataset.view);
+  });
+
+  els['add-credit-btn'].addEventListener('click', () => openCreditModal(null));
+  els['credit-cancel-btn'].addEventListener('click', () => els['credit-dialog'].close());
+
+  els['credit-form'].addEventListener('submit', (e) => {
+    e.preventDefault();
+    const res = validateCreditEntry({
+      id: state.editingCreditId || undefined,
+      customer: els['credit-customer-input'].value,
+      phone: els['credit-phone-input'].value,
+      amountDa: els['credit-amount-input'].value,
+      date: els['credit-date-input'].value,
+      note: els['credit-note-input'].value,
+      paid: els['credit-status-select'].value === 'paid',
+    });
+    if (!res.ok) {
+      els['credit-form-error'].textContent = t(state.lang, 'creditsSaveError');
+      return;
+    }
+    if (state.editingCreditId) {
+      state.credits = state.credits.map((c) => (c.id === state.editingCreditId ? res.entry : c));
+    } else {
+      state.credits = [res.entry, ...state.credits];
+    }
+    saveCredits();
+    state.editingCreditId = null;
+    els['credit-dialog'].close();
+    renderCredits();
+  });
+
+  els['credits-search-input'].addEventListener('input', (e) => {
+    state.creditQuery = e.target.value;
+    renderCredits();
+  });
+
+  els['credits-filter-pills'].addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-credit-filter]');
+    if (!btn) return;
+    state.creditFilter = btn.dataset.creditFilter;
+    renderCredits();
+  });
+
+  els['credits-export-btn'].addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({ credits: state.credits }, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'tabac-dz-credits.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  els['credits-import-input'].addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const imported = loadCredits(text);
+      if (!imported.length) {
+        els['credits-feedback'].textContent = t(state.lang, 'creditsImportErr');
+      } else {
+        const byId = new Map(state.credits.map((c) => [c.id, c]));
+        for (const item of imported) byId.set(item.id, item);
+        state.credits = [...byId.values()];
+        saveCredits();
+        renderCredits();
+        els['credits-feedback'].textContent = t(state.lang, 'creditsImportOk', { count: imported.length });
+      }
+    } catch {
+      els['credits-feedback'].textContent = t(state.lang, 'creditsImportErr');
+    }
+    e.target.value = '';
+  });
+
+  els['notes-form'].addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = els['notes-input'].value.trim();
+    if (!text) return;
+    state.notes = [{ id: `note-${Date.now()}`, text, done: false }, ...state.notes];
+    els['notes-input'].value = '';
+    saveNotes();
+    renderNotes();
+  });
+
+  els['notes-clear-done-btn'].addEventListener('click', () => {
+    state.notes = state.notes.filter((n) => !n.done);
+    saveNotes();
+    renderNotes();
+  });
+
+  els['calc-total-input'].addEventListener('input', updateCalcDisplay);
+  els['calc-paid-input'].addEventListener('input', updateCalcDisplay);
+  els['calc-tally-grid'].addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-add]');
+    if (!btn) return;
+    const cur = Number(els['calc-total-input'].value) || 0;
+    els['calc-total-input'].value = String(cur + Number(btn.dataset.add));
+    updateCalcDisplay();
+  });
+  els['calc-reset-btn'].addEventListener('click', () => {
+    els['calc-total-input'].value = '';
+    els['calc-paid-input'].value = '';
+    updateCalcDisplay();
+  });
+}
+
 function isStandalone() {
   return (
     window.matchMedia?.('(display-mode: standalone)').matches ||
@@ -827,8 +1264,10 @@ function registerServiceWorker() {
 
 async function init() {
   cacheElements();
+  loadShopData();
   setupDialogLightDismissFallback();
   wireEvents();
+  wireTabacTools();
   setupInstallPrompt();
   registerServiceWorker();
 
@@ -836,6 +1275,9 @@ async function init() {
   applyLanguage(initialLang);
   syncThemeControlUI();
   updateOfflineUI();
+  renderCredits();
+  renderNotes();
+  updateCalcDisplay();
 
   try {
     const response = await fetch(DEFAULT_FEED_URL);
@@ -863,6 +1305,9 @@ async function init() {
 
   applyLanguage(state.lang);
   renderAll();
+  renderCredits();
+  renderNotes();
+  updateCalcDisplay();
 
   if (navigator.onLine) {
     runRemoteSync({ manual: false, showFeedbackBanner: true });

@@ -12,8 +12,8 @@
       }
     } catch {}
   </script>
-  <title>Index SIM DZ — Codes USSD &amp; Forfaits Algérie</title>
-  <meta name="description" content="Répertoire hors ligne des codes USSD et détails des forfaits Mobilis, Djezzy, Ooredoo et Algérie Télécom Idoom 4G en Algérie.">
+  <title>Tabac DZ — Codes SIM, Crédit &amp; Outils Boutique</title>
+  <meta name="description" content="Assistant hors ligne pour tabac &amp; kiosque en Algérie : codes USSD &amp; forfaits SIM, carnet de crédit clients, notes et calculatrice.">
   <meta name="theme-color" content="#0f766e">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
@@ -27,9 +27,9 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">#</span>
+        <span class="brand-mark" aria-hidden="true">DZ</span>
         <div class="brand-text">
-          <h1 id="app-title">Index SIM DZ</h1>
+          <h1 id="app-title">Tabac DZ</h1>
           <p id="app-subtitle" class="brand-subtitle"></p>
         </div>
       </div>
@@ -58,6 +58,28 @@
     </div>
 
     <div class="container">
+      <nav id="main-tabs" class="main-tabs" role="tablist" aria-label="Tabac DZ sections">
+        <button type="button" role="tab" aria-selected="true" class="main-tab active" data-view="sim" id="nav-sim-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+          <span id="nav-sim-label">SIM &amp; Codes</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="main-tab" data-view="credits" id="nav-credits-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1"></rect><line x1="9" y1="12" x2="15" y2="12"></line><line x1="9" y1="16" x2="13" y2="16"></line></svg>
+          <span id="nav-credits-label">Credits</span>
+          <span id="nav-credits-badge" class="nav-badge" hidden>0</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="main-tab" data-view="notes" id="nav-notes-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+          <span id="nav-notes-label">Notes</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="main-tab" data-view="calc" id="nav-calc-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="10" y2="10"></line><line x1="14" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="10" y2="14"></line><line x1="14" y1="14" x2="16" y2="14"></line><line x1="8" y1="18" x2="16" y2="18"></line></svg>
+          <span id="nav-calc-label">Calc</span>
+        </button>
+      </nav>
+    </div>
+
+    <div id="operator-tabs-wrap" class="container operator-tabs-wrap">
       <nav id="operator-tabs" class="operator-tabs" role="tablist" aria-label="Operators"></nav>
     </div>
   </header>
@@ -68,70 +90,229 @@
   </div>
 
   <main class="container main-content">
-    <section class="controls-bar" aria-label="Search and filters">
-      <div class="search-row">
-        <div class="search-field">
-          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="search" id="search-input" autocomplete="off" spellcheck="false">
+    <div id="view-sim">
+      <section class="controls-bar" aria-label="Search and filters">
+        <div class="search-row">
+          <div class="search-field">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="search-input" autocomplete="off" spellcheck="false">
+          </div>
+          <label class="scope-toggle">
+            <input type="checkbox" id="search-all-toggle">
+            <span id="search-all-label"></span>
+          </label>
         </div>
-        <label class="scope-toggle">
-          <input type="checkbox" id="search-all-toggle">
-          <span id="search-all-label"></span>
+
+        <div class="filter-row">
+          <div id="section-pills" class="pill-group" role="group" aria-label="Section filter">
+            <button type="button" class="pill active" data-section="all" aria-pressed="true" id="sec-all-btn"></button>
+            <button type="button" class="pill" data-section="codes" aria-pressed="false" id="sec-codes-btn"></button>
+            <button type="button" class="pill" data-section="offers" aria-pressed="false" id="sec-offers-btn"></button>
+          </div>
+
+          <div class="meta-strip">
+            <span id="results-count" class="results-count"></span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span id="catalog-freshness" class="catalog-freshness"></span>
+            <button type="button" id="quick-sync-btn" class="text-btn"></button>
+          </div>
+        </div>
+
+        <div id="category-pills" class="pill-group pill-group-compact" role="group" aria-label="Code categories">
+          <button type="button" class="pill active" data-category="all" aria-pressed="true" id="cat-all-btn"></button>
+          <button type="button" class="pill" data-category="essentials" aria-pressed="false" id="cat-essentials-btn"></button>
+          <button type="button" class="pill" data-category="services" aria-pressed="false" id="cat-services-btn"></button>
+          <button type="button" class="pill" data-category="support" aria-pressed="false" id="cat-support-btn"></button>
+          <button type="button" class="pill" data-category="technical" aria-pressed="false" id="cat-technical-btn"></button>
+        </div>
+
+        <div id="operator-summary" class="operator-summary"></div>
+      </section>
+
+      <section id="codes-section" class="index-section">
+        <div class="section-header">
+          <h2 id="codes-heading"></h2>
+        </div>
+        <div id="codes-container" class="codes-list"></div>
+      </section>
+
+      <section id="offers-section" class="index-section">
+        <div class="section-header">
+          <h2 id="offers-heading"></h2>
+        </div>
+        <div id="offers-container" class="offers-groups"></div>
+      </section>
+
+      <section id="empty-state" class="empty-state" hidden>
+        <h2 id="empty-title"></h2>
+        <p id="empty-hint"></p>
+        <div class="empty-actions">
+          <button type="button" id="search-other-ops-btn" class="primary-btn" hidden></button>
+          <button type="button" id="reset-filters-btn" class="secondary-btn"></button>
+        </div>
+      </section>
+    </div>
+
+    <div id="view-credits" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="credits-heading">Customer Credits</h2>
+          <p id="credits-subtitle" class="muted-text"></p>
+        </div>
+        <button type="button" id="add-credit-btn" class="primary-btn">+ Add Credit</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card stat-card-warn">
+          <span class="stat-label" id="credits-unpaid-label">Unpaid total</span>
+          <strong class="stat-value" id="credits-unpaid-total">0 DA</strong>
+        </div>
+        <div class="stat-card stat-card-ok">
+          <span class="stat-label" id="credits-paid-label">Paid total</span>
+          <strong class="stat-value" id="credits-paid-total">0 DA</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" id="credits-open-label">Open entries</span>
+          <strong class="stat-value" id="credits-open-count">0</strong>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="search-row">
+          <div class="search-field">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="credits-search-input" autocomplete="off">
+          </div>
+          <div id="credits-filter-pills" class="pill-group" role="group" aria-label="Credit status">
+            <button type="button" class="pill active" data-credit-filter="all" aria-pressed="true" id="cr-filter-all"></button>
+            <button type="button" class="pill" data-credit-filter="unpaid" aria-pressed="false" id="cr-filter-unpaid"></button>
+            <button type="button" class="pill" data-credit-filter="paid" aria-pressed="false" id="cr-filter-paid"></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="credits-list" class="credits-list"></div>
+
+      <div class="credits-backup-bar">
+        <button type="button" id="credits-export-btn" class="secondary-btn"></button>
+        <label class="secondary-btn file-btn">
+          <span id="credits-import-label"></span>
+          <input type="file" id="credits-import-input" class="sr-only" accept="application/json,.json">
         </label>
+        <span id="credits-feedback" class="feedback-text" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div id="view-notes" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="notes-heading">Shop Notes</h2>
+          <p id="notes-subtitle" class="muted-text"></p>
+        </div>
+        <button type="button" id="notes-clear-done-btn" class="secondary-btn"></button>
       </div>
 
-      <div class="filter-row">
-        <div id="section-pills" class="pill-group" role="group" aria-label="Section filter">
-          <button type="button" class="pill active" data-section="all" aria-pressed="true" id="sec-all-btn"></button>
-          <button type="button" class="pill" data-section="codes" aria-pressed="false" id="sec-codes-btn"></button>
-          <button type="button" class="pill" data-section="offers" aria-pressed="false" id="sec-offers-btn"></button>
+      <form id="notes-form" class="inline-field notes-form">
+        <input type="text" id="notes-input" autocomplete="off" required>
+        <button type="submit" id="notes-add-btn" class="primary-btn"></button>
+      </form>
+
+      <div id="notes-list" class="notes-list"></div>
+    </div>
+
+    <div id="view-calc" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="calc-heading">Counter Calculator</h2>
+          <p id="calc-subtitle" class="muted-text"></p>
+        </div>
+        <button type="button" id="calc-reset-btn" class="secondary-btn"></button>
+      </div>
+
+      <div class="settings-card calc-card">
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="calc-total-input" id="calc-total-label"></label>
+            <input type="number" id="calc-total-input" min="0" step="10" inputmode="numeric" placeholder="0">
+          </div>
+          <div class="field-group">
+            <label for="calc-paid-input" id="calc-paid-label"></label>
+            <input type="number" id="calc-paid-input" min="0" step="10" inputmode="numeric" placeholder="0">
+          </div>
         </div>
 
-        <div class="meta-strip">
-          <span id="results-count" class="results-count"></span>
-          <span class="meta-dot" aria-hidden="true">·</span>
-          <span id="catalog-freshness" class="catalog-freshness"></span>
-          <button type="button" id="quick-sync-btn" class="text-btn"></button>
+        <div class="calc-result-box" id="calc-result-box">
+          <span id="calc-result-label" class="stat-label"></span>
+          <strong id="calc-result-value" class="calc-result-big">0 DA</strong>
+        </div>
+
+        <div class="field-group">
+          <span id="calc-quick-label" class="field-label"></span>
+          <div class="tally-grid" id="calc-tally-grid">
+            <button type="button" class="secondary-btn" data-add="50">+50</button>
+            <button type="button" class="secondary-btn" data-add="100">+100</button>
+            <button type="button" class="secondary-btn" data-add="200">+200</button>
+            <button type="button" class="secondary-btn" data-add="500">+500</button>
+            <button type="button" class="secondary-btn" data-add="1000">+1000</button>
+            <button type="button" class="secondary-btn" data-add="2000">+2000</button>
+          </div>
         </div>
       </div>
-
-      <div id="category-pills" class="pill-group pill-group-compact" role="group" aria-label="Code categories">
-        <button type="button" class="pill active" data-category="all" aria-pressed="true" id="cat-all-btn"></button>
-        <button type="button" class="pill" data-category="essentials" aria-pressed="false" id="cat-essentials-btn"></button>
-        <button type="button" class="pill" data-category="services" aria-pressed="false" id="cat-services-btn"></button>
-        <button type="button" class="pill" data-category="support" aria-pressed="false" id="cat-support-btn"></button>
-        <button type="button" class="pill" data-category="technical" aria-pressed="false" id="cat-technical-btn"></button>
-      </div>
-
-      <div id="operator-summary" class="operator-summary"></div>
-    </section>
-
-    <section id="codes-section" class="index-section">
-      <div class="section-header">
-        <h2 id="codes-heading"></h2>
-      </div>
-      <div id="codes-container" class="codes-list"></div>
-    </section>
-
-    <section id="offers-section" class="index-section">
-      <div class="section-header">
-        <h2 id="offers-heading"></h2>
-      </div>
-      <div id="offers-container" class="offers-groups"></div>
-    </section>
-
-    <section id="empty-state" class="empty-state" hidden>
-      <h2 id="empty-title"></h2>
-      <p id="empty-hint"></p>
-      <div class="empty-actions">
-        <button type="button" id="search-other-ops-btn" class="primary-btn" hidden></button>
-        <button type="button" id="reset-filters-btn" class="secondary-btn"></button>
-      </div>
-    </section>
+    </div>
   </main>
+
+  <dialog id="credit-dialog" class="modal-dialog" closedby="any" aria-labelledby="credit-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <h2 id="credit-dialog-title" class="dialog-title"></h2>
+        <form method="dialog">
+          <button type="submit" class="close-btn" id="credit-dialog-close" aria-label="Close">×</button>
+        </form>
+      </div>
+      <form id="credit-form" class="dialog-body">
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="credit-customer-input" id="credit-customer-label"></label>
+            <input type="text" id="credit-customer-input" required>
+          </div>
+          <div class="field-group">
+            <label for="credit-phone-input" id="credit-phone-label"></label>
+            <input type="tel" id="credit-phone-input" dir="ltr" placeholder="05 / 06 / 07...">
+          </div>
+          <div class="field-group">
+            <label for="credit-amount-input" id="credit-amount-label"></label>
+            <input type="number" id="credit-amount-input" min="1" step="1" required inputmode="numeric">
+          </div>
+          <div class="field-group">
+            <label for="credit-date-input" id="credit-date-label"></label>
+            <input type="date" id="credit-date-input" required>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="credit-note-input" id="credit-note-label"></label>
+          <input type="text" id="credit-note-input">
+        </div>
+        <div class="field-group">
+          <label for="credit-status-select" id="credit-status-label"></label>
+          <select id="credit-status-select" class="select-input">
+            <option value="unpaid" id="credit-opt-unpaid"></option>
+            <option value="paid" id="credit-opt-paid"></option>
+          </select>
+        </div>
+        <p id="credit-form-error" class="feedback-text" aria-live="polite"></p>
+        <div class="action-row">
+          <button type="submit" id="credit-save-btn" class="primary-btn"></button>
+          <button type="button" id="credit-cancel-btn" class="secondary-btn"></button>
+        </div>
+      </form>
+    </div>
+  </dialog>
 
   <dialog id="install-dialog" class="modal-dialog" closedby="any" aria-labelledby="install-dialog-title">
     <div class="dialog-shell">

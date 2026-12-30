@@ -1228,3 +1228,286 @@ dialog::backdrop {
     font-size: 0.76rem;
   }
 }
+
+/* Main Workspace Tabs (Tabac DZ) */
+.main-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 8px;
+}
+
+.main-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.main-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.main-tab:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.main-tab.active {
+  background: var(--op-color);
+  border-color: var(--op-color);
+  color: #ffffff;
+}
+
+.nav-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent-warn-bg);
+  color: var(--accent-warn-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+.main-tab.active .nav-badge {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.operator-tabs-wrap[hidden] {
+  display: none;
+}
+
+/* Credits Ledger */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  display: grid;
+  gap: 4px;
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-card-warn {
+  background: var(--accent-warn-bg);
+  border-color: color-mix(in srgb, var(--accent-warn-ink) 25%, transparent);
+}
+
+.stat-card-ok {
+  background: var(--accent-info-bg);
+  border-color: color-mix(in srgb, var(--accent-info-ink) 25%, transparent);
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.stat-card-warn .stat-label {
+  color: var(--accent-warn-ink);
+}
+
+.stat-card-ok .stat-label {
+  color: var(--accent-info-ink);
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.credits-list {
+  display: grid;
+  gap: 10px;
+}
+
+.credit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.credit-row.is-paid {
+  opacity: 0.78;
+}
+
+.credit-main {
+  display: grid;
+  gap: 4px;
+  min-width: 180px;
+  flex: 1 1 220px;
+}
+
+.credit-title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.credit-customer {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.credit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.credit-note {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+}
+
+.credit-aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.credit-amount {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent-warn-ink);
+  white-space: nowrap;
+}
+
+.credit-row.is-paid .credit-amount {
+  color: var(--accent-info-ink);
+}
+
+.credits-backup-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+/* Notes & Checklist */
+.notes-form {
+  margin-bottom: 14px;
+}
+
+.notes-list {
+  display: grid;
+  gap: 8px;
+}
+
+.note-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.note-check-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.note-check-label input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--op-color);
+  flex-shrink: 0;
+}
+
+.note-text {
+  font-size: 0.94rem;
+  word-break: break-word;
+}
+
+.note-row.is-done .note-text {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+/* Counter Calculator */
+.calc-card {
+  max-width: 560px;
+}
+
+.calc-result-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--accent-info-bg);
+  border: 1px solid color-mix(in srgb, var(--accent-info-ink) 25%, transparent);
+}
+
+.calc-result-box.is-short {
+  background: var(--accent-warn-bg);
+  border-color: color-mix(in srgb, var(--accent-warn-ink) 25%, transparent);
+}
+
+.calc-result-big {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-info-ink);
+}
+
+.calc-result-box.is-short .calc-result-big {
+  color: var(--accent-warn-ink);
+}
+
+.tally-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+

@@ -1,14 +1,14 @@
 {
-  "name": "Index SIM DZ — Codes USSD & Forfaits Algérie",
-  "short_name": "SIM DZ",
-  "description": "Répertoire hors ligne des codes USSD et détails des forfaits Mobilis, Djezzy, Ooredoo et Algérie Télécom Idoom 4G.",
+  "name": "Tabac DZ — Codes SIM, Crédit & Outils Boutique",
+  "short_name": "Tabac DZ",
+  "description": "Assistant hors ligne pour tabac & kiosque en Algérie : codes USSD & forfaits SIM, carnet de crédit clients, notes et calculatrice.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f6f8",
   "theme_color": "#0f766e",
   "orientation": "portrait-primary",
-  "categories": ["utilities", "reference"],
+  "categories": ["business", "utilities", "reference"],
   "icons": [
     {
       "src": "./icons/icon-192.png",

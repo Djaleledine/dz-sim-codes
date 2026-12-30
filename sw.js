@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'dz-sim-shell-v4';
-const DATA_CACHE = 'dz-sim-data-v4';
+const SHELL_CACHE = 'tabac-dz-shell-v5';
+const DATA_CACHE = 'tabac-dz-data-v5';
 
 const SHELL_ASSETS = [
   './',
@@ -11,6 +11,7 @@ const SHELL_ASSETS = [
   './js/search.js',
   './js/i18n.js',
   './js/render.js',
+  './js/credits.js',
   './data/catalog.json',
   './icons/icon.svg',
   './icons/icon-192.png',
