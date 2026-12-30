@@ -1534,3 +1534,407 @@ dialog::backdrop {
   gap: 8px;
 }
 
+/* Reworked Calculator Keypad & Mode Switch */
+.calc-mode-switch {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  gap: 3px;
+}
+
+.calc-shell {
+  max-width: 440px;
+  margin-inline: auto;
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.calc-shell[hidden],
+.calc-card[hidden] {
+  display: none;
+}
+
+.calc-screen {
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  text-align: right;
+  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.calc-expr {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  min-height: 1.3em;
+  word-break: break-all;
+}
+
+.calc-display {
+  font-family: var(--font-mono);
+  font-size: clamp(1.9rem, 7vw, 2.55rem);
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.15;
+  word-break: break-all;
+}
+
+.calc-bills-row,
+.quick-amounts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bill-chip {
+  flex: 1 1 auto;
+  min-width: 54px;
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.bill-chip:hover {
+  border-color: var(--op-color);
+  background: var(--op-tint);
+}
+
+.bill-chip:active {
+  transform: scale(0.94);
+}
+
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.kp-btn {
+  min-height: 58px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: transform 0.1s ease, background-color 0.14s ease, filter 0.14s ease;
+}
+
+.kp-btn:hover {
+  background: var(--bg-subtle);
+}
+
+.kp-btn:active {
+  transform: scale(0.94);
+}
+
+.kp-action {
+  background: var(--accent-warn-bg);
+  color: var(--accent-warn-ink);
+  border-color: color-mix(in srgb, var(--accent-warn-ink) 22%, transparent);
+}
+
+.kp-op {
+  background: var(--op-tint);
+  color: var(--op-ink);
+  border-color: color-mix(in srgb, var(--op-color) 25%, transparent);
+  font-size: 1.45rem;
+}
+
+.kp-eq {
+  grid-column: 4;
+  grid-row: 4 / span 2;
+  background: var(--op-color);
+  border-color: var(--op-color);
+  color: #ffffff;
+  font-size: 1.6rem;
+}
+
+.kp-eq:hover {
+  background: var(--op-color);
+  filter: brightness(1.06);
+}
+
+/* Tactile button feel & FAB */
+.primary-btn,
+.secondary-btn,
+.mini-btn,
+.pill,
+.main-tab,
+.offer-row {
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.primary-btn:active,
+.secondary-btn:active,
+.mini-btn:active,
+.pill:active,
+.main-tab:active,
+.offer-row:active {
+  transform: scale(0.97);
+}
+
+.fab-btn {
+  display: none;
+  position: fixed;
+  inset-inline-end: 18px;
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--op-color);
+  color: #ffffff;
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s ease, filter 0.15s ease;
+}
+
+.fab-btn:active {
+  transform: scale(0.91);
+}
+
+/* Toast notifications */
+.toast-region {
+  position: fixed;
+  inset-inline: 16px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #101828;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  animation: toastIn 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+
+.toast.is-leaving {
+  animation: toastOut 0.18s ease forwards;
+}
+
+/* Smooth Animations */
+@keyframes viewIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+
+@keyframes badgePop {
+  0% { transform: scale(0.7); }
+  70% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.view-animate {
+  animation: viewIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.credit-row,
+.note-row {
+  animation: viewIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.modal-dialog[open] {
+  animation: dialogIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nav-badge:not([hidden]) {
+  animation: badgePop 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+/* Phone Thumb-Zone Bottom Navigation */
+@media (max-width: 640px) {
+  .main-content {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .main-tabs {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
+    overflow: visible;
+  }
+
+  .main-tab {
+    position: relative;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 7px 4px;
+    border: 0;
+    background: transparent;
+    font-size: 0.72rem;
+    min-height: 50px;
+    border-radius: var(--radius-sm);
+  }
+
+  .main-tab svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .main-tab.active {
+    background: var(--op-tint);
+    color: var(--op-ink);
+  }
+
+  .main-tab .nav-badge {
+    position: absolute;
+    top: 3px;
+    inset-inline-end: 16%;
+    min-width: 17px;
+    height: 17px;
+    font-size: 0.68rem;
+  }
+
+  .main-tab.active .nav-badge {
+    background: var(--op-color);
+    color: #ffffff;
+  }
+
+  .fab-btn {
+    display: inline-flex;
+  }
+
+  #view-credits #add-credit-btn {
+    display: none;
+  }
+
+  .toast-region {
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats-grid .stat-card:last-child {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .credit-aside {
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  .credit-aside .primary-btn,
+  .credit-aside .mini-btn {
+    min-height: 38px;
+    padding-inline: 12px;
+  }
+
+  .kp-btn {
+    min-height: 62px;
+  }
+
+  .modal-dialog {
+    margin-bottom: 0;
+    width: 100%;
+    max-width: 100%;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+

@@ -207,6 +207,8 @@
         </label>
         <span id="credits-feedback" class="feedback-text" aria-live="polite"></span>
       </div>
+
+      <button type="button" id="fab-add-credit" class="fab-btn" aria-label="Add credit">+</button>
     </div>
 
     <div id="view-notes" hidden>
@@ -232,10 +234,60 @@
           <h2 id="calc-heading">Counter Calculator</h2>
           <p id="calc-subtitle" class="muted-text"></p>
         </div>
-        <button type="button" id="calc-reset-btn" class="secondary-btn"></button>
+        <div class="calc-mode-switch" role="tablist" aria-label="Calculator mode">
+          <button type="button" role="tab" aria-selected="true" class="seg-btn active" data-calc-mode="keypad" id="calc-mode-keypad-btn"></button>
+          <button type="button" role="tab" aria-selected="false" class="seg-btn" data-calc-mode="change" id="calc-mode-change-btn"></button>
+        </div>
       </div>
 
-      <div class="settings-card calc-card">
+      <div id="calc-panel-keypad" class="calc-shell">
+        <div class="calc-screen" dir="ltr">
+          <div id="calc-expr" class="calc-expr"></div>
+          <div id="calc-display" class="calc-display">0</div>
+        </div>
+
+        <div class="calc-bills-row" id="calc-keypad-bills" dir="ltr">
+          <button type="button" class="bill-chip" data-bill="50">+50</button>
+          <button type="button" class="bill-chip" data-bill="100">+100</button>
+          <button type="button" class="bill-chip" data-bill="200">+200</button>
+          <button type="button" class="bill-chip" data-bill="500">+500</button>
+          <button type="button" class="bill-chip" data-bill="1000">+1000</button>
+          <button type="button" class="bill-chip" data-bill="2000">+2000</button>
+        </div>
+
+        <div class="keypad-grid" id="calc-keypad" dir="ltr">
+          <button type="button" class="kp-btn kp-action" data-kp="C" id="kp-clear-btn">C</button>
+          <button type="button" class="kp-btn kp-action" data-kp="BACK" aria-label="Backspace">⌫</button>
+          <button type="button" class="kp-btn kp-op" data-kp="/">÷</button>
+          <button type="button" class="kp-btn kp-op" data-kp="*">×</button>
+
+          <button type="button" class="kp-btn" data-kp="7">7</button>
+          <button type="button" class="kp-btn" data-kp="8">8</button>
+          <button type="button" class="kp-btn" data-kp="9">9</button>
+          <button type="button" class="kp-btn kp-op" data-kp="-">−</button>
+
+          <button type="button" class="kp-btn" data-kp="4">4</button>
+          <button type="button" class="kp-btn" data-kp="5">5</button>
+          <button type="button" class="kp-btn" data-kp="6">6</button>
+          <button type="button" class="kp-btn kp-op" data-kp="+">+</button>
+
+          <button type="button" class="kp-btn" data-kp="1">1</button>
+          <button type="button" class="kp-btn" data-kp="2">2</button>
+          <button type="button" class="kp-btn" data-kp="3">3</button>
+          <button type="button" class="kp-btn kp-eq" data-kp="=">=</button>
+
+          <button type="button" class="kp-btn" data-kp="00">00</button>
+          <button type="button" class="kp-btn" data-kp="0">0</button>
+          <button type="button" class="kp-btn" data-kp=".">.</button>
+        </div>
+      </div>
+
+      <div id="calc-panel-change" class="settings-card calc-card" hidden>
+        <div class="calc-result-box" id="calc-result-box">
+          <span id="calc-result-label" class="stat-label"></span>
+          <strong id="calc-result-value" class="calc-result-big">0 DA</strong>
+        </div>
+
         <div class="form-grid">
           <div class="field-group">
             <label for="calc-total-input" id="calc-total-label"></label>
@@ -247,14 +299,20 @@
           </div>
         </div>
 
-        <div class="calc-result-box" id="calc-result-box">
-          <span id="calc-result-label" class="stat-label"></span>
-          <strong id="calc-result-value" class="calc-result-big">0 DA</strong>
+        <div class="field-group">
+          <span id="calc-paid-with-label" class="field-label"></span>
+          <div class="calc-bills-row" id="calc-paid-bills" dir="ltr">
+            <button type="button" class="bill-chip" data-paid="200">200</button>
+            <button type="button" class="bill-chip" data-paid="500">500</button>
+            <button type="button" class="bill-chip" data-paid="1000">1000</button>
+            <button type="button" class="bill-chip" data-paid="2000">2000</button>
+            <button type="button" class="bill-chip" data-paid="5000">5000</button>
+          </div>
         </div>
 
         <div class="field-group">
           <span id="calc-quick-label" class="field-label"></span>
-          <div class="tally-grid" id="calc-tally-grid">
+          <div class="tally-grid" id="calc-tally-grid" dir="ltr">
             <button type="button" class="secondary-btn" data-add="50">+50</button>
             <button type="button" class="secondary-btn" data-add="100">+100</button>
             <button type="button" class="secondary-btn" data-add="200">+200</button>
@@ -262,6 +320,10 @@
             <button type="button" class="secondary-btn" data-add="1000">+1000</button>
             <button type="button" class="secondary-btn" data-add="2000">+2000</button>
           </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="calc-reset-btn" class="secondary-btn"></button>
         </div>
       </div>
     </div>
@@ -276,27 +338,36 @@
         </form>
       </div>
       <form id="credit-form" class="dialog-body">
-        <div class="form-grid">
-          <div class="field-group">
-            <label for="credit-customer-input" id="credit-customer-label"></label>
-            <input type="text" id="credit-customer-input" required>
-          </div>
-          <div class="field-group">
-            <label for="credit-phone-input" id="credit-phone-label"></label>
-            <input type="tel" id="credit-phone-input" dir="ltr" placeholder="05 / 06 / 07...">
-          </div>
-          <div class="field-group">
-            <label for="credit-amount-input" id="credit-amount-label"></label>
-            <input type="number" id="credit-amount-input" min="1" step="1" required inputmode="numeric">
-          </div>
-          <div class="field-group">
-            <label for="credit-date-input" id="credit-date-label"></label>
-            <input type="date" id="credit-date-input" required>
+        <div class="field-group">
+          <label for="credit-customer-input" id="credit-customer-label"></label>
+          <input type="text" id="credit-customer-input" list="credit-customers-datalist" required>
+          <datalist id="credit-customers-datalist"></datalist>
+        </div>
+        <div class="field-group">
+          <label for="credit-amount-input" id="credit-amount-label"></label>
+          <input type="number" id="credit-amount-input" min="1" step="1" required inputmode="numeric">
+          <div class="quick-amounts-row" id="credit-quick-amounts" dir="ltr">
+            <button type="button" class="bill-chip" data-cr-amt="100">100</button>
+            <button type="button" class="bill-chip" data-cr-amt="200">200</button>
+            <button type="button" class="bill-chip" data-cr-amt="500">500</button>
+            <button type="button" class="bill-chip" data-cr-amt="1000">1000</button>
+            <button type="button" class="bill-chip" data-cr-amt="1500">1500</button>
+            <button type="button" class="bill-chip" data-cr-amt="2000">2000</button>
           </div>
         </div>
         <div class="field-group">
           <label for="credit-note-input" id="credit-note-label"></label>
           <input type="text" id="credit-note-input">
+        </div>
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="credit-phone-input" id="credit-phone-label"></label>
+            <input type="tel" id="credit-phone-input" dir="ltr" placeholder="05 / 06 / 07...">
+          </div>
+          <div class="field-group">
+            <label for="credit-date-input" id="credit-date-label"></label>
+            <input type="date" id="credit-date-input" required>
+          </div>
         </div>
         <div class="field-group">
           <label for="credit-status-select" id="credit-status-label"></label>
@@ -428,6 +499,8 @@
       </div>
     </div>
   </dialog>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 
   <script type="module" src="./js/app.js"></script>
 </body>

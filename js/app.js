@@ -75,12 +75,18 @@ function cacheElements() {
     'credit-note-label', 'credit-note-input', 'credit-status-label',
     'credit-status-select', 'credit-opt-unpaid', 'credit-opt-paid',
     'credit-form-error', 'credit-save-btn', 'credit-cancel-btn',
+    'fab-add-credit', 'credit-customers-datalist', 'credit-quick-amounts',
     'notes-heading', 'notes-subtitle', 'notes-clear-done-btn',
     'notes-form', 'notes-input', 'notes-add-btn', 'notes-list',
     'calc-heading', 'calc-subtitle', 'calc-reset-btn',
+    'calc-mode-keypad-btn', 'calc-mode-change-btn',
+    'calc-panel-keypad', 'calc-panel-change',
+    'calc-expr', 'calc-display', 'calc-keypad-bills', 'calc-keypad',
+    'calc-paid-with-label', 'calc-paid-bills',
     'calc-total-label', 'calc-total-input', 'calc-paid-label',
     'calc-paid-input', 'calc-result-box', 'calc-result-label',
     'calc-result-value', 'calc-quick-label', 'calc-tally-grid',
+    'toast-region',
     'install-dialog', 'install-dialog-title', 'install-dialog-close',
     'install-ready-text', 'install-steps-text', 'install-got-it-btn',
     'offer-dialog', 'offer-dialog-operator', 'offer-dialog-title',
@@ -177,6 +183,9 @@ function applyLanguage(lang) {
   els['notes-clear-done-btn'].textContent = t(lang, 'notesClearDone');
   els['calc-heading'].textContent = t(lang, 'calcHeading');
   els['calc-subtitle'].textContent = t(lang, 'calcSubtitle');
+  els['calc-mode-keypad-btn'].textContent = t(lang, 'calcModeKeypad');
+  els['calc-mode-change-btn'].textContent = t(lang, 'calcModeChange');
+  els['calc-paid-with-label'].textContent = t(lang, 'calcPaidWith');
   els['calc-reset-btn'].textContent = t(lang, 'calcResetBtn');
   els['calc-total-label'].textContent = t(lang, 'calcTotalLabel');
   els['calc-paid-label'].textContent = t(lang, 'calcPaidLabel');
@@ -839,6 +848,19 @@ function wireEvents() {
   window.addEventListener('offline', updateOfflineUI);
 }
 
+function showToast(message) {
+  const region = els['toast-region'];
+  if (!region || !message) return;
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = message;
+  region.replaceChildren(toast);
+  setTimeout(() => {
+    toast.classList.add('is-leaving');
+    setTimeout(() => toast.remove(), 200);
+  }, 2200);
+}
+
 function setActiveView(view) {
   state.activeView = view;
   for (const btn of els['main-tabs'].querySelectorAll('.main-tab')) {
@@ -847,10 +869,21 @@ function setActiveView(view) {
     btn.setAttribute('aria-selected', String(active));
   }
   els['operator-tabs-wrap'].hidden = view !== 'sim';
-  els['view-sim'].hidden = view !== 'sim';
-  els['view-credits'].hidden = view !== 'credits';
-  els['view-notes'].hidden = view !== 'notes';
-  els['view-calc'].hidden = view !== 'calc';
+  const viewMap = {
+    sim: els['view-sim'],
+    credits: els['view-credits'],
+    notes: els['view-notes'],
+    calc: els['view-calc'],
+  };
+  for (const [key, node] of Object.entries(viewMap)) {
+    const show = key === view;
+    node.hidden = !show;
+    if (show) {
+      node.classList.remove('view-animate');
+      void node.offsetWidth;
+      node.classList.add('view-animate');
+    }
+  }
 
   if (view === 'credits') renderCredits();
   if (view === 'notes') renderNotes();
@@ -895,6 +928,15 @@ function renderCredits() {
   } else {
     badge.hidden = true;
   }
+
+  const names = [...new Set(state.credits.map((c) => c.customer.trim()).filter(Boolean))].sort();
+  els['credit-customers-datalist'].replaceChildren(
+    ...names.map((n) => {
+      const opt = document.createElement('option');
+      opt.value = n;
+      return opt;
+    })
+  );
 
   for (const pill of els['credits-filter-pills'].querySelectorAll('.pill')) {
     const active = pill.dataset.creditFilter === state.creditFilter;
@@ -977,9 +1019,11 @@ function renderCredits() {
     toggleBtn.className = item.paid ? 'mini-btn' : 'primary-btn';
     toggleBtn.textContent = t(state.lang, item.paid ? 'creditsMarkUnpaid' : 'creditsMarkPaid');
     toggleBtn.addEventListener('click', () => {
+      const wasPaid = item.paid;
       state.credits = toggleCreditPaid(state.credits, item.id);
       saveCredits();
       renderCredits();
+      showToast(t(state.lang, wasPaid ? 'toastCreditUnpaid' : 'toastCreditPaid', { customer: item.customer }));
     });
 
     const editBtn = document.createElement('button');
@@ -997,6 +1041,7 @@ function renderCredits() {
       state.credits = state.credits.filter((c) => c.id !== item.id);
       saveCredits();
       renderCredits();
+      showToast(t(state.lang, 'toastCreditDeleted'));
     });
 
     aside.append(amountEl, toggleBtn, editBtn, delBtn);
@@ -1084,6 +1129,36 @@ function updateCalcDisplay() {
   }
 }
 
+function evaluateCalcExpression(expr) {
+  const tokens = String(expr || '').match(/\d+(?:\.\d+)?|[+\-*/]/g);
+  if (!tokens || tokens.length === 0) return null;
+  const nums = [];
+  const ops = [];
+  const prec = { '+': 1, '-': 1, '*': 2, '/': 2 };
+  const apply = () => {
+    const op = ops.pop();
+    const b = nums.pop();
+    const a = nums.pop();
+    if (a === undefined || b === undefined) return;
+    if (op === '+') nums.push(a + b);
+    else if (op === '-') nums.push(a - b);
+    else if (op === '*') nums.push(a * b);
+    else if (op === '/') nums.push(b === 0 ? 0 : a / b);
+  };
+  for (const tok of tokens) {
+    if (tok in prec) {
+      while (ops.length && prec[ops[ops.length - 1]] >= prec[tok]) apply();
+      ops.push(tok);
+    } else {
+      nums.push(Number(tok));
+    }
+  }
+  while (ops.length) apply();
+  const result = nums[0];
+  if (!Number.isFinite(result)) return null;
+  return Math.round(result * 100) / 100;
+}
+
 function wireTabacTools() {
   els['main-tabs'].addEventListener('click', (e) => {
     const btn = e.target.closest('[data-view]');
@@ -1092,10 +1167,18 @@ function wireTabacTools() {
   });
 
   els['add-credit-btn'].addEventListener('click', () => openCreditModal(null));
+  els['fab-add-credit'].addEventListener('click', () => openCreditModal(null));
   els['credit-cancel-btn'].addEventListener('click', () => els['credit-dialog'].close());
+
+  els['credit-quick-amounts'].addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-cr-amt]');
+    if (!btn) return;
+    els['credit-amount-input'].value = btn.dataset.crAmt;
+  });
 
   els['credit-form'].addEventListener('submit', (e) => {
     e.preventDefault();
+    const isEdit = Boolean(state.editingCreditId);
     const res = validateCreditEntry({
       id: state.editingCreditId || undefined,
       customer: els['credit-customer-input'].value,
@@ -1109,7 +1192,7 @@ function wireTabacTools() {
       els['credit-form-error'].textContent = t(state.lang, 'creditsSaveError');
       return;
     }
-    if (state.editingCreditId) {
+    if (isEdit) {
       state.credits = state.credits.map((c) => (c.id === state.editingCreditId ? res.entry : c));
     } else {
       state.credits = [res.entry, ...state.credits];
@@ -1118,6 +1201,11 @@ function wireTabacTools() {
     state.editingCreditId = null;
     els['credit-dialog'].close();
     renderCredits();
+    showToast(
+      isEdit
+        ? t(state.lang, 'toastCreditUpdated')
+        : t(state.lang, 'toastCreditAdded', { customer: res.entry.customer })
+    );
   });
 
   els['credits-search-input'].addEventListener('input', (e) => {
@@ -1172,12 +1260,118 @@ function wireTabacTools() {
     els['notes-input'].value = '';
     saveNotes();
     renderNotes();
+    showToast(t(state.lang, 'toastNoteAdded'));
   });
 
   els['notes-clear-done-btn'].addEventListener('click', () => {
     state.notes = state.notes.filter((n) => !n.done);
     saveNotes();
     renderNotes();
+  });
+
+  // Calculator mode switch
+  const setCalcMode = (mode) => {
+    const isKeypad = mode === 'keypad';
+    els['calc-mode-keypad-btn'].classList.toggle('active', isKeypad);
+    els['calc-mode-keypad-btn'].setAttribute('aria-selected', String(isKeypad));
+    els['calc-mode-change-btn'].classList.toggle('active', !isKeypad);
+    els['calc-mode-change-btn'].setAttribute('aria-selected', String(!isKeypad));
+    els['calc-panel-keypad'].hidden = !isKeypad;
+    els['calc-panel-change'].hidden = isKeypad;
+  };
+  els['calc-mode-keypad-btn'].addEventListener('click', () => setCalcMode('keypad'));
+  els['calc-mode-change-btn'].addEventListener('click', () => setCalcMode('change'));
+
+  // Keypad calculator state
+  let kpExpr = '';
+  let kpJustEvaluated = false;
+
+  const formatExprVisual = (raw) =>
+    raw.replaceAll('*', '×').replaceAll('/', '÷').replaceAll('-', '−');
+
+  const syncKpScreen = () => {
+    const live = kpExpr && !/[+\-*/]$/.test(kpExpr) ? evaluateCalcExpression(kpExpr) : null;
+    els['calc-expr'].textContent = formatExprVisual(kpExpr);
+    if (!kpExpr) {
+      els['calc-display'].textContent = '0';
+    } else if (live !== null) {
+      els['calc-display'].textContent = String(live);
+    } else {
+      els['calc-display'].textContent = formatExprVisual(kpExpr);
+    }
+  };
+
+  els['calc-keypad-bills'].addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-bill]');
+    if (!btn) return;
+    const val = btn.dataset.bill;
+    if (!kpExpr) {
+      kpExpr = val;
+    } else if (/[+\-*/]$/.test(kpExpr)) {
+      kpExpr += val;
+    } else {
+      kpExpr += `+${val}`;
+    }
+    kpJustEvaluated = false;
+    syncKpScreen();
+  });
+
+  els['calc-keypad'].addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-kp]');
+    if (!btn) return;
+    const key = btn.dataset.kp;
+    if (key === 'C') {
+      kpExpr = '';
+      kpJustEvaluated = false;
+      syncKpScreen();
+      return;
+    }
+    if (key === 'BACK') {
+      kpExpr = kpJustEvaluated ? '' : kpExpr.slice(0, -1);
+      kpJustEvaluated = false;
+      syncKpScreen();
+      return;
+    }
+    if (key === '=') {
+      const cleaned = kpExpr.replace(/[+\-*/]+$/, '');
+      const val = evaluateCalcExpression(cleaned);
+      if (val !== null) {
+        els['calc-expr'].textContent = `${formatExprVisual(cleaned)} =`;
+        els['calc-display'].textContent = String(val);
+        els['calc-total-input'].value = String(Math.max(0, Math.round(val)));
+        updateCalcDisplay();
+        kpExpr = String(val);
+        kpJustEvaluated = true;
+      }
+      return;
+    }
+    if (/[+\-*/]/.test(key)) {
+      if (!kpExpr) return;
+      kpExpr = kpExpr.replace(/[+\-*/]+$/, '') + key;
+      kpJustEvaluated = false;
+      syncKpScreen();
+      return;
+    }
+    if (kpJustEvaluated) {
+      kpExpr = key === '.' ? '0.' : key;
+      kpJustEvaluated = false;
+    } else {
+      if (key === '.') {
+        const lastNum = kpExpr.split(/[+\-*/]/).pop() || '';
+        if (lastNum.includes('.')) return;
+        kpExpr += lastNum ? '.' : '0.';
+      } else {
+        kpExpr += key;
+      }
+    }
+    syncKpScreen();
+  });
+
+  els['calc-paid-bills'].addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-paid]');
+    if (!btn) return;
+    els['calc-paid-input'].value = btn.dataset.paid;
+    updateCalcDisplay();
   });
 
   els['calc-total-input'].addEventListener('input', updateCalcDisplay);
