@@ -148,3 +148,127 @@ test('exportMergedCatalog strips internal _source flags and resetLocalOverrides 
   assert.equal(resetCatalog.offers.some((o) => o.id === 'custom-export-test'), false);
   assert.equal(storage.getItem(STORAGE_KEYS.overlay), null);
 });
+
+test('C1: remote sync does not silently overwrite an imported catalog or downgrade to an older version', async () => {
+  const storage = createMemoryStorage();
+  const imported = structuredClone(BUNDLED);
+  imported.version = '2026.12.30.custom';
+  imported.offers.push({
+    ...BUNDLED.offers[0],
+    id: 'imported-exclusive-offer',
+    name: { ar: 'عرض مستورد', fr: 'Offre Importée', en: 'Imported Offer' },
+    priceDa: 850,
+  });
+
+  const store = createCatalogStore({
+    storage,
+    defaultFeedUrl: './data/catalog.json',
+    fetchImpl: async () => ({
+      ok: true,
+      json: async () => BUNDLED,
+    }),
+  });
+
+  store.loadInitial(BUNDLED);
+  assert.equal(store.importCatalog(JSON.stringify(imported)).ok, true);
+
+  // Automatic background sync must NOT wipe imported catalog
+  const autoSync = await store.syncRemote(undefined, { manual: false });
+  assert.equal(autoSync.status, 'up-to-date');
+  assert.equal(autoSync.catalog.offers.some((o) => o.id === 'imported-exclusive-offer'), true);
+
+  // Reloading from storage must still retain the imported catalog over bundled
+  const store2 = createCatalogStore({ storage, defaultFeedUrl: './data/catalog.json' });
+  const reloaded = store2.loadInitial(BUNDLED);
+  assert.equal(reloaded.catalog.offers.some((o) => o.id === 'imported-exclusive-offer'), true);
+});
+
+test('I5: numeric version comparison handles multi-digit segments and detects content-only fixes', async () => {
+  const storage = createMemoryStorage();
+  const v2 = structuredClone(BUNDLED);
+  v2.version = '2026.12.30.2';
+  const v10 = structuredClone(BUNDLED);
+  v10.version = '2026.12.30.10';
+  v10.offers[0].priceDa = 65;
+
+  const store = createCatalogStore({
+    storage,
+    defaultFeedUrl: './data/catalog.json',
+    fetchImpl: async () => ({ ok: true, json: async () => v10 }),
+  });
+  store.loadInitial(v2);
+
+  // v10 must be treated as newer than v2 (lexicographic '2' > '10' would fail!)
+  const res = await store.syncRemote();
+  assert.equal(res.status, 'updated');
+  assert.equal(res.catalog.version, '2026.12.30.10');
+  assert.equal(res.catalog.offers[0].priceDa, 65);
+
+  // Downgrade attempt (remote serving v2 while cached has v10) must NOT downgrade
+  const downgradeStore = createCatalogStore({
+    storage,
+    defaultFeedUrl: './data/catalog.json',
+    fetchImpl: async () => ({ ok: true, json: async () => v2 }),
+  });
+  downgradeStore.loadInitial(v2);
+  const downRes = await downgradeStore.syncRemote();
+  assert.equal(downRes.status, 'up-to-date');
+  assert.equal(downRes.catalog.version, '2026.12.30.10');
+
+  // Same version with a content fix must still update
+  const v10Fixed = structuredClone(v10);
+  v10Fixed.offers[0].priceDa = 70;
+  const fixStore = createCatalogStore({
+    storage,
+    defaultFeedUrl: './data/catalog.json',
+    fetchImpl: async () => ({ ok: true, json: async () => v10Fixed }),
+  });
+  fixStore.loadInitial(v2);
+  const fixRes = await fixStore.syncRemote();
+  assert.equal(fixRes.status, 'updated');
+  assert.equal(fixRes.catalog.offers[0].priceDa, 70);
+});
+
+test('I4: validateCatalog rejects malformed offers and mergeCatalog ignores corrupt overlay entries', () => {
+  const badOfferCatalog = structuredClone(BUNDLED);
+  badOfferCatalog.offers[0] = { id: 'broken', operatorId: 'mobilis' };
+  assert.equal(validateCatalog(badOfferCatalog).ok, false);
+
+  const corruptOverlay = {
+    addedCodes: ['not-an-object', null, { noId: true }],
+    editedCodes: { 'mob-balance': 'oops-string' },
+    hiddenCodeIds: [],
+    addedOffers: [123, []],
+    editedOffers: { 'mob-pixx-50': ['bad-array'] },
+    hiddenOfferIds: [],
+  };
+  const merged = mergeCatalog(BUNDLED, corruptOverlay);
+  assert.equal(merged.codes.find((c) => c.id === 'mob-balance').code, '*222#');
+  assert.equal(merged.offers.find((o) => o.id === 'mob-pixx-50').priceDa, 50);
+  assert.equal(merged.offers.length, BUNDLED.offers.length);
+});
+
+test('I10: local edit stores field-level diff so future remote updates to untouched fields flow through', async () => {
+  const storage = createMemoryStorage();
+  const updatedRemote = structuredClone(BUNDLED);
+  updatedRemote.version = '2026.12.31.1';
+  const targetRemote = updatedRemote.offers.find((o) => o.id === 'mob-pixx-500');
+  targetRemote.data = { ar: '10 جيغا', fr: '10 Go Internet 4G', en: '10 GB 4G Data' };
+
+  const store = createCatalogStore({
+    storage,
+    defaultFeedUrl: './data/catalog.json',
+    fetchImpl: async () => ({ ok: true, json: async () => updatedRemote }),
+  });
+
+  store.loadInitial(BUNDLED);
+  // Clerk locally edits only priceDa of mob-pixx-500 from 500 to 520
+  const baseOffer = store.getState().mergedCatalog.offers.find((o) => o.id === 'mob-pixx-500');
+  store.saveOffer({ ...baseOffer, priceDa: 520 }, false);
+
+  const syncRes = await store.syncRemote();
+  const after = syncRes.catalog.offers.find((o) => o.id === 'mob-pixx-500');
+  assert.equal(after.priceDa, 520, 'Local price override must remain');
+  assert.equal(after.data.en, '10 GB 4G Data', 'Remote data update on untouched field must come through');
+});
+

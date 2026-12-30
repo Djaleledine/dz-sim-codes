@@ -1,4 +1,4 @@
-import { createCatalogStore, STORAGE_KEYS } from './store.js';
+import { createCatalogStore, isValidFeedUrl, STORAGE_KEYS } from './store.js';
 import { filterCatalog } from './search.js';
 import { detectInitialLang, getDirection, pickLocalized, t } from './i18n.js';
 import {
@@ -23,10 +23,12 @@ const state = {
   manageOperatorId: 'mobilis',
   editingOfferId: null,
   editingCodeId: null,
+  loaded: false,
 };
 
 const store = createCatalogStore({ defaultFeedUrl: DEFAULT_FEED_URL });
 const els = {};
+let bannerHideTimer = null;
 
 function cacheElements() {
   const ids = [
@@ -37,7 +39,7 @@ function cacheElements() {
     'operator-summary', 'codes-section', 'codes-heading', 'category-pills',
     'cat-all-btn', 'cat-essentials-btn', 'cat-services-btn', 'cat-support-btn',
     'cat-technical-btn', 'codes-container', 'offers-section', 'offers-heading',
-    'offers-container', 'empty-state', 'empty-title', 'empty-hint',
+    'offers-container', 'empty-state', 'empty-title', 'empty-hint', 'reset-filters-btn',
     'offer-dialog', 'offer-dialog-operator', 'offer-dialog-title',
     'offer-dialog-close', 'offer-dialog-body',
     'manage-dialog', 'manage-dialog-title', 'manage-dialog-close',
@@ -103,8 +105,9 @@ function applyLanguage(lang) {
   els['cat-services-btn'].textContent = t(lang, 'catServices');
   els['cat-support-btn'].textContent = t(lang, 'catSupport');
   els['cat-technical-btn'].textContent = t(lang, 'catTechnical');
-  els['empty-title'].textContent = t(lang, 'emptyTitle');
-  els['empty-hint'].textContent = t(lang, 'emptyHint');
+  els['empty-title'].textContent = t(lang, state.loaded ? 'emptyTitle' : 'loadErrorTitle');
+  els['empty-hint'].textContent = t(lang, state.loaded ? 'emptyHint' : 'loadErrorHint');
+  els['reset-filters-btn'].textContent = t(lang, 'resetFilters');
   els['offline-banner'].textContent = t(lang, 'offlineNotice');
   els['quick-sync-btn'].textContent = t(lang, 'checkUpdates');
   els['offer-dialog-close'].setAttribute('aria-label', t(lang, 'close'));
@@ -155,6 +158,20 @@ function syncThemeControlUI() {
   }
 }
 
+function syncFilterPillsUI() {
+  for (const pill of els['section-pills'].querySelectorAll('.pill')) {
+    const active = pill.dataset.section === state.section;
+    pill.classList.toggle('active', active);
+    pill.setAttribute('aria-pressed', String(active));
+  }
+  for (const pill of els['category-pills'].querySelectorAll('.pill')) {
+    const active = pill.dataset.category === state.codeCategory;
+    pill.classList.toggle('active', active);
+    pill.setAttribute('aria-pressed', String(active));
+  }
+  els['category-pills'].hidden = state.section === 'offers';
+}
+
 function updateOperatorAccent(operator) {
   if (operator?.brandColor) {
     document.documentElement.style.setProperty('--op-color', operator.brandColor);
@@ -166,12 +183,15 @@ function updateOfflineUI() {
 }
 
 function renderAll() {
+  if (!state.loaded) return;
+
   const { mergedCatalog, syncMeta, feedUrl } = store.getState();
   const operatorMap = new Map(mergedCatalog.operators.map((op) => [op.id, op]));
   const activeOp = operatorMap.get(state.activeOperatorId) || mergedCatalog.operators[0];
   state.activeOperatorId = activeOp.id;
 
   updateOperatorAccent(activeOp);
+  syncFilterPillsUI();
 
   renderOperatorTabs(
     els['operator-tabs'],
@@ -209,6 +229,7 @@ function renderAll() {
   els['codes-section'].hidden = !showCodes;
   els['offers-section'].hidden = !showOffers;
   els['empty-state'].hidden = totalCount > 0;
+  els['reset-filters-btn'].hidden = totalCount > 0;
 
   renderCodeGroups(els['codes-container'], filtered.codes, operatorMap, state.lang, showOperatorBadge);
   renderOfferList(
@@ -220,7 +241,6 @@ function renderAll() {
     (offer) => openOfferModal(offer, operatorMap.get(offer.operatorId))
   );
 
-  // Sync panel metadata
   els['sync-version-line'].textContent = `v${mergedCatalog.version} · ${mergedCatalog.updatedAt}`;
   els['feed-url-input'].value = feedUrl;
   if (syncMeta.status === 'updated') {
@@ -305,13 +325,14 @@ function makeField(labelText, inputEl) {
   return wrap;
 }
 
-function makeInput(name, value = '', { type = 'text', required = false, dir } = {}) {
+function makeInput(name, value = '', { type = 'text', required = false, dir, placeholder } = {}) {
   const input = document.createElement('input');
   input.name = name;
   input.type = type;
   input.value = value ?? '';
   if (required) input.required = true;
   if (dir) input.dir = dir;
+  if (placeholder) input.placeholder = placeholder;
   return input;
 }
 
@@ -443,7 +464,7 @@ function openCodeEditor(existing = null) {
     makeField(t(lang, 'formCodeCategory'), catSel),
     makeField(t(lang, 'formCodeTitle'), makeInput('title', pickLocalized(existing?.title, lang), { required: true })),
     makeField(t(lang, 'formCodeDesc'), makeInput('description', pickLocalized(existing?.description, lang), { required: true })),
-    makeField(t(lang, 'formCodeFee'), makeInput('fee', pickLocalized(existing?.fee, lang) || t(lang, 'statusActive')))
+    makeField(t(lang, 'formCodeFee'), makeInput('fee', pickLocalized(existing?.fee, lang), { placeholder: 'Free / 5 DA' }))
   );
 
   const actions = document.createElement('div');
@@ -487,13 +508,14 @@ function openCodeEditor(existing = null) {
   };
 }
 
-async function runRemoteSync(showFeedbackBanner = true) {
+async function runRemoteSync({ manual = true, showFeedbackBanner = true } = {}) {
+  if (!state.loaded) return;
   els['quick-sync-btn'].textContent = t(state.lang, 'checkingUpdates');
   els['manage-sync-btn'].textContent = t(state.lang, 'checkingUpdates');
   els['quick-sync-btn'].disabled = true;
   els['manage-sync-btn'].disabled = true;
 
-  const result = await store.syncRemote();
+  const result = await store.syncRemote(undefined, { manual });
 
   els['quick-sync-btn'].disabled = false;
   els['manage-sync-btn'].disabled = false;
@@ -508,7 +530,8 @@ async function runRemoteSync(showFeedbackBanner = true) {
       date: result.catalog.updatedAt,
     });
     els['update-banner'].hidden = false;
-    setTimeout(() => {
+    clearTimeout(bannerHideTimer);
+    bannerHideTimer = setTimeout(() => {
       els['update-banner'].hidden = true;
     }, 6000);
   }
@@ -562,9 +585,6 @@ function wireEvents() {
     const btn = e.target.closest('[data-section]');
     if (!btn) return;
     state.section = btn.dataset.section;
-    for (const pill of els['section-pills'].querySelectorAll('.pill')) {
-      pill.classList.toggle('active', pill === btn);
-    }
     renderAll();
   });
 
@@ -572,16 +592,24 @@ function wireEvents() {
     const btn = e.target.closest('[data-category]');
     if (!btn) return;
     state.codeCategory = btn.dataset.category;
-    for (const pill of els['category-pills'].querySelectorAll('.pill')) {
-      pill.classList.toggle('active', pill === btn);
-    }
     renderAll();
   });
 
-  els['quick-sync-btn'].addEventListener('click', () => runRemoteSync(true));
-  els['manage-sync-btn'].addEventListener('click', () => runRemoteSync(true));
+  els['reset-filters-btn'].addEventListener('click', () => {
+    state.query = '';
+    state.searchAll = false;
+    state.section = 'all';
+    state.codeCategory = 'all';
+    els['search-input'].value = '';
+    els['search-all-toggle'].checked = false;
+    renderAll();
+  });
+
+  els['quick-sync-btn'].addEventListener('click', () => runRemoteSync({ manual: true, showFeedbackBanner: true }));
+  els['manage-sync-btn'].addEventListener('click', () => runRemoteSync({ manual: true, showFeedbackBanner: true }));
 
   els['open-manage-btn'].addEventListener('click', () => {
+    if (!state.loaded) return;
     state.manageOperatorId = state.activeOperatorId;
     els['import-feedback'].textContent = '';
     els['offer-form'].hidden = true;
@@ -595,7 +623,9 @@ function wireEvents() {
     tabBtn.addEventListener('click', () => {
       state.manageTab = tabBtn.dataset.manageTab;
       for (const b of document.querySelectorAll('.manage-tab')) {
-        b.classList.toggle('active', b === tabBtn);
+        const active = b === tabBtn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
       }
       els['manage-panel-sync'].hidden = state.manageTab !== 'sync';
       els['manage-panel-offers'].hidden = state.manageTab !== 'offers';
@@ -605,8 +635,14 @@ function wireEvents() {
 
   els['feed-url-form'].addEventListener('submit', (e) => {
     e.preventDefault();
-    store.setFeedUrl(els['feed-url-input'].value);
-    runRemoteSync(true);
+    const rawUrl = els['feed-url-input'].value.trim();
+    if (!isValidFeedUrl(rawUrl)) {
+      els['import-feedback'].textContent = t(state.lang, 'feedUrlInvalid');
+      return;
+    }
+    els['import-feedback'].textContent = '';
+    store.setFeedUrl(rawUrl);
+    runRemoteSync({ manual: true, showFeedbackBanner: true });
   });
 
   els['theme-control'].addEventListener('click', (e) => {
@@ -631,22 +667,27 @@ function wireEvents() {
     a.href = url;
     a.download = 'catalog.json';
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 
   els['import-json-input'].addEventListener('change', async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const text = await file.text();
-    const res = store.importCatalog(text);
-    if (res.ok) {
-      els['import-feedback'].textContent = t(state.lang, 'importSuccess', {
-        offers: res.catalog.offers.length,
-        codes: res.catalog.codes.length,
-      });
-      renderAll();
-    } else {
-      els['import-feedback'].textContent = t(state.lang, 'importError', { error: res.error });
+    try {
+      const text = await file.text();
+      const res = store.importCatalog(text);
+      if (res.ok) {
+        els['import-feedback'].textContent = t(state.lang, 'importSuccess', {
+          offers: res.catalog.offers.length,
+          codes: res.catalog.codes.length,
+        });
+        renderAll();
+      } else {
+        els['import-feedback'].textContent = t(state.lang, 'importError', { error: res.error });
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      els['import-feedback'].textContent = t(state.lang, 'importError', { error: msg });
     }
     e.target.value = '';
   });
@@ -675,7 +716,7 @@ function wireEvents() {
 
   window.addEventListener('online', () => {
     updateOfflineUI();
-    runRemoteSync(false);
+    runRemoteSync({ manual: false, showFeedbackBanner: false });
   });
   window.addEventListener('offline', updateOfflineUI);
 }
@@ -694,21 +735,41 @@ async function init() {
   cacheElements();
   setupDialogLightDismissFallback();
   wireEvents();
+  registerServiceWorker();
 
   const initialLang = detectInitialLang(safeStorageGet(STORAGE_KEYS.lang), navigator.language);
   applyLanguage(initialLang);
   syncThemeControlUI();
   updateOfflineUI();
 
-  const response = await fetch(DEFAULT_FEED_URL);
-  const bundledCatalog = await response.json();
-  store.loadInitial(bundledCatalog);
+  try {
+    const response = await fetch(DEFAULT_FEED_URL);
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    const bundledCatalog = await response.json();
+    store.loadInitial(bundledCatalog);
+    state.loaded = true;
+  } catch {
+    const cached = store.loadFromCacheOnly();
+    if (cached) {
+      state.loaded = true;
+    } else {
+      els['codes-section'].hidden = true;
+      els['offers-section'].hidden = true;
+      els['empty-state'].hidden = false;
+      els['reset-filters-btn'].hidden = true;
+      els['empty-title'].textContent = t(state.lang, 'loadErrorTitle');
+      els['empty-hint'].textContent = t(state.lang, 'loadErrorHint');
+      return;
+    }
+  }
+
+  applyLanguage(state.lang);
   renderAll();
 
-  registerServiceWorker();
-
   if (navigator.onLine) {
-    runRemoteSync(true);
+    runRemoteSync({ manual: false, showFeedbackBanner: true });
   }
 }
 

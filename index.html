@@ -77,9 +77,9 @@
 
       <div class="filter-row">
         <div id="section-pills" class="pill-group" role="group" aria-label="Section filter">
-          <button type="button" class="pill active" data-section="all" id="sec-all-btn"></button>
-          <button type="button" class="pill" data-section="codes" id="sec-codes-btn"></button>
-          <button type="button" class="pill" data-section="offers" id="sec-offers-btn"></button>
+          <button type="button" class="pill active" data-section="all" aria-pressed="true" id="sec-all-btn"></button>
+          <button type="button" class="pill" data-section="codes" aria-pressed="false" id="sec-codes-btn"></button>
+          <button type="button" class="pill" data-section="offers" aria-pressed="false" id="sec-offers-btn"></button>
         </div>
 
         <div class="meta-strip">
@@ -90,19 +90,20 @@
         </div>
       </div>
 
+      <div id="category-pills" class="pill-group pill-group-compact" role="group" aria-label="Code categories">
+        <button type="button" class="pill active" data-category="all" aria-pressed="true" id="cat-all-btn"></button>
+        <button type="button" class="pill" data-category="essentials" aria-pressed="false" id="cat-essentials-btn"></button>
+        <button type="button" class="pill" data-category="services" aria-pressed="false" id="cat-services-btn"></button>
+        <button type="button" class="pill" data-category="support" aria-pressed="false" id="cat-support-btn"></button>
+        <button type="button" class="pill" data-category="technical" aria-pressed="false" id="cat-technical-btn"></button>
+      </div>
+
       <div id="operator-summary" class="operator-summary"></div>
     </section>
 
     <section id="codes-section" class="index-section">
       <div class="section-header">
         <h2 id="codes-heading"></h2>
-        <div id="category-pills" class="pill-group pill-group-compact" role="group" aria-label="Code categories">
-          <button type="button" class="pill active" data-category="all" id="cat-all-btn"></button>
-          <button type="button" class="pill" data-category="essentials" id="cat-essentials-btn"></button>
-          <button type="button" class="pill" data-category="services" id="cat-services-btn"></button>
-          <button type="button" class="pill" data-category="support" id="cat-support-btn"></button>
-          <button type="button" class="pill" data-category="technical" id="cat-technical-btn"></button>
-        </div>
       </div>
       <div id="codes-container" class="codes-list"></div>
     </section>
@@ -117,6 +118,7 @@
     <section id="empty-state" class="empty-state" hidden>
       <h2 id="empty-title"></h2>
       <p id="empty-hint"></p>
+      <button type="button" id="reset-filters-btn" class="secondary-btn empty-reset-btn"></button>
     </section>
   </main>
 
@@ -145,9 +147,9 @@
       </div>
 
       <div class="manage-tabs" role="tablist">
-        <button type="button" class="manage-tab active" data-manage-tab="sync" id="mtab-sync"></button>
-        <button type="button" class="manage-tab" data-manage-tab="offers" id="mtab-offers"></button>
-        <button type="button" class="manage-tab" data-manage-tab="codes" id="mtab-codes"></button>
+        <button type="button" role="tab" aria-selected="true" class="manage-tab active" data-manage-tab="sync" id="mtab-sync"></button>
+        <button type="button" role="tab" aria-selected="false" class="manage-tab" data-manage-tab="offers" id="mtab-offers"></button>
+        <button type="button" role="tab" aria-selected="false" class="manage-tab" data-manage-tab="codes" id="mtab-codes"></button>
       </div>
 
       <div class="dialog-body">
@@ -164,7 +166,7 @@
             <form id="feed-url-form" class="field-group">
               <label for="feed-url-input" id="feed-url-label"></label>
               <div class="inline-field">
-                <input type="url" id="feed-url-input" dir="ltr" placeholder="./data/catalog.json">
+                <input type="text" inputmode="url" id="feed-url-input" dir="ltr" placeholder="./data/catalog.json">
                 <button type="submit" id="feed-url-save-btn" class="secondary-btn"></button>
               </div>
             </form>
@@ -174,9 +176,9 @@
             <div class="field-group">
               <span id="theme-label" class="field-label"></span>
               <div class="segmented" role="radiogroup" aria-labelledby="theme-label" id="theme-control">
-                <button type="button" class="seg-btn" data-theme="system" id="theme-system-btn"></button>
-                <button type="button" class="seg-btn" data-theme="light" id="theme-light-btn"></button>
-                <button type="button" class="seg-btn" data-theme="dark" id="theme-dark-btn"></button>
+                <button type="button" role="radio" aria-checked="true" class="seg-btn" data-theme="system" id="theme-system-btn"></button>
+                <button type="button" role="radio" aria-checked="false" class="seg-btn" data-theme="light" id="theme-light-btn"></button>
+                <button type="button" role="radio" aria-checked="false" class="seg-btn" data-theme="dark" id="theme-dark-btn"></button>
               </div>
             </div>
           </div>
@@ -186,7 +188,7 @@
               <button type="button" id="export-json-btn" class="secondary-btn"></button>
               <label class="secondary-btn file-btn">
                 <span id="import-json-label"></span>
-                <input type="file" id="import-json-input" accept="application/json,.json" hidden>
+                <input type="file" id="import-json-input" class="sr-only" accept="application/json,.json">
               </label>
               <button type="button" id="reset-overrides-btn" class="danger-btn"></button>
             </div>

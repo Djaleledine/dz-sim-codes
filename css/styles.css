@@ -18,6 +18,7 @@
   --ink-secondary: light-dark(#475467, #a0aec0);
   --ink-muted: light-dark(#667085, #7b8a9e);
   --op-color: #00843d;
+  --op-ink: light-dark(var(--op-color), color-mix(in srgb, var(--op-color) 46%, #ffffff));
   --op-tint: light-dark(color-mix(in srgb, var(--op-color) 10%, #ffffff), color-mix(in srgb, var(--op-color) 20%, #151c24));
   --accent-danger: light-dark(#b42318, #f97066);
   --accent-info-bg: light-dark(#ecfdf3, #102a20);
@@ -385,7 +386,7 @@ textarea {
   padding: 2px 4px;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--op-color);
+  color: var(--op-ink);
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -468,6 +469,7 @@ textarea {
   color: var(--ink-secondary);
   background: var(--bg-subtle);
   border-bottom: 1px solid var(--border);
+  unicode-bidi: plaintext;
 }
 
 .code-row {
@@ -498,6 +500,16 @@ textarea {
   unicode-bidi: isolate;
   text-align: center;
   word-break: break-word;
+}
+
+.ussd-inline {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  direction: ltr;
+  unicode-bidi: isolate;
+  background: var(--bg-code);
+  padding: 1px 6px;
+  border-radius: 5px;
 }
 
 .code-info {
@@ -592,6 +604,7 @@ textarea {
   font-weight: 700;
   font-size: 0.98rem;
   color: var(--ink-primary);
+  unicode-bidi: plaintext;
 }
 
 .offer-highlights {
@@ -619,7 +632,7 @@ textarea {
   font-family: var(--font-mono);
   font-size: 0.98rem;
   font-weight: 700;
-  color: var(--op-color);
+  color: var(--op-ink);
   white-space: nowrap;
 }
 
@@ -691,6 +704,10 @@ textarea {
   font-size: 0.9rem;
 }
 
+.empty-reset-btn {
+  margin-top: 14px;
+}
+
 /* Native Modal Dialogs (Modern Web Guidance) */
 .modal-dialog {
   padding: 0;
@@ -742,8 +759,9 @@ dialog::backdrop {
   display: inline-block;
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--op-color);
+  color: var(--op-ink);
   margin-bottom: 2px;
+  unicode-bidi: plaintext;
 }
 
 .dialog-title {
@@ -790,7 +808,7 @@ dialog::backdrop {
   font-family: var(--font-mono);
   font-size: 1.45rem;
   font-weight: 700;
-  color: var(--op-color);
+  color: var(--op-ink);
 }
 
 .detail-validity {
@@ -840,7 +858,7 @@ dialog::backdrop {
 }
 
 .detail-footer a {
-  color: var(--op-color);
+  color: var(--op-ink);
   font-weight: 600;
 }
 
@@ -994,8 +1012,26 @@ dialog::backdrop {
 }
 
 .file-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
+}
+
+.file-btn:focus-within {
+  outline: 2px solid var(--op-color);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .feedback-text {

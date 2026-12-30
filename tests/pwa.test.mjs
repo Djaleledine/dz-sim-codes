@@ -47,9 +47,40 @@ test('index.html uses relative URLs, modern color-scheme, and native dialog sema
   assert.equal(html.includes('aria-modal='), false, 'Native <dialog> must not set aria-modal');
 });
 
-test('render.js enforces read-only index and XSS-safe DOM rendering', () => {
+test('render.js and app.js enforce read-only index, XSS safety, and LTR isolation', () => {
   const renderSrc = readFileSync(resolve(ROOT, 'js', 'render.js'), 'utf8');
+  const appSrc = readFileSync(resolve(ROOT, 'js', 'app.js'), 'utf8');
   assert.equal(renderSrc.includes('innerHTML'), false, 'render.js must never use innerHTML');
+  assert.equal(appSrc.includes('innerHTML'), false, 'app.js must never use innerHTML');
   assert.equal(renderSrc.includes('navigator.clipboard'), false, 'render.js must not include copy buttons');
   assert.equal(renderSrc.includes('tel:'), false, 'render.js must not include dialer tel: links');
+  assert.equal(appSrc.includes("t(lang, 'statusActive')"), false, 'code editor must not default fee to statusActive');
 });
+
+test('C3: sw.js checks DATA_CACHE before SHELL_CACHE and validates JSON before caching catalog', () => {
+  const swText = readFileSync(resolve(ROOT, 'sw.js'), 'utf8');
+  assert.ok(swText.includes('caches.open(DATA_CACHE)'), 'sw.js must explicitly open DATA_CACHE');
+  assert.ok(swText.includes('application/json') || swText.includes('.json()'), 'sw.js must validate JSON before caching catalog');
+  assert.ok(swText.includes('Response.error()'), 'sw.js cache-first fallback must return Response.error() rather than undefined');
+});
+
+test('I7, I12, I13: feed-url input allows relative path, ARIA roles complete, and maskable icons separated', () => {
+  const html = readFileSync(resolve(ROOT, 'index.html'), 'utf8');
+  assert.equal(html.includes('type="url" id="feed-url-input"'), false, 'feed-url-input must not use type="url" which rejects ./data/catalog.json');
+  assert.ok(html.includes('role="tab"'), 'Manage tabs must include role="tab"');
+  assert.ok(html.includes('role="radio"'), 'Theme segmented controls must include role="radio"');
+  assert.equal(html.includes('id="import-json-input" accept="application/json,.json" hidden'), false, 'File input must use sr-only instead of hidden for keyboard access');
+
+  const manifest = JSON.parse(readFileSync(resolve(ROOT, 'manifest.webmanifest'), 'utf8'));
+  assert.equal(
+    manifest.icons.some((i) => i.purpose === 'any maskable'),
+    false,
+    'Manifest must separate "any" and "maskable" icon purposes'
+  );
+  assert.equal(
+    manifest.icons.some((i) => i.purpose === 'maskable'),
+    true,
+    'Manifest must include dedicated maskable icons'
+  );
+});
+

@@ -100,6 +100,24 @@ export function renderOperatorSummary(container, operator, lang) {
   container.replaceChildren(...chips);
 }
 
+const USSD_TOKEN_RE = /([*#][\dA-Za-z\u0600-\u06FF_*#]+#)/g;
+
+function appendTextWithLtrUssd(container, text) {
+  const str = String(text || '');
+  let lastIndex = 0;
+  for (const match of str.matchAll(USSD_TOKEN_RE)) {
+    const start = match.index ?? 0;
+    if (start > lastIndex) {
+      container.append(document.createTextNode(str.slice(lastIndex, start)));
+    }
+    container.append(el('bdi', { dir: 'ltr', className: 'ussd-inline', textContent: match[0] }));
+    lastIndex = start + match[0].length;
+  }
+  if (lastIndex < str.length) {
+    container.append(document.createTextNode(str.slice(lastIndex)));
+  }
+}
+
 export function renderCodeGroups(container, codes, operatorMap, lang, showOperatorBadge) {
   if (!codes.length) {
     container.replaceChildren();
@@ -127,11 +145,14 @@ export function renderCodeGroups(container, codes, operatorMap, lang, showOperat
       const srcBadge = makeSourceBadge(entry, lang);
       if (srcBadge) titleChildren.push(srcBadge);
 
+      const descEl = el('p', { className: 'code-desc' });
+      appendTextWithLtrUssd(descEl, pickLocalized(entry.description, lang));
+
       return el('div', { className: 'code-row' }, [
         el('code', { className: 'ussd-code', dir: 'ltr', textContent: entry.code }),
         el('div', { className: 'code-info' }, [
           el('div', { className: 'code-title-line' }, titleChildren),
-          el('p', { className: 'code-desc', textContent: pickLocalized(entry.description, lang) }),
+          descEl,
         ]),
         el('span', { className: 'code-fee', textContent: pickLocalized(entry.fee, lang) }),
       ]);
@@ -170,7 +191,7 @@ export function renderOfferList(container, offers, operatorMap, lang, showOperat
     const rows = sorted.map((offer) => {
       const op = operatorMap.get(offer.operatorId);
       const titleChildren = [
-        el('span', { className: 'offer-name', textContent: pickLocalized(offer.name, lang) }),
+        el('span', { className: 'offer-name', dir: 'auto', textContent: pickLocalized(offer.name, lang) }),
       ];
       if (showOperatorBadge) titleChildren.push(makeOperatorBadge(op, lang));
       if (offer.status === 'promo') {
@@ -213,7 +234,7 @@ export function renderOfferList(container, offers, operatorMap, lang, showOperat
 
     blocks.push(
       el('div', { className: 'offer-family-block' }, [
-        el('h3', { className: 'category-title', textContent: familyLabel }),
+        el('h3', { className: 'category-title', dir: 'auto', textContent: familyLabel }),
         ...rows,
       ])
     );
@@ -247,12 +268,14 @@ export function renderOfferDetail(bodyEl, kickerEl, titleEl, offer, operator, la
   const grid = el(
     'div',
     { className: 'detail-grid' },
-    rowsData.map(([label, value]) =>
-      el('div', { className: 'detail-row' }, [
+    rowsData.map(([label, value]) => {
+      const valEl = el('div', { className: 'detail-val' });
+      appendTextWithLtrUssd(valEl, value);
+      return el('div', { className: 'detail-row' }, [
         el('div', { className: 'detail-label', textContent: label }),
-        el('div', { className: 'detail-val', textContent: value }),
-      ])
-    )
+        valEl,
+      ]);
+    })
   );
 
   const footerChildren = [
@@ -285,14 +308,26 @@ export function renderManagerList(container, items, type, lang, onEdit, onHide) 
   }
 
   const rows = items.map((item) => {
-    const title =
-      type === 'offer'
-        ? `${pickLocalized(item.name, lang)} (${item.priceDa} ${t(lang, 'currencyDa')})`
-        : `${item.code} — ${pickLocalized(item.title, lang)}`;
-    const sub =
-      type === 'offer'
-        ? `${item.family} · ${pickLocalized(item.data, lang)} · ${item.activationCode}`
-        : `${item.category} · ${pickLocalized(item.fee, lang)}`;
+    const titleEl = el('div', { className: 'manage-item-title' });
+    const subEl = el('div', { className: 'manage-item-sub' });
+
+    if (type === 'offer') {
+      titleEl.append(
+        el('bdi', { dir: 'auto', textContent: pickLocalized(item.name, lang) }),
+        document.createTextNode(` (${item.priceDa} ${t(lang, 'currencyDa')})`)
+      );
+      subEl.append(
+        el('bdi', { dir: 'auto', textContent: item.family }),
+        document.createTextNode(` · ${pickLocalized(item.data, lang)} · `),
+        el('code', { className: 'ussd-inline', dir: 'ltr', textContent: item.activationCode })
+      );
+    } else {
+      titleEl.append(
+        el('code', { className: 'ussd-inline', dir: 'ltr', textContent: item.code }),
+        document.createTextNode(` — ${pickLocalized(item.title, lang)}`)
+      );
+      subEl.textContent = `${item.category} · ${pickLocalized(item.fee, lang)}`;
+    }
 
     const editBtn = el('button', { type: 'button', className: 'mini-btn', textContent: t(lang, 'editBtn') });
     editBtn.addEventListener('click', () => onEdit(item));
@@ -305,10 +340,7 @@ export function renderManagerList(container, items, type, lang, onEdit, onHide) 
     hideBtn.addEventListener('click', () => onHide(item.id));
 
     return el('div', { className: 'manage-item' }, [
-      el('div', { className: 'manage-item-info' }, [
-        el('div', { className: 'manage-item-title', textContent: title }),
-        el('div', { className: 'manage-item-sub', textContent: sub }),
-      ]),
+      el('div', { className: 'manage-item-info' }, [titleEl, subEl]),
       el('div', { className: 'manage-item-actions' }, [editBtn, hideBtn]),
     ]);
   });
