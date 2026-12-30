@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="DZ SIM Index">
+  <rect width="512" height="512" rx="112" fill="#0f766e"/>
+  <path d="M156 92h148l76 76v228a24 24 0 0 1-24 24H156a24 24 0 0 1-24-24V116a24 24 0 0 1 24-24z" fill="#ffffff"/>
+  <path d="M304 92v60a16 16 0 0 0 16 16h60z" fill="#ccebe6"/>
+  <rect x="172" y="206" width="168" height="168" rx="22" fill="#e6f4f1" stroke="#0f766e" stroke-width="10"/>
+  <path d="M236 244l-12 92m56-92l-12 92M202 272h108m-114 38h108" stroke="#0f766e" stroke-width="18" stroke-linecap="round"/>
+</svg>
