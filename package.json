@@ -1,0 +1,10 @@
+{
+  "name": "dz-sim-codes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline-first trilingual PWA index of Algerian SIM USSD codes and mobile offers (Mobilis, Djezzy, Ooredoo, Idoom 4G)",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
