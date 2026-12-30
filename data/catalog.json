@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.30.3",
+  "version": "2026.12.30.4",
   "updatedAt": "2026-12-30",
   "operators": [
     {
@@ -7868,6 +7868,1770 @@
         "en": "New subscribers subject to stock"
       },
       "status": "promo",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "mob-mobinet-boost-500",
+      "operatorId": "mobilis",
+      "family": "MobiNet",
+      "name": {
+        "ar": "Boost 30 Go (MobiNet)",
+        "fr": "Boost 30 Go (MobiNet)",
+        "en": "Boost 30 Go (MobiNet)"
+      },
+      "priceDa": 500,
+      "validity": {
+        "ar": "حسب الباقة النشطة",
+        "fr": "Selon forfait actif",
+        "en": "Matches active plan"
+      },
+      "data": {
+        "ar": "30 جيغا إنترنت إضافية",
+        "fr": "30 Go Internet supplémentaires",
+        "en": "30 GB extra Internet"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "إضافة مع باقة MobiNet نشطة فقط",
+        "fr": "Option ajoutable sur forfait MobiNet actif",
+        "en": "Add-on for active MobiNet plan only"
+      },
+      "activationCode": "*600#",
+      "activationSteps": {
+        "ar": "عبر قائمة *600# أو وكالات موبيليس التجارية وتطبيق MobilisCare.",
+        "fr": "Via *600#, agences Mobilis ou appli MobilisCare.",
+        "en": "Via *600#, Mobilis agencies, or MobilisCare app."
+      },
+      "eligibility": {
+        "ar": "شرائح الإنترنت / المودم MobiNet",
+        "fr": "Puces Internet / Modem MobiNet",
+        "en": "MobiNet Data / Modem SIMs"
+      },
+      "status": "promo",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "mob-mobinet-1500",
+      "operatorId": "mobilis",
+      "family": "MobiNet",
+      "name": {
+        "ar": "MobiNet 60 Go",
+        "fr": "MobiNet 60 Go",
+        "en": "MobiNet 60 Go"
+      },
+      "priceDa": 1500,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "60 جيغا إنترنت 4G",
+        "fr": "60 Go Internet 4G",
+        "en": "60 GB 4G Internet"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "استمرار تصفح يوتيوب بعد نفاد الباقة (حسب الشروط)",
+        "fr": "YouTube maintenu après épuisement (selon conditions)",
+        "en": "YouTube continued after quota (terms apply)"
+      },
+      "activationCode": "*600#",
+      "activationSteps": {
+        "ar": "عبر قائمة *600# أو وكالات موبيليس التجارية وتطبيق MobilisCare.",
+        "fr": "Via *600#, agences Mobilis ou appli MobilisCare.",
+        "en": "Via *600#, Mobilis agencies, or MobilisCare app."
+      },
+      "eligibility": {
+        "ar": "شرائح الإنترنت / المودم MobiNet",
+        "fr": "Puces Internet / Modem MobiNet",
+        "en": "MobiNet Data / Modem SIMs"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "mob-mobinet-3500",
+      "operatorId": "mobilis",
+      "family": "MobiNet",
+      "name": {
+        "ar": "MobiNet 200 Go",
+        "fr": "MobiNet 200 Go",
+        "en": "MobiNet 200 Go"
+      },
+      "priceDa": 3500,
+      "validity": {
+        "ar": "3 أشهر",
+        "fr": "3 mois",
+        "en": "3 months"
+      },
+      "data": {
+        "ar": "200 جيغا إنترنت 4G",
+        "fr": "200 Go Internet 4G",
+        "en": "200 GB 4G Internet"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "صلاحية 90 يوماً لشرائح المودم",
+        "fr": "Validité 90 jours pour puces modem",
+        "en": "90-day validity for modem SIMs"
+      },
+      "activationCode": "*600#",
+      "activationSteps": {
+        "ar": "عبر قائمة *600# أو وكالات موبيليس التجارية وتطبيق MobilisCare.",
+        "fr": "Via *600#, agences Mobilis ou appli MobilisCare.",
+        "en": "Via *600#, Mobilis agencies, or MobilisCare app."
+      },
+      "eligibility": {
+        "ar": "شرائح الإنترنت / المودم MobiNet",
+        "fr": "Puces Internet / Modem MobiNet",
+        "en": "MobiNet Data / Modem SIMs"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "mob-mobinet-6500",
+      "operatorId": "mobilis",
+      "family": "MobiNet",
+      "name": {
+        "ar": "MobiNet 400 Go",
+        "fr": "MobiNet 400 Go",
+        "en": "MobiNet 400 Go"
+      },
+      "priceDa": 6500,
+      "validity": {
+        "ar": "6 أشهر",
+        "fr": "6 mois",
+        "en": "6 months"
+      },
+      "data": {
+        "ar": "400 جيغا إنترنت 4G",
+        "fr": "400 Go Internet 4G",
+        "en": "400 GB 4G Internet"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "مناسب للمنزل والعمل لمدة نصف سنة",
+        "fr": "Idéal maison / bureau sur 6 mois",
+        "en": "Great for home/office for 6 months"
+      },
+      "activationCode": "*600#",
+      "activationSteps": {
+        "ar": "عبر قائمة *600# أو وكالات موبيليس التجارية وتطبيق MobilisCare.",
+        "fr": "Via *600#, agences Mobilis ou appli MobilisCare.",
+        "en": "Via *600#, Mobilis agencies, or MobilisCare app."
+      },
+      "eligibility": {
+        "ar": "شرائح الإنترنت / المودم MobiNet",
+        "fr": "Puces Internet / Modem MobiNet",
+        "en": "MobiNet Data / Modem SIMs"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "mob-mobinet-pack-9000",
+      "operatorId": "mobilis",
+      "family": "MobiNet Packs",
+      "name": {
+        "ar": "Pack MobiNet (Modem + 200 Go)",
+        "fr": "Pack MobiNet (Modem + 200 Go)",
+        "en": "Pack MobiNet (Modem + 200 Go)"
+      },
+      "priceDa": 9000,
+      "validity": {
+        "ar": "9 أشهر",
+        "fr": "9 mois",
+        "en": "9 months"
+      },
+      "data": {
+        "ar": "200 جيغا إنترنت محمولة",
+        "fr": "200 Go Internet mobile",
+        "en": "200 GB mobile Internet"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "مودم Wi-Fi محمول يدعم حتى 16 جهازاً",
+        "fr": "Modem Wi-Fi portable jusqu’à 16 appareils",
+        "en": "Portable Wi-Fi modem up to 16 devices"
+      },
+      "activationCode": "*600#",
+      "activationSteps": {
+        "ar": "عبر قائمة *600# أو وكالات موبيليس التجارية وتطبيق MobilisCare.",
+        "fr": "Via *600#, agences Mobilis ou appli MobilisCare.",
+        "en": "Via *600#, Mobilis agencies, or MobilisCare app."
+      },
+      "eligibility": {
+        "ar": "شرائح الإنترنت / المودم MobiNet",
+        "fr": "Puces Internet / Modem MobiNet",
+        "en": "MobiNet Data / Modem SIMs"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "mob-mobinet-plus-16000",
+      "operatorId": "mobilis",
+      "family": "MobiNet Packs",
+      "name": {
+        "ar": "Pack MobiNet Plus (Modem + 300 Go)",
+        "fr": "Pack MobiNet Plus (Modem + 300 Go)",
+        "en": "Pack MobiNet Plus (Modem + 300 Go)"
+      },
+      "priceDa": 16000,
+      "validity": {
+        "ar": "12 شهراً",
+        "fr": "12 mois",
+        "en": "12 months"
+      },
+      "data": {
+        "ar": "300 جيغا إنترنت محمولة",
+        "fr": "300 Go Internet mobile",
+        "en": "300 GB mobile Internet"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "مودم Wi-Fi يدعم حتى 32 جهازاً + Boost 30 Go بـ 500 دج",
+        "fr": "Modem Wi-Fi jusqu’à 32 appareils + Boost 30 Go à 500 DA",
+        "en": "Wi-Fi modem up to 32 devices + 500 DA 30 GB Boost"
+      },
+      "activationCode": "*600#",
+      "activationSteps": {
+        "ar": "عبر قائمة *600# أو وكالات موبيليس التجارية وتطبيق MobilisCare.",
+        "fr": "Via *600#, agences Mobilis ou appli MobilisCare.",
+        "en": "Via *600#, Mobilis agencies, or MobilisCare app."
+      },
+      "eligibility": {
+        "ar": "شرائح الإنترنت / المودم MobiNet",
+        "fr": "Puces Internet / Modem MobiNet",
+        "en": "MobiNet Data / Modem SIMs"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-legend-1200",
+      "operatorId": "djezzy",
+      "family": "Legend",
+      "name": {
+        "ar": "جيزي ليجند 1200",
+        "fr": "Djezzy Legend 1200",
+        "en": "Djezzy Legend 1200"
+      },
+      "priceDa": 1200,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "15 جيغا إنترنت",
+        "fr": "15 Go Internet",
+        "en": "15 GB Internet"
+      },
+      "calls": {
+        "ar": "غير محدودة نحو جيزي",
+        "fr": "Illimités vers Djezzy",
+        "en": "Unlimited to Djezzy"
+      },
+      "sms": {
+        "ar": "غير محدودة نحو جيزي",
+        "fr": "Illimités vers Djezzy",
+        "en": "Unlimited to Djezzy"
+      },
+      "bonuses": {
+        "ar": "بطاقة Legend بسعر 200 دج + الباقة",
+        "fr": "Puce Legend à 200 DA + forfait",
+        "en": "Legend SIM 200 DA + chosen plan"
+      },
+      "activationCode": "*720#",
+      "activationSteps": {
+        "ar": "اطلب *720# أو عبر تطبيق Djezzy.",
+        "fr": "Composez *720# ou via Djezzy App.",
+        "en": "Dial *720# or via Djezzy App."
+      },
+      "eligibility": {
+        "ar": "شرائح Djezzy Legend",
+        "fr": "Puces Djezzy Legend",
+        "en": "Djezzy Legend SIMs"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-legend-1700",
+      "operatorId": "djezzy",
+      "family": "Legend",
+      "name": {
+        "ar": "جيزي ليجند 1700",
+        "fr": "Djezzy Legend 1700",
+        "en": "Djezzy Legend 1700"
+      },
+      "priceDa": 1700,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "45 جيغا إنترنت",
+        "fr": "45 Go Internet",
+        "en": "45 GB Internet"
+      },
+      "calls": {
+        "ar": "غير محدودة نحو جيزي",
+        "fr": "Illimités vers Djezzy",
+        "en": "Unlimited to Djezzy"
+      },
+      "sms": {
+        "ar": "غير محدودة نحو جيزي",
+        "fr": "Illimités vers Djezzy",
+        "en": "Unlimited to Djezzy"
+      },
+      "bonuses": {
+        "ar": "مناسب لاستهلاك الفيديو والتواصل",
+        "fr": "Idéal vidéo et réseaux sociaux",
+        "en": "Great for video & social media"
+      },
+      "activationCode": "*720#",
+      "activationSteps": {
+        "ar": "اطلب *720# أو عبر تطبيق Djezzy.",
+        "fr": "Composez *720# ou via Djezzy App.",
+        "en": "Dial *720# or via Djezzy App."
+      },
+      "eligibility": {
+        "ar": "شرائح Djezzy Legend",
+        "fr": "Puces Djezzy Legend",
+        "en": "Djezzy Legend SIMs"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-modem-50g-1500",
+      "operatorId": "djezzy",
+      "family": "Modem 4G/5G",
+      "name": {
+        "ar": "Djezzy Modem 50 Go",
+        "fr": "Djezzy Modem 50 Go",
+        "en": "Djezzy Modem 50 Go"
+      },
+      "priceDa": 1500,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "1 mois",
+        "en": "1 month"
+      },
+      "data": {
+        "ar": "50 جيغا إنترنت",
+        "fr": "50 Go Internet",
+        "en": "50 GB Internet"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "متوافق مع مودم جازي 4G/5G (ITEL TR249 Wi-Fi 6)",
+        "fr": "Compatible modem Djezzy 4G/5G (ITEL TR249 Wi-Fi 6)",
+        "en": "Compatible with Djezzy 4G/5G Modem (ITEL TR249 Wi-Fi 6)"
+      },
+      "activationCode": "*707#",
+      "activationSteps": {
+        "ar": "عبر *707# أو تطبيق Djezzy أو نقاط البيع المعتمدة.",
+        "fr": "Via *707#, Djezzy App ou boutiques Djezzy.",
+        "en": "Via *707#, Djezzy App, or Djezzy stores."
+      },
+      "eligibility": {
+        "ar": "شرائح الإنترنت / مودم جازي",
+        "fr": "Puces Internet / Modem Djezzy",
+        "en": "Djezzy Data / Modem SIMs"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-modem-100g-2000",
+      "operatorId": "djezzy",
+      "family": "Modem 4G/5G",
+      "name": {
+        "ar": "Djezzy Modem 100 Go",
+        "fr": "Djezzy Modem 100 Go",
+        "en": "Djezzy Modem 100 Go"
+      },
+      "priceDa": 2000,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "1 mois",
+        "en": "1 month"
+      },
+      "data": {
+        "ar": "100 جيغا إنترنت",
+        "fr": "100 Go Internet",
+        "en": "100 GB Internet"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "متوافق مع مودم جازي 4G/5G (ITEL TR249 Wi-Fi 6)",
+        "fr": "Compatible modem Djezzy 4G/5G (ITEL TR249 Wi-Fi 6)",
+        "en": "Compatible with Djezzy 4G/5G Modem (ITEL TR249 Wi-Fi 6)"
+      },
+      "activationCode": "*707#",
+      "activationSteps": {
+        "ar": "عبر *707# أو تطبيق Djezzy أو نقاط البيع المعتمدة.",
+        "fr": "Via *707#, Djezzy App ou boutiques Djezzy.",
+        "en": "Via *707#, Djezzy App, or Djezzy stores."
+      },
+      "eligibility": {
+        "ar": "شرائح الإنترنت / مودم جازي",
+        "fr": "Puces Internet / Modem Djezzy",
+        "en": "Djezzy Data / Modem SIMs"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-modem-150g-4000",
+      "operatorId": "djezzy",
+      "family": "Modem 4G/5G",
+      "name": {
+        "ar": "Djezzy Modem 150 Go (6 mois)",
+        "fr": "Djezzy Modem 150 Go (6 mois)",
+        "en": "Djezzy Modem 150 Go (6 mois)"
+      },
+      "priceDa": 4000,
+      "validity": {
+        "ar": "6 أشهر",
+        "fr": "6 mois",
+        "en": "6 months"
+      },
+      "data": {
+        "ar": "150 جيغا إنترنت",
+        "fr": "150 Go Internet",
+        "en": "150 GB Internet"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "متوافق مع مودم جازي 4G/5G (ITEL TR249 Wi-Fi 6)",
+        "fr": "Compatible modem Djezzy 4G/5G (ITEL TR249 Wi-Fi 6)",
+        "en": "Compatible with Djezzy 4G/5G Modem (ITEL TR249 Wi-Fi 6)"
+      },
+      "activationCode": "*707#",
+      "activationSteps": {
+        "ar": "عبر *707# أو تطبيق Djezzy أو نقاط البيع المعتمدة.",
+        "fr": "Via *707#, Djezzy App ou boutiques Djezzy.",
+        "en": "Via *707#, Djezzy App, or Djezzy stores."
+      },
+      "eligibility": {
+        "ar": "شرائح الإنترنت / مودم جازي",
+        "fr": "Puces Internet / Modem Djezzy",
+        "en": "Djezzy Data / Modem SIMs"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-modem-220g-4000",
+      "operatorId": "djezzy",
+      "family": "Modem 4G/5G",
+      "name": {
+        "ar": "Djezzy Modem 220 Go (1 mois)",
+        "fr": "Djezzy Modem 220 Go (1 mois)",
+        "en": "Djezzy Modem 220 Go (1 mois)"
+      },
+      "priceDa": 4000,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "1 mois",
+        "en": "1 month"
+      },
+      "data": {
+        "ar": "220 جيغا إنترنت",
+        "fr": "220 Go Internet",
+        "en": "220 GB Internet"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "متوافق مع مودم جازي 4G/5G (ITEL TR249 Wi-Fi 6)",
+        "fr": "Compatible modem Djezzy 4G/5G (ITEL TR249 Wi-Fi 6)",
+        "en": "Compatible with Djezzy 4G/5G Modem (ITEL TR249 Wi-Fi 6)"
+      },
+      "activationCode": "*707#",
+      "activationSteps": {
+        "ar": "عبر *707# أو تطبيق Djezzy أو نقاط البيع المعتمدة.",
+        "fr": "Via *707#, Djezzy App ou boutiques Djezzy.",
+        "en": "Via *707#, Djezzy App, or Djezzy stores."
+      },
+      "eligibility": {
+        "ar": "شرائح الإنترنت / مودم جازي",
+        "fr": "Puces Internet / Modem Djezzy",
+        "en": "Djezzy Data / Modem SIMs"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "dz-modem-350g-7500",
+      "operatorId": "djezzy",
+      "family": "Modem 4G/5G",
+      "name": {
+        "ar": "Djezzy Modem 350 Go (12 mois)",
+        "fr": "Djezzy Modem 350 Go (12 mois)",
+        "en": "Djezzy Modem 350 Go (12 mois)"
+      },
+      "priceDa": 7500,
+      "validity": {
+        "ar": "12 شهراً",
+        "fr": "12 mois",
+        "en": "12 months"
+      },
+      "data": {
+        "ar": "350 جيغا إنترنت",
+        "fr": "350 Go Internet",
+        "en": "350 GB Internet"
+      },
+      "calls": {
+        "ar": "غير مشمولة (إنترنت فقط)",
+        "fr": "Non inclus (data uniquement)",
+        "en": "Not included (data only)"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "متوافق مع مودم جازي 4G/5G (ITEL TR249 Wi-Fi 6)",
+        "fr": "Compatible modem Djezzy 4G/5G (ITEL TR249 Wi-Fi 6)",
+        "en": "Compatible with Djezzy 4G/5G Modem (ITEL TR249 Wi-Fi 6)"
+      },
+      "activationCode": "*707#",
+      "activationSteps": {
+        "ar": "عبر *707# أو تطبيق Djezzy أو نقاط البيع المعتمدة.",
+        "fr": "Via *707#, Djezzy App ou boutiques Djezzy.",
+        "en": "Via *707#, Djezzy App, or Djezzy stores."
+      },
+      "eligibility": {
+        "ar": "شرائح الإنترنت / مودم جازي",
+        "fr": "Puces Internet / Modem Djezzy",
+        "en": "Djezzy Data / Modem SIMs"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-dima-1200",
+      "operatorId": "ooredoo",
+      "family": "Dima+",
+      "name": {
+        "ar": "Dima 1200",
+        "fr": "Dima 1200",
+        "en": "Dima 1200"
+      },
+      "priceDa": 1200,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "8 جيغا إنترنت",
+        "fr": "8 Go Internet",
+        "en": "8 GB Internet"
+      },
+      "calls": {
+        "ar": "مكالمات نحو أوريدو + رصيد وطني",
+        "fr": "Appels Ooredoo + crédit national",
+        "en": "Ooredoo calls + national credit"
+      },
+      "sms": {
+        "ar": "رسائل نحو أوريدو",
+        "fr": "SMS vers Ooredoo",
+        "en": "SMS to Ooredoo"
+      },
+      "bonuses": {
+        "ar": "عروض Dima المتاحة عبر تطبيق My Ooredoo",
+        "fr": "Forfaits Dima via My Ooredoo / *500#",
+        "en": "Dima bundles via My Ooredoo / *500#"
+      },
+      "activationCode": "*500#",
+      "activationSteps": {
+        "ar": "اطلب *500# أو ادخل تطبيق My Ooredoo.",
+        "fr": "Composez *500# ou ouvrez My Ooredoo.",
+        "en": "Dial *500# or open My Ooredoo."
+      },
+      "eligibility": {
+        "ar": "زبائن Dima / La Gold",
+        "fr": "Clients Dima / La Gold",
+        "en": "Dima / La Gold customers"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-dima-1500",
+      "operatorId": "ooredoo",
+      "family": "Dima+",
+      "name": {
+        "ar": "Dima 1500",
+        "fr": "Dima 1500",
+        "en": "Dima 1500"
+      },
+      "priceDa": 1500,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "30 جيغا إنترنت",
+        "fr": "30 Go Internet",
+        "en": "30 GB Internet"
+      },
+      "calls": {
+        "ar": "مكالمات غير محدودة نحو أوريدو + رصيد وطني",
+        "fr": "Appels illimités Ooredoo + crédit national",
+        "en": "Unlimited Ooredoo calls + national credit"
+      },
+      "sms": {
+        "ar": "رسائل نحو أوريدو",
+        "fr": "SMS vers Ooredoo",
+        "en": "SMS to Ooredoo"
+      },
+      "bonuses": {
+        "ar": "عروض Dima المتاحة عبر تطبيق My Ooredoo",
+        "fr": "Forfaits Dima via My Ooredoo / *500#",
+        "en": "Dima bundles via My Ooredoo / *500#"
+      },
+      "activationCode": "*500#",
+      "activationSteps": {
+        "ar": "اطلب *500# أو ادخل تطبيق My Ooredoo.",
+        "fr": "Composez *500# ou ouvrez My Ooredoo.",
+        "en": "Dial *500# or open My Ooredoo."
+      },
+      "eligibility": {
+        "ar": "زبائن Dima / La Gold",
+        "fr": "Clients Dima / La Gold",
+        "en": "Dima / La Gold customers"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-dima-2000",
+      "operatorId": "ooredoo",
+      "family": "Dima+",
+      "name": {
+        "ar": "Dima 2000",
+        "fr": "Dima 2000",
+        "en": "Dima 2000"
+      },
+      "priceDa": 2000,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "50 جيغا إنترنت",
+        "fr": "50 Go Internet",
+        "en": "50 GB Internet"
+      },
+      "calls": {
+        "ar": "مكالمات غير محدودة نحو أوريدو + رصيد وطني",
+        "fr": "Appels illimités Ooredoo + crédit national",
+        "en": "Unlimited Ooredoo calls + national credit"
+      },
+      "sms": {
+        "ar": "رسائل نحو أوريدو",
+        "fr": "SMS vers Ooredoo",
+        "en": "SMS to Ooredoo"
+      },
+      "bonuses": {
+        "ar": "عروض Dima المتاحة عبر تطبيق My Ooredoo",
+        "fr": "Forfaits Dima via My Ooredoo / *500#",
+        "en": "Dima bundles via My Ooredoo / *500#"
+      },
+      "activationCode": "*500#",
+      "activationSteps": {
+        "ar": "اطلب *500# أو ادخل تطبيق My Ooredoo.",
+        "fr": "Composez *500# ou ouvrez My Ooredoo.",
+        "en": "Dial *500# or open My Ooredoo."
+      },
+      "eligibility": {
+        "ar": "زبائن Dima / La Gold",
+        "fr": "Clients Dima / La Gold",
+        "en": "Dima / La Gold customers"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-dima-3500",
+      "operatorId": "ooredoo",
+      "family": "Dima+",
+      "name": {
+        "ar": "Dima 3500 (Max & Roaming)",
+        "fr": "Dima 3500 (Max & Roaming)",
+        "en": "Dima 3500 (Max & Roaming)"
+      },
+      "priceDa": 3500,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "70 إلى 120 جيغا إنترنت",
+        "fr": "70 à 120 Go Internet",
+        "en": "70 to 120 GB Internet"
+      },
+      "calls": {
+        "ar": "مكالمات غير محدودة نحو كل الشبكات + تجوال",
+        "fr": "Appels illimités tous réseaux + Roaming",
+        "en": "Unlimited all networks + Roaming"
+      },
+      "sms": {
+        "ar": "رسائل نحو أوريدو",
+        "fr": "SMS vers Ooredoo",
+        "en": "SMS to Ooredoo"
+      },
+      "bonuses": {
+        "ar": "عروض Dima المتاحة عبر تطبيق My Ooredoo",
+        "fr": "Forfaits Dima via My Ooredoo / *500#",
+        "en": "Dima bundles via My Ooredoo / *500#"
+      },
+      "activationCode": "*500#",
+      "activationSteps": {
+        "ar": "اطلب *500# أو ادخل تطبيق My Ooredoo.",
+        "fr": "Composez *500# ou ouvrez My Ooredoo.",
+        "en": "Dial *500# or open My Ooredoo."
+      },
+      "eligibility": {
+        "ar": "زبائن Dima / La Gold",
+        "fr": "Clients Dima / La Gold",
+        "en": "Dima / La Gold customers"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-hashta-1000",
+      "operatorId": "ooredoo",
+      "family": "Hashta",
+      "name": {
+        "ar": "هاشتا 1000",
+        "fr": "Hashta 1000",
+        "en": "Hashta 1000"
+      },
+      "priceDa": 1000,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "4 جيغا + فيسبوك غير محدود",
+        "fr": "4 Go + Facebook illimité",
+        "en": "4 GB + unlimited Facebook"
+      },
+      "calls": {
+        "ar": "2000 دج رصيد لكل الشبكات",
+        "fr": "2000 DA de crédit tous réseaux",
+        "en": "2000 DA all-network credit"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "فيسبوك مجاني غير محدود",
+        "fr": "Facebook gratuit illimité",
+        "en": "Free unlimited Facebook"
+      },
+      "activationCode": "*500#",
+      "activationSteps": {
+        "ar": "اطلب *500# أو تطبيق My Ooredoo.",
+        "fr": "Composez *500# ou My Ooredoo.",
+        "en": "Dial *500# or My Ooredoo."
+      },
+      "eligibility": {
+        "ar": "شرائح Ooredoo Hashta",
+        "fr": "Puces Ooredoo Hashta",
+        "en": "Ooredoo Hashta SIMs"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-hashta-2000",
+      "operatorId": "ooredoo",
+      "family": "Hashta",
+      "name": {
+        "ar": "هاشتا 2000",
+        "fr": "Hashta 2000",
+        "en": "Hashta 2000"
+      },
+      "priceDa": 2000,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "30 jours",
+        "en": "30 days"
+      },
+      "data": {
+        "ar": "10 جيغا + فيسبوك غير محدود",
+        "fr": "10 Go + Facebook illimité",
+        "en": "10 GB + unlimited Facebook"
+      },
+      "calls": {
+        "ar": "5000 دج رصيد لكل الشبكات",
+        "fr": "5000 DA de crédit tous réseaux",
+        "en": "5000 DA all-network credit"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "فيسبوك مجاني غير محدود",
+        "fr": "Facebook gratuit illimité",
+        "en": "Free unlimited Facebook"
+      },
+      "activationCode": "*500#",
+      "activationSteps": {
+        "ar": "اطلب *500# أو تطبيق My Ooredoo.",
+        "fr": "Composez *500# ou My Ooredoo.",
+        "en": "Dial *500# or My Ooredoo."
+      },
+      "eligibility": {
+        "ar": "شرائح Ooredoo Hashta",
+        "fr": "Puces Ooredoo Hashta",
+        "en": "Ooredoo Hashta SIMs"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-box-10000",
+      "operatorId": "ooredoo",
+      "family": "Ooredoo Box 4G/5G",
+      "name": {
+        "ar": "Ooredoo Internet 10000 (500 Go)",
+        "fr": "Ooredoo Internet 10000 (500 Go)",
+        "en": "Ooredoo Internet 10000 (500 GB)"
+      },
+      "priceDa": 10000,
+      "validity": {
+        "ar": "4 أسابيع",
+        "fr": "4 semaines",
+        "en": "4 weeks"
+      },
+      "data": {
+        "ar": "500 جيغا إنترنت",
+        "fr": "500 Go Internet",
+        "en": "500 GB Internet"
+      },
+      "calls": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "مناسب للمكاتب والشركات والعائلات الكبيرة",
+        "fr": "Idéal bureaux et très gros besoins",
+        "en": "Ideal for offices & heavy usage"
+      },
+      "activationCode": "*151#",
+      "activationSteps": {
+        "ar": "اطلب *151# أو عبر تطبيق My Ooredoo.",
+        "fr": "Composez *151# ou via My Ooredoo.",
+        "en": "Dial *151# or via My Ooredoo."
+      },
+      "eligibility": {
+        "ar": "شرائح Ooredoo Internet / Box 4G & 5G",
+        "fr": "Puces Ooredoo Internet / Box 4G & 5G",
+        "en": "Ooredoo Internet / Box 4G & 5G SIMs"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-box-19500",
+      "operatorId": "ooredoo",
+      "family": "Ooredoo Box 4G/5G",
+      "name": {
+        "ar": "Ooredoo Internet 19500 (1 To)",
+        "fr": "Ooredoo Internet 19500 (1 To)",
+        "en": "Ooredoo Internet 19500 (1 TB)"
+      },
+      "priceDa": 19500,
+      "validity": {
+        "ar": "4 أسابيع",
+        "fr": "4 semaines",
+        "en": "4 weeks"
+      },
+      "data": {
+        "ar": "1000 جيغا (1 تيرا)",
+        "fr": "1000 Go (1 To)",
+        "en": "1000 GB (1 TB)"
+      },
+      "calls": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "أكبر باقة إنترنت شهرية لدى أوريدو",
+        "fr": "Plus gros volume mensuel Ooredoo",
+        "en": "Largest Ooredoo monthly data pack"
+      },
+      "activationCode": "*151#",
+      "activationSteps": {
+        "ar": "اطلب *151# أو عبر تطبيق My Ooredoo.",
+        "fr": "Composez *151# ou via My Ooredoo.",
+        "en": "Dial *151# or via My Ooredoo."
+      },
+      "eligibility": {
+        "ar": "شرائح Ooredoo Internet / Box 4G & 5G",
+        "fr": "Puces Ooredoo Internet / Box 4G & 5G",
+        "en": "Ooredoo Internet / Box 4G & 5G SIMs"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-box-pack-8990",
+      "operatorId": "ooredoo",
+      "family": "Ooredoo Box 4G/5G",
+      "name": {
+        "ar": "Pack Ooredoo Box 4G (Modem)",
+        "fr": "Pack Ooredoo Box 4G (Modem)",
+        "en": "Pack Ooredoo Box 4G (Modem)"
+      },
+      "priceDa": 8990,
+      "validity": {
+        "ar": "جهاز مودم",
+        "fr": "Appareil modem",
+        "en": "Modem hardware"
+      },
+      "data": {
+        "ar": "سرعة LTE حتى 150 Mbps",
+        "fr": "Débit LTE jusqu’à 150 Mbps",
+        "en": "LTE speed up to 150 Mbps"
+      },
+      "calls": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "يدعم حتى 32 جهازاً عبر Wi-Fi",
+        "fr": "Supporte jusqu’à 32 appareils Wi-Fi",
+        "en": "Supports up to 32 Wi-Fi devices"
+      },
+      "activationCode": "*151#",
+      "activationSteps": {
+        "ar": "متاح في فضاءات Ooredoo ونقاط البيع المعتمدة.",
+        "fr": "Disponible en Espaces Ooredoo et points de vente.",
+        "en": "Available at Ooredoo stores & authorized dealers."
+      },
+      "eligibility": {
+        "ar": "الزبائن الأفراد والمؤسسات",
+        "fr": "Particuliers et entreprises",
+        "en": "Personal & business customers"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-roam-tn-500",
+      "operatorId": "ooredoo",
+      "family": "Roaming Tunisie",
+      "name": {
+        "ar": "Roaming Tunisie 500",
+        "fr": "Roaming Tunisie 500",
+        "en": "Roaming Tunisie 500"
+      },
+      "priceDa": 500,
+      "validity": {
+        "ar": "تونس",
+        "fr": "Tunisie",
+        "en": "Tunisia"
+      },
+      "data": {
+        "ar": "500 ميغا (تونس)",
+        "fr": "500 Mo (Tunisie)",
+        "en": "500 MB (Tunisia)"
+      },
+      "calls": {
+        "ar": "غير مشمولة",
+        "fr": "Non inclus",
+        "en": "Not included"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "تفعيل قبل أو أثناء السفر عبر *160# أو My Ooredoo",
+        "fr": "Activation via *160# ou My Ooredoo",
+        "en": "Activate via *160# or My Ooredoo"
+      },
+      "activationCode": "*160#",
+      "activationSteps": {
+        "ar": "اطلب *160# أو ادخل تطبيق My Ooredoo.",
+        "fr": "Composez *160# ou ouvrez My Ooredoo.",
+        "en": "Dial *160# or open My Ooredoo."
+      },
+      "eligibility": {
+        "ar": "مسبق الدفع (التجوال مفعّل تلقائياً)",
+        "fr": "Prépayé (roaming activé par défaut)",
+        "en": "Prepaid (roaming enabled by default)"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-roam-tn-1000",
+      "operatorId": "ooredoo",
+      "family": "Roaming Tunisie",
+      "name": {
+        "ar": "Roaming Tunisie 1000",
+        "fr": "Roaming Tunisie 1000",
+        "en": "Roaming Tunisie 1000"
+      },
+      "priceDa": 1000,
+      "validity": {
+        "ar": "تونس",
+        "fr": "Tunisie",
+        "en": "Tunisia"
+      },
+      "data": {
+        "ar": "1 جيغا (تونس)",
+        "fr": "1 Go (Tunisie)",
+        "en": "1 GB (Tunisia)"
+      },
+      "calls": {
+        "ar": "غير مشمولة",
+        "fr": "Non inclus",
+        "en": "Not included"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "تفعيل قبل أو أثناء السفر عبر *160# أو My Ooredoo",
+        "fr": "Activation via *160# ou My Ooredoo",
+        "en": "Activate via *160# or My Ooredoo"
+      },
+      "activationCode": "*160#",
+      "activationSteps": {
+        "ar": "اطلب *160# أو ادخل تطبيق My Ooredoo.",
+        "fr": "Composez *160# ou ouvrez My Ooredoo.",
+        "en": "Dial *160# or open My Ooredoo."
+      },
+      "eligibility": {
+        "ar": "مسبق الدفع (التجوال مفعّل تلقائياً)",
+        "fr": "Prépayé (roaming activé par défaut)",
+        "en": "Prepaid (roaming enabled by default)"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-roam-tn-2000",
+      "operatorId": "ooredoo",
+      "family": "Roaming Tunisie",
+      "name": {
+        "ar": "Roaming Tunisie 2000",
+        "fr": "Roaming Tunisie 2000",
+        "en": "Roaming Tunisie 2000"
+      },
+      "priceDa": 2000,
+      "validity": {
+        "ar": "تونس",
+        "fr": "Tunisie",
+        "en": "Tunisia"
+      },
+      "data": {
+        "ar": "20 جيغا (تونس)",
+        "fr": "20 Go (Tunisie)",
+        "en": "20 GB (Tunisia)"
+      },
+      "calls": {
+        "ar": "غير مشمولة",
+        "fr": "Non inclus",
+        "en": "Not included"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "تفعيل قبل أو أثناء السفر عبر *160# أو My Ooredoo",
+        "fr": "Activation via *160# ou My Ooredoo",
+        "en": "Activate via *160# or My Ooredoo"
+      },
+      "activationCode": "*160#",
+      "activationSteps": {
+        "ar": "اطلب *160# أو ادخل تطبيق My Ooredoo.",
+        "fr": "Composez *160# ou ouvrez My Ooredoo.",
+        "en": "Dial *160# or open My Ooredoo."
+      },
+      "eligibility": {
+        "ar": "مسبق الدفع (التجوال مفعّل تلقائياً)",
+        "fr": "Prépayé (roaming activé par défaut)",
+        "en": "Prepaid (roaming enabled by default)"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-roam-tn-5000",
+      "operatorId": "ooredoo",
+      "family": "Roaming Tunisie",
+      "name": {
+        "ar": "Roaming Tunisie 5000",
+        "fr": "Roaming Tunisie 5000",
+        "en": "Roaming Tunisie 5000"
+      },
+      "priceDa": 5000,
+      "validity": {
+        "ar": "تونس",
+        "fr": "Tunisie",
+        "en": "Tunisia"
+      },
+      "data": {
+        "ar": "60 جيغا (تونس)",
+        "fr": "60 Go (Tunisie)",
+        "en": "60 GB (Tunisia)"
+      },
+      "calls": {
+        "ar": "غير مشمولة",
+        "fr": "Non inclus",
+        "en": "Not included"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "تفعيل قبل أو أثناء السفر عبر *160# أو My Ooredoo",
+        "fr": "Activation via *160# ou My Ooredoo",
+        "en": "Activate via *160# or My Ooredoo"
+      },
+      "activationCode": "*160#",
+      "activationSteps": {
+        "ar": "اطلب *160# أو ادخل تطبيق My Ooredoo.",
+        "fr": "Composez *160# ou ouvrez My Ooredoo.",
+        "en": "Dial *160# or open My Ooredoo."
+      },
+      "eligibility": {
+        "ar": "مسبق الدفع (التجوال مفعّل تلقائياً)",
+        "fr": "Prépayé (roaming activé par défaut)",
+        "en": "Prepaid (roaming enabled by default)"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-roam-ksa-4000",
+      "operatorId": "ooredoo",
+      "family": "Roaming Arabie Saoudite",
+      "name": {
+        "ar": "Omra / KSA 4000",
+        "fr": "Omra / KSA 4000",
+        "en": "Omra / KSA 4000"
+      },
+      "priceDa": 4000,
+      "validity": {
+        "ar": "30 يوماً",
+        "fr": "1 mois",
+        "en": "1 month"
+      },
+      "data": {
+        "ar": "25 جيغا (السعودية)",
+        "fr": "25 Go (Arabie Saoudite)",
+        "en": "25 GB (Saudi Arabia)"
+      },
+      "calls": {
+        "ar": "مكالمات غير محدودة نحو الجزائر",
+        "fr": "Appels illimités vers l’Algérie",
+        "en": "Unlimited calls to Algeria"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "تفعيل قبل أو أثناء السفر عبر *160# أو My Ooredoo",
+        "fr": "Activation via *160# ou My Ooredoo",
+        "en": "Activate via *160# or My Ooredoo"
+      },
+      "activationCode": "*160#",
+      "activationSteps": {
+        "ar": "اطلب *160# أو ادخل تطبيق My Ooredoo.",
+        "fr": "Composez *160# ou ouvrez My Ooredoo.",
+        "en": "Dial *160# or open My Ooredoo."
+      },
+      "eligibility": {
+        "ar": "مسبق الدفع (التجوال مفعّل تلقائياً)",
+        "fr": "Prépayé (roaming activé par défaut)",
+        "en": "Prepaid (roaming enabled by default)"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-roam-world-2000",
+      "operatorId": "ooredoo",
+      "family": "Roaming Monde",
+      "name": {
+        "ar": "Roaming Monde 2000 (56 pays)",
+        "fr": "Roaming Monde 2000 (56 pays)",
+        "en": "Roaming Monde 2000 (56 pays)"
+      },
+      "priceDa": 2000,
+      "validity": {
+        "ar": "56 دولة",
+        "fr": "56 pays",
+        "en": "56 countries"
+      },
+      "data": {
+        "ar": "1 جيغا (56 دولة)",
+        "fr": "1 Go (56 pays)",
+        "en": "1 GB (56 countries)"
+      },
+      "calls": {
+        "ar": "غير مشمولة",
+        "fr": "Non inclus",
+        "en": "Not included"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "تفعيل قبل أو أثناء السفر عبر *160# أو My Ooredoo",
+        "fr": "Activation via *160# ou My Ooredoo",
+        "en": "Activate via *160# or My Ooredoo"
+      },
+      "activationCode": "*160#",
+      "activationSteps": {
+        "ar": "اطلب *160# أو ادخل تطبيق My Ooredoo.",
+        "fr": "Composez *160# ou ouvrez My Ooredoo.",
+        "en": "Dial *160# or open My Ooredoo."
+      },
+      "eligibility": {
+        "ar": "مسبق الدفع (التجوال مفعّل تلقائياً)",
+        "fr": "Prépayé (roaming activé par défaut)",
+        "en": "Prepaid (roaming enabled by default)"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "oor-roam-world-5000",
+      "operatorId": "ooredoo",
+      "family": "Roaming Monde",
+      "name": {
+        "ar": "Roaming Monde 5000 (56 pays)",
+        "fr": "Roaming Monde 5000 (56 pays)",
+        "en": "Roaming Monde 5000 (56 pays)"
+      },
+      "priceDa": 5000,
+      "validity": {
+        "ar": "56 دولة",
+        "fr": "56 pays",
+        "en": "56 countries"
+      },
+      "data": {
+        "ar": "3 جيغا (56 دولة)",
+        "fr": "3 Go (56 pays)",
+        "en": "3 GB (56 countries)"
+      },
+      "calls": {
+        "ar": "غير مشمولة",
+        "fr": "Non inclus",
+        "en": "Not included"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "تفعيل قبل أو أثناء السفر عبر *160# أو My Ooredoo",
+        "fr": "Activation via *160# ou My Ooredoo",
+        "en": "Activate via *160# or My Ooredoo"
+      },
+      "activationCode": "*160#",
+      "activationSteps": {
+        "ar": "اطلب *160# أو ادخل تطبيق My Ooredoo.",
+        "fr": "Composez *160# ou ouvrez My Ooredoo.",
+        "en": "Dial *160# or open My Ooredoo."
+      },
+      "eligibility": {
+        "ar": "مسبق الدفع (التجوال مفعّل تلقائياً)",
+        "fr": "Prépayé (roaming activé par défaut)",
+        "en": "Prepaid (roaming enabled by default)"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "at-fibre-2200",
+      "operatorId": "idoom4g",
+      "family": "Idoom Fibre (FTTH)",
+      "name": {
+        "ar": "إيدوم فيبر 60 Mbps",
+        "fr": "Idoom Fibre 60 Mbps",
+        "en": "Idoom Fibre 60 Mbps"
+      },
+      "priceDa": 2200,
+      "validity": {
+        "ar": "30 يوماً (اشتراك شهري)",
+        "fr": "30 jours (mensuel)",
+        "en": "30 days (monthly)"
+      },
+      "data": {
+        "ar": "إنترنت غير محدود (60 Mbps)",
+        "fr": "Illimité (60 Mbps)",
+        "en": "Unlimited (60 Mbps)"
+      },
+      "calls": {
+        "ar": "ثابت غير محدود (حسب العرض)",
+        "fr": "Fixe national inclus selon formule",
+        "en": "Landline calls included per plan"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "السرعات الجديدة بعد مضاعفة التدفق (مودم وتركيب مجاني للمشتركين الجدد)",
+        "fr": "Nouveaux débits doublés (modem & installation offerts aux nouveaux clients)",
+        "en": "Upgraded doubled speeds (free modem & install for new subs)"
+      },
+      "activationCode": "1500",
+      "activationSteps": {
+        "ar": "دفع شهري عبر البطاقة الذهبية أو تذاكر التعبئة أو تطبيق My Idoom / الوكالة.",
+        "fr": "Paiement via Edahabia, ticket, My Idoom ou agence Actel.",
+        "en": "Pay via Edahabia, voucher, My Idoom app, or Actel agency."
+      },
+      "eligibility": {
+        "ar": "مناطق تغطية الألياف البصرية FTTH",
+        "fr": "Zones couvertes fibre optique FTTH",
+        "en": "FTTH fiber-covered areas"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "at-fibre-2400",
+      "operatorId": "idoom4g",
+      "family": "Idoom Fibre (FTTH)",
+      "name": {
+        "ar": "إيدوم فيبر 120 Mbps",
+        "fr": "Idoom Fibre 120 Mbps",
+        "en": "Idoom Fibre 120 Mbps"
+      },
+      "priceDa": 2400,
+      "validity": {
+        "ar": "30 يوماً (اشتراك شهري)",
+        "fr": "30 jours (mensuel)",
+        "en": "30 days (monthly)"
+      },
+      "data": {
+        "ar": "إنترنت غير محدود (120 Mbps)",
+        "fr": "Illimité (120 Mbps)",
+        "en": "Unlimited (120 Mbps)"
+      },
+      "calls": {
+        "ar": "ثابت غير محدود (حسب العرض)",
+        "fr": "Fixe national inclus selon formule",
+        "en": "Landline calls included per plan"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "السرعات الجديدة بعد مضاعفة التدفق (مودم وتركيب مجاني للمشتركين الجدد)",
+        "fr": "Nouveaux débits doublés (modem & installation offerts aux nouveaux clients)",
+        "en": "Upgraded doubled speeds (free modem & install for new subs)"
+      },
+      "activationCode": "1500",
+      "activationSteps": {
+        "ar": "دفع شهري عبر البطاقة الذهبية أو تذاكر التعبئة أو تطبيق My Idoom / الوكالة.",
+        "fr": "Paiement via Edahabia, ticket, My Idoom ou agence Actel.",
+        "en": "Pay via Edahabia, voucher, My Idoom app, or Actel agency."
+      },
+      "eligibility": {
+        "ar": "مناطق تغطية الألياف البصرية FTTH",
+        "fr": "Zones couvertes fibre optique FTTH",
+        "en": "FTTH fiber-covered areas"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "at-fibre-2600",
+      "operatorId": "idoom4g",
+      "family": "Idoom Fibre (FTTH)",
+      "name": {
+        "ar": "إيدوم فيبر 240 Mbps",
+        "fr": "Idoom Fibre 240 Mbps",
+        "en": "Idoom Fibre 240 Mbps"
+      },
+      "priceDa": 2600,
+      "validity": {
+        "ar": "30 يوماً (اشتراك شهري)",
+        "fr": "30 jours (mensuel)",
+        "en": "30 days (monthly)"
+      },
+      "data": {
+        "ar": "إنترنت غير محدود (240 Mbps)",
+        "fr": "Illimité (240 Mbps)",
+        "en": "Unlimited (240 Mbps)"
+      },
+      "calls": {
+        "ar": "ثابت غير محدود (حسب العرض)",
+        "fr": "Fixe national inclus selon formule",
+        "en": "Landline calls included per plan"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "السرعات الجديدة بعد مضاعفة التدفق (مودم وتركيب مجاني للمشتركين الجدد)",
+        "fr": "Nouveaux débits doublés (modem & installation offerts aux nouveaux clients)",
+        "en": "Upgraded doubled speeds (free modem & install for new subs)"
+      },
+      "activationCode": "1500",
+      "activationSteps": {
+        "ar": "دفع شهري عبر البطاقة الذهبية أو تذاكر التعبئة أو تطبيق My Idoom / الوكالة.",
+        "fr": "Paiement via Edahabia, ticket, My Idoom ou agence Actel.",
+        "en": "Pay via Edahabia, voucher, My Idoom app, or Actel agency."
+      },
+      "eligibility": {
+        "ar": "مناطق تغطية الألياف البصرية FTTH",
+        "fr": "Zones couvertes fibre optique FTTH",
+        "en": "FTTH fiber-covered areas"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "at-fibre-2800",
+      "operatorId": "idoom4g",
+      "family": "Idoom Fibre (FTTH)",
+      "name": {
+        "ar": "إيدوم فيبر 480 Mbps",
+        "fr": "Idoom Fibre 480 Mbps",
+        "en": "Idoom Fibre 480 Mbps"
+      },
+      "priceDa": 2800,
+      "validity": {
+        "ar": "30 يوماً (اشتراك شهري)",
+        "fr": "30 jours (mensuel)",
+        "en": "30 days (monthly)"
+      },
+      "data": {
+        "ar": "إنترنت غير محدود (480 Mbps)",
+        "fr": "Illimité (480 Mbps)",
+        "en": "Unlimited (480 Mbps)"
+      },
+      "calls": {
+        "ar": "ثابت غير محدود (حسب العرض)",
+        "fr": "Fixe national inclus selon formule",
+        "en": "Landline calls included per plan"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "السرعات الجديدة بعد مضاعفة التدفق (مودم وتركيب مجاني للمشتركين الجدد)",
+        "fr": "Nouveaux débits doublés (modem & installation offerts aux nouveaux clients)",
+        "en": "Upgraded doubled speeds (free modem & install for new subs)"
+      },
+      "activationCode": "1500",
+      "activationSteps": {
+        "ar": "دفع شهري عبر البطاقة الذهبية أو تذاكر التعبئة أو تطبيق My Idoom / الوكالة.",
+        "fr": "Paiement via Edahabia, ticket, My Idoom ou agence Actel.",
+        "en": "Pay via Edahabia, voucher, My Idoom app, or Actel agency."
+      },
+      "eligibility": {
+        "ar": "مناطق تغطية الألياف البصرية FTTH",
+        "fr": "Zones couvertes fibre optique FTTH",
+        "en": "FTTH fiber-covered areas"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "at-fibre-3000",
+      "operatorId": "idoom4g",
+      "family": "Idoom Fibre (FTTH)",
+      "name": {
+        "ar": "إيدوم فيبر 600 Mbps",
+        "fr": "Idoom Fibre 600 Mbps",
+        "en": "Idoom Fibre 600 Mbps"
+      },
+      "priceDa": 3000,
+      "validity": {
+        "ar": "30 يوماً (اشتراك شهري)",
+        "fr": "30 jours (mensuel)",
+        "en": "30 days (monthly)"
+      },
+      "data": {
+        "ar": "إنترنت غير محدود (600 Mbps)",
+        "fr": "Illimité (600 Mbps)",
+        "en": "Unlimited (600 Mbps)"
+      },
+      "calls": {
+        "ar": "ثابت غير محدود (حسب العرض)",
+        "fr": "Fixe national inclus selon formule",
+        "en": "Landline calls included per plan"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "السرعات الجديدة بعد مضاعفة التدفق (مودم وتركيب مجاني للمشتركين الجدد)",
+        "fr": "Nouveaux débits doublés (modem & installation offerts aux nouveaux clients)",
+        "en": "Upgraded doubled speeds (free modem & install for new subs)"
+      },
+      "activationCode": "1500",
+      "activationSteps": {
+        "ar": "دفع شهري عبر البطاقة الذهبية أو تذاكر التعبئة أو تطبيق My Idoom / الوكالة.",
+        "fr": "Paiement via Edahabia, ticket, My Idoom ou agence Actel.",
+        "en": "Pay via Edahabia, voucher, My Idoom app, or Actel agency."
+      },
+      "eligibility": {
+        "ar": "مناطق تغطية الألياف البصرية FTTH",
+        "fr": "Zones couvertes fibre optique FTTH",
+        "en": "FTTH fiber-covered areas"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "at-fibre-3600",
+      "operatorId": "idoom4g",
+      "family": "Idoom Fibre (FTTH)",
+      "name": {
+        "ar": "إيدوم فيبر 1 Gbps",
+        "fr": "Idoom Fibre 1 Gbps",
+        "en": "Idoom Fibre 1 Gbps"
+      },
+      "priceDa": 3600,
+      "validity": {
+        "ar": "30 يوماً (اشتراك شهري)",
+        "fr": "30 jours (mensuel)",
+        "en": "30 days (monthly)"
+      },
+      "data": {
+        "ar": "إنترنت غير محدود (1 Gbps)",
+        "fr": "Illimité (1 Gbps)",
+        "en": "Unlimited (1 Gbps)"
+      },
+      "calls": {
+        "ar": "ثابت غير محدود (حسب العرض)",
+        "fr": "Fixe national inclus selon formule",
+        "en": "Landline calls included per plan"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "السرعات الجديدة بعد مضاعفة التدفق (مودم وتركيب مجاني للمشتركين الجدد)",
+        "fr": "Nouveaux débits doublés (modem & installation offerts aux nouveaux clients)",
+        "en": "Upgraded doubled speeds (free modem & install for new subs)"
+      },
+      "activationCode": "1500",
+      "activationSteps": {
+        "ar": "دفع شهري عبر البطاقة الذهبية أو تذاكر التعبئة أو تطبيق My Idoom / الوكالة.",
+        "fr": "Paiement via Edahabia, ticket, My Idoom ou agence Actel.",
+        "en": "Pay via Edahabia, voucher, My Idoom app, or Actel agency."
+      },
+      "eligibility": {
+        "ar": "مناطق تغطية الألياف البصرية FTTH",
+        "fr": "Zones couvertes fibre optique FTTH",
+        "en": "FTTH fiber-covered areas"
+      },
+      "status": "active",
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "at-fibre-4200",
+      "operatorId": "idoom4g",
+      "family": "Idoom Fibre (FTTH)",
+      "name": {
+        "ar": "إيدوم فيبر 1.5 Gbps",
+        "fr": "Idoom Fibre 1.5 Gbps",
+        "en": "Idoom Fibre 1.5 Gbps"
+      },
+      "priceDa": 4200,
+      "validity": {
+        "ar": "30 يوماً (اشتراك شهري)",
+        "fr": "30 jours (mensuel)",
+        "en": "30 days (monthly)"
+      },
+      "data": {
+        "ar": "إنترنت غير محدود (1.5 Gbps)",
+        "fr": "Illimité (1.5 Gbps)",
+        "en": "Unlimited (1.5 Gbps)"
+      },
+      "calls": {
+        "ar": "ثابت غير محدود (حسب العرض)",
+        "fr": "Fixe national inclus selon formule",
+        "en": "Landline calls included per plan"
+      },
+      "sms": {
+        "ar": "-",
+        "fr": "-",
+        "en": "-"
+      },
+      "bonuses": {
+        "ar": "السرعات الجديدة بعد مضاعفة التدفق (مودم وتركيب مجاني للمشتركين الجدد)",
+        "fr": "Nouveaux débits doublés (modem & installation offerts aux nouveaux clients)",
+        "en": "Upgraded doubled speeds (free modem & install for new subs)"
+      },
+      "activationCode": "1500",
+      "activationSteps": {
+        "ar": "دفع شهري عبر البطاقة الذهبية أو تذاكر التعبئة أو تطبيق My Idoom / الوكالة.",
+        "fr": "Paiement via Edahabia, ticket, My Idoom ou agence Actel.",
+        "en": "Pay via Edahabia, voucher, My Idoom app, or Actel agency."
+      },
+      "eligibility": {
+        "ar": "مناطق تغطية الألياف البصرية FTTH",
+        "fr": "Zones couvertes fibre optique FTTH",
+        "en": "FTTH fiber-covered areas"
+      },
+      "status": "active",
       "lastVerified": "2026-12-30"
     }
   ]

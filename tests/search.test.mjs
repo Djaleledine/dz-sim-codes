@@ -80,7 +80,7 @@ test('filterCatalog matches operator names combined with offer names or prices',
 
 test('filterCatalog supports quick price filters across all operators', () => {
   const allOffers = filterCatalog(CATALOG, { operatorId: 'all', section: 'offers', priceFilter: 'all' });
-  assert.equal(allOffers.offers.length, 131);
+  assert.equal(allOffers.offers.length, 167);
 
   const le300 = filterCatalog(CATALOG, { operatorId: 'all', section: 'offers', priceFilter: 'lte-300' });
   assert.ok(le300.offers.length >= 20);
