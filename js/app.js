@@ -29,6 +29,7 @@ const state = {
   searchAll: false,
   section: 'all',
   codeCategory: 'all',
+  priceFilter: 'all',
   manageTab: 'sync',
   manageOperatorId: 'mobilis',
   editingOfferId: null,
@@ -59,6 +60,7 @@ function cacheElements() {
     'operator-summary', 'codes-section', 'codes-heading', 'category-pills',
     'cat-all-btn', 'cat-essentials-btn', 'cat-services-btn', 'cat-support-btn',
     'cat-technical-btn', 'codes-container', 'offers-section', 'offers-heading',
+    'price-pills', 'price-all-btn', 'price-le-300-btn', 'price-ge-3000-btn',
     'offers-container', 'empty-state', 'empty-title', 'empty-hint',
     'search-other-ops-btn', 'reset-filters-btn',
     'credits-heading', 'credits-subtitle', 'add-credit-btn',
@@ -204,6 +206,10 @@ function applyLanguage(lang) {
   els['cat-services-btn'].textContent = t(lang, 'catServices');
   els['cat-support-btn'].textContent = t(lang, 'catSupport');
   els['cat-technical-btn'].textContent = t(lang, 'catTechnical');
+  els['price-pills'].setAttribute('aria-label', t(lang, 'priceFilterLabel'));
+  els['price-all-btn'].textContent = t(lang, 'priceAll');
+  els['price-le-300-btn'].textContent = t(lang, 'priceLe300');
+  els['price-ge-3000-btn'].textContent = t(lang, 'priceGe3000');
   els['empty-title'].textContent = t(lang, state.loaded ? 'emptyTitle' : 'loadErrorTitle');
   els['empty-hint'].textContent = t(lang, state.loaded ? 'emptyHint' : 'loadErrorHint');
   els['reset-filters-btn'].textContent = t(lang, 'resetFilters');
@@ -268,7 +274,13 @@ function syncFilterPillsUI() {
     pill.classList.toggle('active', active);
     pill.setAttribute('aria-pressed', String(active));
   }
-  els['category-pills'].hidden = state.section === 'offers';
+  for (const pill of els['price-pills'].querySelectorAll('.pill')) {
+    const active = pill.dataset.price === state.priceFilter;
+    pill.classList.toggle('active', active);
+    pill.setAttribute('aria-pressed', String(active));
+  }
+  els['category-pills'].hidden = state.section === 'offers' || state.priceFilter !== 'all';
+  els['price-pills'].hidden = state.section === 'codes';
 }
 
 function updateOperatorAccent(operator) {
@@ -300,11 +312,15 @@ function renderAll() {
     (opId) => {
       state.activeOperatorId = opId;
       state.manageOperatorId = opId;
+      if (state.searchAll) {
+        state.searchAll = false;
+        els['search-all-toggle'].checked = false;
+      }
       renderAll();
     }
   );
 
-  const effectiveOpId = state.searchAll && state.query.trim() ? 'all' : state.activeOperatorId;
+  const effectiveOpId = state.searchAll ? 'all' : state.activeOperatorId;
   const showOperatorBadge = effectiveOpId === 'all';
 
   renderOperatorSummary(els['operator-summary'], showOperatorBadge ? null : activeOp, state.lang);
@@ -314,6 +330,7 @@ function renderAll() {
     query: state.query,
     section: state.section,
     codeCategory: state.codeCategory,
+    priceFilter: state.priceFilter,
   });
 
   const totalCount = filtered.codes.length + filtered.offers.length;
@@ -322,8 +339,13 @@ function renderAll() {
     date: mergedCatalog.updatedAt,
   });
 
-  const showCodes = (state.section === 'all' || state.section === 'codes') && filtered.codes.length > 0;
-  const showOffers = (state.section === 'all' || state.section === 'offers') && filtered.offers.length > 0;
+  const showCodes =
+    (state.section === 'all' || state.section === 'codes') &&
+    state.priceFilter === 'all' &&
+    filtered.codes.length > 0;
+  const showOffers =
+    (state.section === 'all' || state.section === 'offers') &&
+    filtered.offers.length > 0;
 
   els['codes-section'].hidden = !showCodes;
   els['offers-section'].hidden = !showOffers;
@@ -331,12 +353,13 @@ function renderAll() {
   els['reset-filters-btn'].hidden = totalCount > 0;
 
   const searchOtherBtn = els['search-other-ops-btn'];
-  if (totalCount === 0 && state.query.trim() && !showOperatorBadge) {
+  if (totalCount === 0 && (state.query.trim() || state.priceFilter !== 'all') && !showOperatorBadge) {
     const cross = filterCatalog(mergedCatalog, {
       operatorId: 'all',
       query: state.query,
       section: state.section,
       codeCategory: state.codeCategory,
+      priceFilter: state.priceFilter,
     });
     const otherTotal = cross.codes.length + cross.offers.length;
     if (otherTotal > 0) {
@@ -706,6 +729,10 @@ function wireEvents() {
     const btn = e.target.closest('[data-section]');
     if (!btn) return;
     state.section = btn.dataset.section;
+    if (state.section === 'offers') {
+      state.searchAll = true;
+      els['search-all-toggle'].checked = true;
+    }
     renderAll();
   });
 
@@ -713,6 +740,18 @@ function wireEvents() {
     const btn = e.target.closest('[data-category]');
     if (!btn) return;
     state.codeCategory = btn.dataset.category;
+    renderAll();
+  });
+
+  els['price-pills'].addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-price]');
+    if (!btn) return;
+    state.priceFilter = btn.dataset.price;
+    if (state.priceFilter !== 'all') {
+      state.searchAll = true;
+      els['search-all-toggle'].checked = true;
+      if (state.section === 'codes') state.section = 'offers';
+    }
     renderAll();
   });
 
@@ -727,6 +766,7 @@ function wireEvents() {
     state.searchAll = false;
     state.section = 'all';
     state.codeCategory = 'all';
+    state.priceFilter = 'all';
     els['search-input'].value = '';
     els['search-all-toggle'].checked = false;
     renderAll();

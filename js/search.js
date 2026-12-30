@@ -46,11 +46,17 @@ function buildCodeHaystack(entry, operatorMap) {
 }
 
 function buildOfferHaystack(offer, operatorMap) {
-  const priceStr = offer.priceDa != null ? `${offer.priceDa} ${offer.priceDa}da ${offer.priceDa} da` : '';
+  const priceStr =
+    offer.priceDa != null
+      ? `${offer.priceDa} ${offer.priceDa}da ${offer.priceDa} da ${offer.priceDa}دج ${offer.priceDa} دج`
+      : '';
+  const statusTerms =
+    offer.status === 'promo' ? 'promo promotion ترويجي' : '';
   const parts = [
     ...operatorTerms(operatorMap, offer.operatorId),
     offer.family,
     priceStr,
+    statusTerms,
     offer.activationCode,
     stripUssdSymbols(offer.activationCode || ''),
     ...localizedValues(offer.name),
@@ -65,6 +71,17 @@ function buildOfferHaystack(offer, operatorMap) {
   return normalizeQuery(parts.join(' '));
 }
 
+export function matchesPriceFilter(priceDa, priceFilter = 'all') {
+  if (!priceFilter || priceFilter === 'all') return true;
+  const price = Number(priceDa);
+  if (!Number.isFinite(price)) return false;
+  if (priceFilter === 'lte-300') return price <= 300;
+  if (priceFilter === 'gte-3000') return price >= 3000;
+  const exact = Number(priceFilter);
+  if (Number.isFinite(exact)) return price === exact;
+  return true;
+}
+
 function matchesTokens(haystack, tokens) {
   const strippedHaystack = stripUssdSymbols(haystack);
   return tokens.every((tok) => {
@@ -75,7 +92,7 @@ function matchesTokens(haystack, tokens) {
 
 export function filterCatalog(
   catalog,
-  { operatorId = 'mobilis', query = '', section = 'all', codeCategory = 'all' } = {}
+  { operatorId = 'mobilis', query = '', section = 'all', codeCategory = 'all', priceFilter = 'all' } = {}
 ) {
   const normalizedQuery = normalizeQuery(query);
   const tokens = normalizedQuery ? normalizedQuery.split(' ').filter(Boolean) : [];
@@ -83,7 +100,7 @@ export function filterCatalog(
   const operatorMap = new Map((catalog.operators || []).map((op) => [op.id, op]));
 
   let codes = [];
-  if (section === 'all' || section === 'codes') {
+  if ((section === 'all' || section === 'codes') && priceFilter === 'all') {
     codes = (catalog.codes || []).filter((entry) => {
       if (!searchAllOperators && entry.operatorId !== operatorId) return false;
       if (codeCategory !== 'all' && entry.category !== codeCategory) return false;
@@ -97,6 +114,7 @@ export function filterCatalog(
     offers = (catalog.offers || []).filter((offer) => {
       if (offer.status === 'archived') return false;
       if (!searchAllOperators && offer.operatorId !== operatorId) return false;
+      if (!matchesPriceFilter(offer.priceDa, priceFilter)) return false;
       if (tokens.length === 0) return true;
       return matchesTokens(buildOfferHaystack(offer, operatorMap), tokens);
     });

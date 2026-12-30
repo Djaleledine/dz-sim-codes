@@ -77,3 +77,25 @@ test('filterCatalog matches operator names combined with offer names or prices',
   const dzNet = filterCatalog(CATALOG, { operatorId: 'djezzy', query: 'djezzynet' });
   assert.ok(dzNet.offers.length >= 8, `Expected DjezzyNet offers, got ${dzNet.offers.length}`);
 });
+
+test('filterCatalog supports quick price filters across all operators', () => {
+  const allOffers = filterCatalog(CATALOG, { operatorId: 'all', section: 'offers', priceFilter: 'all' });
+  assert.equal(allOffers.offers.length, 131);
+
+  const le300 = filterCatalog(CATALOG, { operatorId: 'all', section: 'offers', priceFilter: 'lte-300' });
+  assert.ok(le300.offers.length >= 20);
+  assert.equal(le300.offers.every((o) => o.priceDa <= 300), true);
+
+  const exact1500 = filterCatalog(CATALOG, { operatorId: 'all', section: 'all', priceFilter: '1500' });
+  assert.equal(exact1500.codes.length, 0, 'Codes should be hidden when filtering by price');
+  assert.ok(exact1500.offers.length >= 15);
+  assert.equal(exact1500.offers.every((o) => o.priceDa === 1500), true);
+  assert.ok(new Set(exact1500.offers.map((o) => o.operatorId)).size === 4, 'Expected 1500 DA offers from all 4 operators');
+
+  const ge3000 = filterCatalog(CATALOG, { operatorId: 'all', section: 'offers', priceFilter: 'gte-3000' });
+  assert.ok(ge3000.offers.length >= 10);
+  assert.equal(ge3000.offers.every((o) => o.priceDa >= 3000), true);
+
+  const promoOnly = filterCatalog(CATALOG, { operatorId: 'all', section: 'offers', query: 'promo' });
+  assert.ok(promoOnly.offers.length >= 5);
+});
